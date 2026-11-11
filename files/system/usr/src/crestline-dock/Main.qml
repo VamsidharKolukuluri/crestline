@@ -118,6 +118,22 @@ Window {
         ]
     }
 
+    // Right-click menu for the Trash.
+    PlasmaExtras.Menu {
+        id: trashMenu
+        placement: PlasmaExtras.Menu.TopPosedLeftAlignedPopup
+
+        PlasmaExtras.MenuItem {
+            text: qsTr("Open")
+            onClicked: Qt.openUrlExternally("trash:/")
+        }
+        PlasmaExtras.MenuItem {
+            text: qsTr("Empty Trash…")
+            enabled: DockHelper.trashFull
+            onClicked: DockHelper.emptyTrash()
+        }
+    }
+
     // Right-click menu for an app. A QMenu, which KWin places correctly next to layer-shell surfaces.
     PlasmaExtras.Menu {
         id: taskMenu
@@ -237,11 +253,19 @@ Window {
             }
 
             DockItem {
+                id: trashItem
                 dock: root
                 restCentre: root.slotCentre(repeater.count + 1, true)
                 iconSource: DockHelper.trashFull ? "user-trash-full" : "user-trash"
                 label: qsTr("Trash")
-                onTapped: button => { if (button === Qt.LeftButton) Qt.openUrlExternally("trash:/"); }
+                onTapped: button => {
+                    if (button === Qt.LeftButton) {
+                        Qt.openUrlExternally("trash:/");
+                    } else if (button === Qt.RightButton) {
+                        trashMenu.visualParent = trashItem;
+                        trashMenu.openRelative();
+                    }
+                }
             }
         }
     }
