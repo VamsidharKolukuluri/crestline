@@ -25,6 +25,7 @@ modules:
     scripts:
       - build-glass.sh # Liquid Glass KWin effect, compiled against this image's exact KWin
       - build-apps.sh # Crestline Dock and Launchpad (sources in files/system/usr/src/)
+      - build-klassy.sh # Klassy window decoration: traffic lights, unified title bar, soft shadows
       - install-themes.sh # WhiteSur Plasma style, colours and window decorations
       - render-branding.sh # wallpapers, boot splash, app icon tiles
       - set-os-release.sh # "Crestline" in About This System

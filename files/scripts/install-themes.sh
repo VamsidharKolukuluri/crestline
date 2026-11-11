@@ -25,6 +25,8 @@ fetch WhiteSur-kde "$KDE_THEME_REF"
 # at Crestline's.
 find /usr/share/wallpapers -maxdepth 1 -name 'WhiteSur*' -exec rm -rf {} +
 find /usr/share/plasma/look-and-feel -maxdepth 1 -name 'com.github.vinceliuice.WhiteSur*' -exec rm -rf {} +
+# Windows are drawn by Klassy (build-klassy.sh); WhiteSur's window decorations imitate Apple's and go unused.
+find /usr/share/aurorae/themes -maxdepth 1 -name 'WhiteSur*' -exec rm -rf {} +
 for f in /usr/share/plasma/desktoptheme/WhiteSur*/metadata.desktop /usr/share/plasma/desktoptheme/WhiteSur*/plasmarc; do
   [[ -f "$f" ]] && sed -i 's/^defaultWallpaperTheme=.*/defaultWallpaperTheme=Crestline/' "$f"
 done
@@ -33,12 +35,10 @@ done
 # (e.g. into root's home), since the defaults in look-and-feel depend on these names.
 missing=0
 for path in \
-  /usr/share/color-schemes/WhiteSurLiquid.colors \
   /usr/share/plasma/desktoptheme/WhiteSur-alt \
   /usr/share/plasma/desktoptheme/WhiteSur-dark \
-  /usr/share/color-schemes/WhiteSurDark.colors \
-  /usr/share/aurorae/themes/WhiteSur-dark \
-  /usr/share/aurorae/themes/WhiteSur; do
+  /usr/share/color-schemes/WhiteSurLiquid.colors \
+  /usr/share/color-schemes/WhiteSurDark.colors; do
   if [[ ! -e "$path" ]]; then
     echo "MISSING: $path" >&2
     missing=1

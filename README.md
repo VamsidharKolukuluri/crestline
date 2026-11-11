@@ -13,7 +13,8 @@
   right-click the Trash to open or empty it (with a confirmation that defaults to Cancel)
 - Liquid Glass on the dock, menu bar and menus, in two looks: **Glossy** (clear, refractive, bright rims;
   the default) and **Frosted** (soft, heavily blurred). Switch in the Crestline menu or with `crestline-glass`
-- Window buttons on the left (close, minimise, maximise), light WhiteSur styling and the Inter font
+- Mac-style windows drawn by Klassy: red/yellow/green traffic lights on the left (symbols on hover, grey when
+  the window is inactive), 14px rounded corners, a title bar that matches the app, soft deep shadows; Inter font
 - **Crestline Launchpad**: full-screen app grid over the frosted desktop, with search and pages (dock button or Cmd+A);
   system and developer tools live in a Utilities folder, and search finds them too
 - Spotlight-style search on Cmd+Space, Mission Control on Meta+W (top-left hot corner configured, untested on hardware)
@@ -52,7 +53,8 @@ Brand sources (SVG) are in `files/system/usr/share/crestline/branding/`. PNGs ar
 | `files/system/usr/bin/crestline-glass` | Switches the glass between `glossy` and `frosted` for the current user |
 | `files/system/usr/bin/crestline-control` | Control Center backend: status and on/off/level commands (also handy in a terminal) |
 | `files/scripts/build-apps.sh` | Builds Crestline Dock and Crestline Launchpad |
-| `files/scripts/install-themes.sh` | Installs WhiteSur's Plasma style, colours and window decorations (not its icons, wallpapers or global themes) |
+| `files/scripts/install-themes.sh` | Installs WhiteSur's Plasma style and colours (not its icons, wallpapers, window decorations or global themes) |
+| `files/scripts/build-klassy.sh` | Builds Klassy, the window decoration; its Crestline settings are in `files/system/etc/xdg/klassy/klassyrc` (made from `dev/klassy/Crestline.klpw`) |
 | `files/system/usr/libexec/crestline/generate-app-tiles.py` | Puts every app's own icon on a Crestline tile: built-in apps at build time, Flatpak apps via `crestline-app-tiles.path` whenever they're installed or removed |
 | `dev/icons/` | Sources for the hand-designed app, folder and Trash icons; rerun after editing |
 | `files/scripts/render-branding.sh` | Renders wallpaper and boot-splash PNGs from the SVG sources |

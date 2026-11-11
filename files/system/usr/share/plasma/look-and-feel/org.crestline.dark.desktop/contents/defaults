@@ -11,8 +11,10 @@ Theme=Crestline
 name=WhiteSur-dark
 
 [kwinrc][org.kde.kdecoration2]
-library=org.kde.kwin.aurorae
-theme=__aurorae__svg__WhiteSur-dark
+library=org.kde.klassy
+theme=Klassy
+BorderSize=None
+BorderSizeAuto=false
 
 [kcminputrc][Mouse]
 cursorTheme=breeze_cursors

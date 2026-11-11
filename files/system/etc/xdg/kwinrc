@@ -2,8 +2,11 @@
 [org.kde.kdecoration2]
 ButtonsOnLeft=XIA
 ButtonsOnRight=
-library=org.kde.kwin.aurorae
-theme=__aurorae__svg__WhiteSur
+# Klassy (built in files/scripts/build-klassy.sh), configured by /etc/xdg/klassy/klassyrc.
+library=org.kde.klassy
+theme=Klassy
+BorderSize=None
+BorderSizeAuto=false
 
 [Windows]
 BorderlessMaximizedWindows=false

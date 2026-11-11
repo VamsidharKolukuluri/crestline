@@ -21,6 +21,9 @@ fi
 if [[ "${SKIP_GLASS:-0}" != 1 ]]; then
   KEEP_BUILD_DEPS=1 bash "$repo/files/scripts/build-glass.sh"
 fi
+if [[ "${SKIP_KLASSY:-0}" != 1 ]]; then
+  KEEP_BUILD_DEPS=1 bash "$repo/files/scripts/build-klassy.sh"
+fi
 if [[ "${SKIP_APPS:-0}" != 1 ]]; then
   KEEP_BUILD_DEPS=1 bash "$repo/files/scripts/build-apps.sh"
 fi
