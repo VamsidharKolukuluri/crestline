@@ -9,6 +9,8 @@
 - Window buttons on the left (close, minimise, maximise), light WhiteSur styling and the Inter font
 - **Crestline Launchpad**: full-screen app grid over the frosted desktop, with search and pages (dock button or Cmd+A)
 - Spotlight-style search on Cmd+Space, Mission Control on Meta+W (top-left hot corner configured, untested on hardware)
+- Crestline wallpaper on the login screen
+- Light and dark appearance (Crestline / Crestline Dark global themes, paired for automatic switching)
 - Crestline wallpapers that switch between light and dark, boot splash, accent colour and app icons
 - Updates can be rolled back, like macOS updates
 

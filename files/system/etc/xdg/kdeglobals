@@ -1,5 +1,8 @@
 [KDE]
 LookAndFeelPackage=org.crestline.desktop
+# Light/dark pair for Plasma's automatic appearance switching (System Settings > Global Theme).
+DefaultLightLookAndFeel=org.crestline.desktop
+DefaultDarkLookAndFeel=org.crestline.dark.desktop
 
 [General]
 # Crestline blue (#5B8CFF)

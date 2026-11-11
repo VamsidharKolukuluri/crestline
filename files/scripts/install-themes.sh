@@ -33,6 +33,9 @@ missing=0
 for path in \
   /usr/share/color-schemes/WhiteSurLiquid.colors \
   /usr/share/plasma/desktoptheme/WhiteSur-alt \
+  /usr/share/plasma/desktoptheme/WhiteSur-dark \
+  /usr/share/color-schemes/WhiteSurDark.colors \
+  /usr/share/aurorae/themes/WhiteSur-dark \
   /usr/share/aurorae/themes/WhiteSur \
   /usr/share/icons/WhiteSur; do
   if [[ ! -e "$path" ]]; then

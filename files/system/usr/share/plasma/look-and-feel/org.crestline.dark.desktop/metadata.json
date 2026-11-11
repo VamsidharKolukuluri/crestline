@@ -1,0 +1,16 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Crestline"
+            }
+        ],
+        "Description": "Crestline in dark mode",
+        "Id": "org.crestline.dark.desktop",
+        "License": "GPL-3.0-or-later",
+        "Name": "Crestline Dark",
+        "Version": "0.1"
+    },
+    "X-Plasma-APIVersion": "2"
+}
