@@ -3,6 +3,9 @@
 **Reach the crest.** A macOS-inspired Linux desktop built on Fedora Atomic (KDE Plasma) with [BlueBuild](https://blue-build.org).
 
 - Frosted menu bar along the top with the focused app's menus, status icons and clock
+- **Crestline menu** behind the logo, like the Apple menu: About This Computer, System Settings, App Store,
+  Force Quit, Sleep, Restart, Shut Down, Lock Screen, Log Out
+- "About This Computer" shows the Crestline name and logo
 - **Crestline Dock**: magnifying dock with running dots, launch bounce, tooltips, separator and Trash;
   right-click for New Window, Keep in Dock / Remove from Dock and Quit (pins are saved)
 - Liquid Glass-style blur and edge refraction on the dock, menu bar and menus

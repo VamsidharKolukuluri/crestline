@@ -1,0 +1,3 @@
+# Logo on System Settings > About this System (replaces Fedora's).
+[General]
+LogoPath=/usr/share/pixmaps/crestline-logo.svg

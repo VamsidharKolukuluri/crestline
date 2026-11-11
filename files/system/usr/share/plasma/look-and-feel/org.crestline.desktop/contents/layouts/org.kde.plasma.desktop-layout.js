@@ -7,9 +7,7 @@ bar.location = "top";
 bar.height = 28;
 bar.floating = false;
 
-var launcher = bar.addWidget("org.kde.plasma.kickoff");
-launcher.currentConfigGroup = ["General"];
-launcher.writeConfig("icon", "/usr/share/pixmaps/crestline-logo.svg");
+bar.addWidget("org.crestline.menu"); // logo menu: about, settings, sleep, restart, shut down
 
 bar.addWidget("org.kde.plasma.appmenu"); // global menu for the focused app
 bar.addWidget("org.kde.plasma.panelspacer");

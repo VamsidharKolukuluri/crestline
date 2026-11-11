@@ -1,0 +1,18 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Crestline"
+            }
+        ],
+        "Category": "Application Launchers",
+        "Description": "The Crestline menu: about this computer, settings, sleep, restart and shut down",
+        "Icon": "crestline-logo",
+        "Id": "org.crestline.menu",
+        "License": "GPL-3.0-or-later",
+        "Name": "Crestline Menu",
+        "Version": "0.1"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
