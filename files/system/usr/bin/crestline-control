@@ -1,0 +1,122 @@
+#!/usr/bin/env bash
+# Backend for the Crestline Control Center; also usable from a terminal.
+#   crestline-control status                  key=value lines; "none" means the hardware isn't there
+#   crestline-control wifi on|off
+#   crestline-control bluetooth on|off
+#   crestline-control dnd on|off              Do Not Disturb
+#   crestline-control dark on|off             Crestline Dark / Crestline
+#   crestline-control glass glossy|frosted
+#   crestline-control volume 0-100
+#   crestline-control mute                    toggles mute
+#   crestline-control brightness 0-100
+set -uo pipefail
+
+wifi_state() {
+  command -v nmcli >/dev/null || { echo none; return; }
+  nmcli -t -f TYPE device 2>/dev/null | grep -qx wifi || { echo none; return; }
+  [[ "$(nmcli radio wifi 2>/dev/null)" == enabled ]] && echo on || echo off
+}
+
+wifi_network() {
+  nmcli -t -f ACTIVE,SSID device wifi 2>/dev/null | sed -n 's/^yes://p' | head -1
+}
+
+bluetooth_state() {
+  command -v bluetoothctl >/dev/null || { echo none; return; }
+  local show
+  show="$(timeout 3 bluetoothctl show 2>/dev/null)"
+  [[ -z "$show" ]] && { echo none; return; } # no controller
+  grep -q "Powered: yes" <<<"$show" && echo on || echo off
+}
+
+dnd_state() {
+  busctl --user get-property org.freedesktop.Notifications /org/freedesktop/Notifications \
+    org.freedesktop.Notifications Inhibited 2>/dev/null | grep -q true && echo on || echo off
+}
+
+dark_state() {
+  [[ "$(kreadconfig6 --file kdeglobals --group KDE --key LookAndFeelPackage)" == org.crestline.dark.desktop ]] \
+    && echo on || echo off
+}
+
+# First display KDE can set the brightness of, e.g. /org/kde/ScreenBrightness/display0.
+display_path() {
+  busctl --user tree --list org.kde.ScreenBrightness 2>/dev/null | grep -m1 '^/org/kde/ScreenBrightness/display'
+}
+
+display_property() { # display_property <path> <name>
+  busctl --user get-property org.kde.ScreenBrightness "$1" org.kde.ScreenBrightness.Display "$2" 2>/dev/null \
+    | awk '{print $2}'
+}
+
+brightness_state() {
+  local path max
+  path="$(display_path)"
+  [[ -z "$path" ]] && { echo none; return; }
+  max="$(display_property "$path" MaxBrightness)"
+  [[ -z "$max" || "$max" -le 0 ]] && { echo none; return; }
+  echo $(( $(display_property "$path" Brightness) * 100 / max ))
+}
+
+status() {
+  local volume
+  echo "wifi=$(wifi_state)"
+  echo "wifi_network=$(wifi_network)"
+  echo "bluetooth=$(bluetooth_state)"
+  echo "dnd=$(dnd_state)"
+  echo "dark=$(dark_state)"
+  echo "glass=$(crestline-glass status)"
+  if volume="$(wpctl get-volume @DEFAULT_AUDIO_SINK@ 2>/dev/null)"; then
+    echo "volume=$(awk '{printf "%d", $2 * 100 + 0.5}' <<<"$volume")"
+    [[ "$volume" == *MUTED* ]] && echo "muted=yes" || echo "muted=no"
+  else
+    echo "volume=none"
+    echo "muted=no"
+  fi
+  echo "brightness=$(brightness_state)"
+}
+
+case "${1:-status}" in
+  status)
+    status
+    ;;
+  wifi)
+    nmcli radio wifi "${2:?on or off}"
+    ;;
+  bluetooth)
+    bluetoothctl power "${2:?on or off}" >/dev/null
+    ;;
+  dnd)
+    # Plasma keeps Do Not Disturb itself; its own toggle action is the reliable way to flip it.
+    if [[ "${2:?on or off}" != "$(dnd_state)" ]]; then
+      busctl --user call org.kde.kglobalaccel /component/plasmashell org.kde.kglobalaccel.Component \
+        invokeShortcut s "toggle do not disturb"
+    fi
+    ;;
+  dark)
+    case "${2:?on or off}" in
+      on) plasma-apply-lookandfeel -a org.crestline.dark.desktop >/dev/null ;;
+      off) plasma-apply-lookandfeel -a org.crestline.desktop >/dev/null ;;
+    esac
+    ;;
+  glass)
+    crestline-glass "${2:?glossy or frosted}" >/dev/null
+    ;;
+  volume)
+    wpctl set-volume @DEFAULT_AUDIO_SINK@ "${2:?0-100}%"
+    ;;
+  mute)
+    wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+    ;;
+  brightness)
+    path="$(display_path)"
+    [[ -z "$path" ]] && exit 1
+    max="$(display_property "$path" MaxBrightness)"
+    busctl --user call org.kde.ScreenBrightness "$path" org.kde.ScreenBrightness.Display \
+      SetBrightness iu $(( ${2:?0-100} * max / 100 )) 0
+    ;;
+  *)
+    sed -n '2,12p' "$0" >&2
+    exit 2
+    ;;
+esac

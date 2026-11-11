@@ -12,6 +12,7 @@ bar.addWidget("org.crestline.menu"); // logo menu: about, settings, sleep, resta
 bar.addWidget("org.kde.plasma.appmenu"); // global menu for the focused app
 bar.addWidget("org.kde.plasma.panelspacer");
 bar.addWidget("org.kde.plasma.systemtray");
+bar.addWidget("org.crestline.controlcenter"); // quick settings, between the status icons and the clock
 
 var clock = bar.addWidget("org.kde.plasma.digitalclock");
 clock.currentConfigGroup = ["Appearance"];

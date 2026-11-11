@@ -3,6 +3,8 @@
 **Reach the crest.** A macOS-inspired Linux desktop built on Fedora Atomic (KDE Plasma) with [BlueBuild](https://blue-build.org).
 
 - Frosted menu bar along the top with the focused app's menus, status icons and clock
+- **Control Center** in the menu bar: Wi-Fi, Bluetooth, Do Not Disturb and Dark Mode tiles, the glass style,
+  and display and sound sliders (anything the machine lacks is hidden)
 - **Crestline menu** behind the logo, like the Apple menu: About This Computer, System Settings, App Store,
   Force Quit, Sleep, Restart, Shut Down, Lock Screen, Log Out
 - "About This Computer" shows the Crestline name and logo
@@ -48,6 +50,7 @@ Brand sources (SVG) are in `files/system/usr/share/crestline/branding/`. PNGs ar
 | `files/system/usr/src/crestline-launchpad/` | Crestline Launchpad source (Qt Quick + LayerShellQt + KService/KIO) |
 | `files/scripts/build-glass.sh` | Builds the glass KWin effect against the image's exact KWin version |
 | `files/system/usr/bin/crestline-glass` | Switches the glass between `glossy` and `frosted` for the current user |
+| `files/system/usr/bin/crestline-control` | Control Center backend: status and on/off/level commands (also handy in a terminal) |
 | `files/scripts/build-apps.sh` | Builds Crestline Dock and Crestline Launchpad |
 | `files/scripts/install-themes.sh` | Installs WhiteSur's Plasma style, colours and window decorations (not its icons, wallpapers or global themes) |
 | `files/system/usr/libexec/crestline/generate-app-tiles.py` | Puts every app's own icon on a Crestline tile: built-in apps at build time, Flatpak apps via `crestline-app-tiles.path` whenever they're installed or removed |
