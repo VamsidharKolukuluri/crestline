@@ -20,4 +20,9 @@ rsvg-convert -w 128 -h 128 /usr/share/pixmaps/crestline-logo.svg \
 
 gtk-update-icon-cache -f -q /usr/share/icons/Crestline
 
+# Login screen: Fedora's vendor defaults point at its own wallpaper; point them at Crestline's.
+if [[ -f /usr/lib/plasmalogin/defaults.conf ]]; then
+  sed -i 's#/usr/share/wallpapers/Fedora/#/usr/share/wallpapers/Crestline/#g' /usr/lib/plasmalogin/defaults.conf
+fi
+
 echo "==> Branding rendered"
