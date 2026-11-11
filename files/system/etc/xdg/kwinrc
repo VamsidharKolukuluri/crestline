@@ -35,9 +35,12 @@ RefractionStrength=8
 RefractionEdgeSize=24
 RefractionRGBFringing=1
 BodyRefraction=false
+# Refraction on the dock, menu bar, menus and OSDs only; app windows and Launchpad get plain frosted blur.
+RefractionExcludeWindows=true
 RimSpecular=true
 RimSpecularScale=12
-EdgeLighting=true
+# Bright edges on the dock only; on full-screen surfaces (Launchpad) they draw a frame around the screen.
+EdgeLighting=false
 EdgeLightingDock=true
 TopCornerRadius=14
 BottomCornerRadius=14

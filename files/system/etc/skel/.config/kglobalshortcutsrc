@@ -2,3 +2,7 @@
 # Lives in /etc/skel because kglobalaccel only reads the user's own file, not /etc/xdg; new users get a copy.
 [services][org.kde.krunner.desktop]
 _launch=Meta+Space\tAlt+Space\tAlt+F2\tSearch
+
+# Cmd+A (Meta+A) opens Launchpad.
+[services][org.crestline.launchpad.desktop]
+_launch=Meta+A

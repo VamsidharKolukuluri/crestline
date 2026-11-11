@@ -19,4 +19,6 @@ public:
     Q_INVOKABLE void setInputRegion(QWindow *window, const QRectF &rect);
     // Asks KWin to blur (and apply glass to) what is behind `rect`.
     Q_INVOKABLE void setBlurRegion(QWindow *window, const QRectF &rect);
+    // Starts `program` (e.g. crestline-launchpad) as an independent process.
+    Q_INVOKABLE bool startDetached(const QString &program);
 };

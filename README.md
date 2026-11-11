@@ -7,7 +7,8 @@
   right-click for New Window, Keep in Dock / Remove from Dock and Quit (pins are saved)
 - Liquid Glass-style blur and edge refraction on the dock, menu bar and menus
 - Window buttons on the left (close, minimise, maximise), light WhiteSur styling and the Inter font
-- Spotlight-style search on Cmd+Space, Mission Control in the top-left corner (or Meta+W)
+- **Crestline Launchpad**: full-screen app grid over the frosted desktop, with search and pages (dock button or Cmd+A)
+- Spotlight-style search on Cmd+Space, Mission Control on Meta+W (top-left hot corner configured, untested on hardware)
 - Crestline wallpapers that switch between light and dark, boot splash, accent colour and app icons
 - Updates can be rolled back, like macOS updates
 
@@ -33,8 +34,9 @@ Brand sources (SVG) are in `files/system/usr/share/crestline/branding/`. PNGs ar
 | `recipes/recipe.yml` | What goes into the image |
 | `files/system/` | Copied onto `/` in the image: KDE defaults, global theme, wallpapers, boot splash, icons, dock source |
 | `files/system/usr/src/crestline-dock/` | Crestline Dock source (Qt Quick + LayerShellQt + KDE's task manager) |
+| `files/system/usr/src/crestline-launchpad/` | Crestline Launchpad source (Qt Quick + LayerShellQt + KService/KIO) |
 | `files/scripts/build-glass.sh` | Builds the glass KWin effect against the image's exact KWin version |
-| `files/scripts/build-dock.sh` | Builds Crestline Dock |
+| `files/scripts/build-apps.sh` | Builds Crestline Dock and Crestline Launchpad |
 | `files/scripts/install-themes.sh` | Installs the WhiteSur KDE and icon themes |
 | `files/scripts/render-branding.sh` | Renders wallpaper and boot-splash PNGs from the SVG sources |
 | `files/scripts/set-os-release.sh` | Shows "Crestline" as the system name |
@@ -56,7 +58,7 @@ Needs `brew install qemu`. The VM lives in `~/VMs/crestline-dev` (user `crest`, 
 | `dev/vm/click.sh X Y [move]` | Moves the pointer (and clicks) at screen pixel X,Y |
 | `dev/vm/stop.sh` | Shuts the VM down |
 
-`apply.sh` takes `SKIP_GLASS=1` / `SKIP_DOCK=1` to skip recompiling those, and `SKIP_SYSTEM=1` to only re-login.
+`apply.sh` takes `SKIP_GLASS=1` / `SKIP_APPS=1` to skip recompiling the glass effect / dock and Launchpad, and `SKIP_SYSTEM=1` to only re-login.
 The VM has no GPU, so glass renders slowly in software and KWin turns animations such as the genie effect off;
 judge those on real hardware. The VM's virtual mouse can open menus but not pick items in them; use the
 keyboard instead (QEMU monitor `sendkey down` / `sendkey ret`).
@@ -79,7 +81,6 @@ An installable ISO comes later, generated with `bluebuild generate-iso`.
 
 ## Known gaps
 
-- Launchpad: KDE's Application Dashboard doesn't look like macOS; Crestline needs its own.
 - Dock: Trash doesn't show when it's full; a newly pinned app goes to the end rather than staying in place.
 - The image builds for x86-64 only; ARM (Snapdragon laptops, Macs) is still to do.
 - Most icons still come from WhiteSur, which imitates Apple's icons closely.

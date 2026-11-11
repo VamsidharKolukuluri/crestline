@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a4170"/>
+      <stop offset="1" stop-color="#1b1f3d"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.22"/>
+      <stop offset="0.5" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="13" fill="url(#bg)"/>
+  <rect x="4" y="4" width="56" height="56" rx="13" fill="url(#sheen)"/>
+  <!-- A 3x3 grid of app tiles in the brand palette. -->
+  <g>
+    <rect x="14" y="14" width="10" height="10" rx="3" fill="#5b8cff"/>
+    <rect x="27" y="14" width="10" height="10" rx="3" fill="#7b74ff"/>
+    <rect x="40" y="14" width="10" height="10" rx="3" fill="#a45bff"/>
+    <rect x="14" y="27" width="10" height="10" rx="3" fill="#7b74ff"/>
+    <rect x="27" y="27" width="10" height="10" rx="3" fill="#a45bff"/>
+    <rect x="40" y="27" width="10" height="10" rx="3" fill="#e2569f"/>
+    <rect x="14" y="40" width="10" height="10" rx="3" fill="#a45bff"/>
+    <rect x="27" y="40" width="10" height="10" rx="3" fill="#e2569f"/>
+    <rect x="40" y="40" width="10" height="10" rx="3" fill="#ff8a5b"/>
+  </g>
+</svg>

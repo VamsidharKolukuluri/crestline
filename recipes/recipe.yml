@@ -23,7 +23,7 @@ modules:
   - type: script
     scripts:
       - build-glass.sh # Liquid Glass KWin effect, compiled against this image's exact KWin
-      - build-dock.sh # Crestline Dock (source in files/system/usr/src/crestline-dock)
+      - build-apps.sh # Crestline Dock and Launchpad (sources in files/system/usr/src/)
       - install-themes.sh # WhiteSur KDE + icon themes
       - render-branding.sh # wallpapers + boot splash PNGs
       - set-os-release.sh # "Crestline" in About This System

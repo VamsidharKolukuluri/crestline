@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Launchpad
+Comment=See all your apps at a glance
+Exec=/usr/bin/crestline-launchpad
+Icon=crestline-launchpad
+Categories=System;
+Keywords=apps;applications;launcher;grid;

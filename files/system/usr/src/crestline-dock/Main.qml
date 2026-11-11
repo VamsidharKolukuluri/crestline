@@ -23,8 +23,8 @@ Window {
     readonly property bool dark: Qt.styleHints.colorScheme === Qt.ColorScheme.Dark
 
     readonly property int separatorWidth: 1
-    // Width of the icon row (apps, separator, Trash) when nothing is magnified.
-    readonly property real restRowWidth: (repeater.count + 1) * (iconSize + spacing) + separatorWidth
+    // Width of the icon row (Launchpad, apps, separator, Trash) when nothing is magnified.
+    readonly property real restRowWidth: (repeater.count + 2) * (iconSize + spacing) + separatorWidth
 
     // 0 when the pointer is away, 1 while it is over the dock; animated so zoom eases in and out.
     property real hoverAmount: pointer.hovered ? 1 : 0
@@ -42,7 +42,7 @@ Window {
         return 1 + (maxZoom - 1) * hoverAmount * Math.exp(-(distance * distance) / (2 * reach * reach));
     }
 
-    // Resting centre of the icon in `slot`: app slots first, then Trash after the separator.
+    // Resting centre of the icon in `slot`: Launchpad, then apps, then Trash after the separator.
     function slotCentre(slot, afterSeparator) {
         const left = (width - restRowWidth) / 2;
         return left + slot * (iconSize + spacing) + (afterSeparator ? separatorWidth + spacing : 0) + iconSize / 2;
@@ -190,6 +190,14 @@ Window {
             anchors.bottom: parent.bottom
             spacing: root.spacing
 
+            DockItem {
+                dock: root
+                restCentre: root.slotCentre(0, false)
+                iconSource: "crestline-launchpad"
+                label: qsTr("Launchpad")
+                onTapped: button => { if (button === Qt.LeftButton) DockHelper.startDetached("crestline-launchpad"); }
+            }
+
             Repeater {
                 id: repeater
                 model: tasksModel
@@ -200,7 +208,7 @@ Window {
                     required property var model
 
                     dock: root
-                    restCentre: root.slotCentre(index, false)
+                    restCentre: root.slotCentre(index + 1, false)
                     iconSource: model.decoration
                     label: model.display
                     running: !model.IsLauncher
@@ -219,7 +227,7 @@ Window {
 
             DockItem {
                 dock: root
-                restCentre: root.slotCentre(repeater.count, true)
+                restCentre: root.slotCentre(repeater.count + 1, true)
                 iconSource: "user-trash"
                 label: qsTr("Trash")
                 onTapped: button => { if (button === Qt.LeftButton) Qt.openUrlExternally("trash:/"); }
