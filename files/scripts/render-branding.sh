@@ -18,6 +18,8 @@ cp "$walls/images/1920x1080.png" "$walls/screenshot.png"
 rsvg-convert -w 128 -h 128 /usr/share/pixmaps/crestline-logo.svg \
   -o /usr/share/plymouth/themes/crestline/logo.png
 
+# Crestline tiles for every installed app without a hand-made icon.
+python3 /usr/libexec/crestline/generate-app-tiles.py
 gtk-update-icon-cache -f -q /usr/share/icons/Crestline
 
 # Login screen: Fedora's vendor defaults point at its own wallpaper; point them at Crestline's.

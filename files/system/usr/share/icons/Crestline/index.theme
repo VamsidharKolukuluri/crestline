@@ -1,16 +1,25 @@
 [Icon Theme]
 Name=Crestline
-Comment=Crestline's own app icons; everything else comes from WhiteSur
-Inherits=WhiteSur,breeze,hicolor
+Comment=Crestline's own icons on top of KDE's Breeze icons
+Inherits=breeze,hicolor
 Example=crestline-files
 # Lets Plasma recolour symbolic icons (tray, menus) to the colour scheme, including inherited ones.
 FollowsColorScheme=true
 KDE-Extensions=.svg
-Directories=apps/scalable
+Directories=apps/scalable,places/scalable
 
+# Hand-made icons, plus app tiles generated at build time (files/scripts/generate-app-tiles.py).
 [apps/scalable]
 Size=64
 MinSize=16
 MaxSize=512
 Type=Scalable
 Context=Applications
+
+# Folders and Trash, from 32px up; smaller sizes (sidebars) use Breeze's monochrome glyphs.
+[places/scalable]
+Size=64
+MinSize=32
+MaxSize=512
+Type=Scalable
+Context=Places

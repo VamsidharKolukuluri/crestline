@@ -19,13 +19,14 @@ modules:
         - plymouth-plugin-script # needed by the Crestline boot splash
         - rsms-inter-fonts # SF-style UI font (open licence)
         - librsvg2-tools # rsvg-convert, used by render-branding.sh
+        - python3 # runs the app icon tile generator
 
   - type: script
     scripts:
       - build-glass.sh # Liquid Glass KWin effect, compiled against this image's exact KWin
       - build-apps.sh # Crestline Dock and Launchpad (sources in files/system/usr/src/)
-      - install-themes.sh # WhiteSur KDE + icon themes
-      - render-branding.sh # wallpapers + boot splash PNGs
+      - install-themes.sh # WhiteSur Plasma style, colours and window decorations
+      - render-branding.sh # wallpapers, boot splash, app icon tiles
       - set-os-release.sh # "Crestline" in About This System
 
   # Rebuilds the initramfs so the Crestline boot splash is used.

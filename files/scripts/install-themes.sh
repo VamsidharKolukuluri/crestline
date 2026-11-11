@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Installs the WhiteSur KDE and icon themes into /usr/share.
+# Installs the parts of the WhiteSur KDE theme Crestline uses (Plasma styles, colours, window
+# decorations) into /usr/share. Icons are Crestline's own on top of Breeze, so WhiteSur's icons aren't installed.
 # Used both by the BlueBuild image build and by scripts/try-on-fedora.sh.
 set -euo pipefail
 
 # Pinned commits, so every build gets the same theme; bump deliberately after checking the result.
-KDE_THEME_REF="${KDE_THEME_REF:-cf4df59ce91004f7ea39358b1b8ff917d5c329f7}"    # 2026-08-07
-ICON_THEME_REF="${ICON_THEME_REF:-73d8040da51a9ed74e47c7366e7e9ff437601a5c}"  # 2026-09-10
+KDE_THEME_REF="${KDE_THEME_REF:-cf4df59ce91004f7ea39358b1b8ff917d5c329f7}"  # 2026-08-07
 
 workdir="$(mktemp -d)"
 trap 'rm -rf "$workdir"' EXIT
@@ -20,16 +20,11 @@ echo "==> Installing WhiteSur KDE theme ($KDE_THEME_REF)"
 fetch WhiteSur-kde "$KDE_THEME_REF"
 (cd "$workdir/WhiteSur-kde" && ./install.sh)
 
-echo "==> Installing WhiteSur icon theme ($ICON_THEME_REF)"
-fetch WhiteSur-icon-theme "$ICON_THEME_REF"
-(cd "$workdir/WhiteSur-icon-theme" && ./install.sh -d /usr/share/icons)
-
-# Drop Apple-logo "start-here" icons: Crestline ships its own logo instead.
-find /usr/share/icons/WhiteSur* -name 'start-here*' -delete 2>/dev/null || true
-
-# WhiteSur's wallpapers recreate Apple's Big Sur artwork; Crestline ships its own. Its Plasma styles
-# also name that wallpaper as their default, so point them at Crestline's.
+# WhiteSur's wallpapers recreate Apple's Big Sur artwork, and its global themes preview that look;
+# Crestline has its own of both. Its Plasma styles name that wallpaper as their default, so point them
+# at Crestline's.
 find /usr/share/wallpapers -maxdepth 1 -name 'WhiteSur*' -exec rm -rf {} +
+find /usr/share/plasma/look-and-feel -maxdepth 1 -name 'com.github.vinceliuice.WhiteSur*' -exec rm -rf {} +
 for f in /usr/share/plasma/desktoptheme/WhiteSur*/metadata.desktop /usr/share/plasma/desktoptheme/WhiteSur*/plasmarc; do
   [[ -f "$f" ]] && sed -i 's/^defaultWallpaperTheme=.*/defaultWallpaperTheme=Crestline/' "$f"
 done
@@ -43,8 +38,7 @@ for path in \
   /usr/share/plasma/desktoptheme/WhiteSur-dark \
   /usr/share/color-schemes/WhiteSurDark.colors \
   /usr/share/aurorae/themes/WhiteSur-dark \
-  /usr/share/aurorae/themes/WhiteSur \
-  /usr/share/icons/WhiteSur; do
+  /usr/share/aurorae/themes/WhiteSur; do
   if [[ ! -e "$path" ]]; then
     echo "MISSING: $path" >&2
     missing=1

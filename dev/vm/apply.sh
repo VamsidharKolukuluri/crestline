@@ -23,7 +23,7 @@ if [[ "${RESET_LAYOUT:-1}" == 1 ]]; then
   reset='rm -rf /home/crest/.config/kdedefaults /home/crest/.config/plasma-org.kde.plasma.desktop-appletsrc \
     /home/crest/.config/plasmashellrc /home/crest/.config/kdeglobals /home/crest/.config/kwinrc \
     /home/crest/.config/krunnerrc /home/crest/.config/kglobalshortcutsrc /home/crest/.config/plasmarc \
-    /home/crest/.config/ksplashrc /home/crest/.config/Crestline /home/crest/.cache/plasma* /home/crest/.cache/ksycoca6*;'
+    /home/crest/.config/ksplashrc /home/crest/.config/Crestline /home/crest/.cache/plasma* /home/crest/.cache/ksycoca6* /home/crest/.cache/icon-cache.kcache;'
 fi
 
 echo "==> Logging the desktop out and back in"
