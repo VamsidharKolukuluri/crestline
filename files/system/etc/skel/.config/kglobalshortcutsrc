@@ -6,3 +6,20 @@ _launch=Meta+Space\tAlt+Space\tAlt+F2\tSearch
 # Cmd+A (Meta+A) opens Launchpad.
 [services][org.crestline.launchpad.desktop]
 _launch=Meta+A
+
+# Mac-style window and screenshot shortcuts (Cmd = Meta). KDE's own keys keep working too.
+# Cmd+Q closes the window, Cmd+M minimises it (Cmd+Tab already switches windows).
+[kwin]
+Window Close=Alt+F4\tMeta+Q,Alt+F4,Close Window
+Window Minimize=Meta+PgDown\tMeta+M,Meta+PgDown,Minimize Window
+
+# Meta+Q opened the activity switcher; Crestline doesn't use activities.
+[plasmashell]
+manage activities=none,Meta+Q,Show Activity Switcher
+
+# Cmd+Shift+3 whole screen, Cmd+Shift+4 a region, Cmd+Shift+5 the screenshot tool. Shift+digit arrives as
+# the shifted symbol (# $ % on US keyboards), so each is listed in both spellings.
+[services][org.kde.spectacle.desktop]
+_launch=Print\tMeta+Shift+S\tMeta+Shift+5\tMeta+%\tMeta+Shift+%
+FullScreenScreenShot=Shift+Print\tMeta+Shift+3\tMeta+#\tMeta+Shift+#
+RectangularRegionScreenShot=Meta+Shift+Print\tMeta+Shift+4\tMeta+$\tMeta+Shift+$
