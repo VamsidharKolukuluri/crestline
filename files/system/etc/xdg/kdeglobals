@@ -1,0 +1,10 @@
+[KDE]
+LookAndFeelPackage=org.crestline.desktop
+
+[General]
+# Crestline blue (#5B8CFF)
+AccentColor=91,140,255
+font=Inter,10
+menuFont=Inter,10
+toolBarFont=Inter,9
+smallestReadableFont=Inter,8

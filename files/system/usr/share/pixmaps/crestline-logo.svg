@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5b8cff"/>
+      <stop offset="1" stop-color="#a45bff"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="url(#g)"/>
+  <!-- Two peaks: a smaller one in front of the main crest. -->
+  <path d="M10 46 L24 28 L30 35 L38 18 L54 46 Z" fill="#fff" fill-opacity="0.95"/>
+  <path d="M33 28 L38 18 L43 28 L40.5 26 L38 29 L35.5 26 Z" fill="#c9d6ff"/>
+</svg>

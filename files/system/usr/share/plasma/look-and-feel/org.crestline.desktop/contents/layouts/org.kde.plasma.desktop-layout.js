@@ -1,0 +1,36 @@
+// Crestline default layout: a menu bar along the top. The dock is a separate app (Crestline Dock).
+// Runs once per user on first login (or when "Crestline" is applied in System Settings > Global Theme).
+
+// ---- Menu bar ----
+var bar = new Panel;
+bar.location = "top";
+bar.height = 28;
+bar.floating = false;
+
+var launcher = bar.addWidget("org.kde.plasma.kickoff");
+launcher.currentConfigGroup = ["General"];
+launcher.writeConfig("icon", "/usr/share/pixmaps/crestline-logo.svg");
+
+bar.addWidget("org.kde.plasma.appmenu"); // global menu for the focused app
+bar.addWidget("org.kde.plasma.panelspacer");
+bar.addWidget("org.kde.plasma.systemtray");
+
+var clock = bar.addWidget("org.kde.plasma.digitalclock");
+clock.currentConfigGroup = ["Appearance"];
+clock.writeConfig("showDate", true);
+clock.writeConfig("dateFormat", "custom");
+clock.writeConfig("customDateFormat", "ddd d MMM");
+clock.writeConfig("dateDisplayFormat", "BesideTime");
+
+// ---- Dock ----
+// The dock is Crestline Dock (/usr/bin/crestline-dock, started from /etc/xdg/autostart), not a Plasma panel:
+// panels can't magnify icons beyond their own height.
+
+// ---- Desktop ----
+var desktopsArray = desktopsForActivity(currentActivity());
+for (var i = 0; i < desktopsArray.length; i++) {
+    var desktop = desktopsArray[i];
+    desktop.wallpaperPlugin = "org.kde.image";
+    desktop.currentConfigGroup = ["Wallpaper", "org.kde.image", "General"];
+    desktop.writeConfig("Image", "/usr/share/wallpapers/Crestline/"); // light/dark variant follows the Plasma style
+}

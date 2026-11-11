@@ -1,0 +1,3 @@
+# Cmd+Space (Meta+Space) opens search, like Spotlight. The usual KDE shortcuts still work.
+[services][org.kde.krunner.desktop]
+_launch=Meta+Space\tAlt+Space\tAlt+F2\tSearch

@@ -1,0 +1,16 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Crestline"
+            }
+        ],
+        "Description": "Crestline default desktop: top menu bar and a floating dock",
+        "Id": "org.crestline.desktop",
+        "License": "GPL-3.0-or-later",
+        "Name": "Crestline",
+        "Version": "0.1"
+    },
+    "X-Plasma-APIVersion": "2"
+}

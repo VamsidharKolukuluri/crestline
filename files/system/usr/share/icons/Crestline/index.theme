@@ -1,0 +1,16 @@
+[Icon Theme]
+Name=Crestline
+Comment=Crestline's own app icons; everything else comes from WhiteSur
+Inherits=WhiteSur,breeze,hicolor
+Example=crestline-files
+# Lets Plasma recolour symbolic icons (tray, menus) to the colour scheme, including inherited ones.
+FollowsColorScheme=true
+KDE-Extensions=.svg
+Directories=apps/scalable
+
+[apps/scalable]
+Size=64
+MinSize=16
+MaxSize=512
+Type=Scalable
+Context=Applications

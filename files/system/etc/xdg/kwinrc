@@ -1,0 +1,45 @@
+# Window buttons on the left in close / minimise / maximise order.
+[org.kde.kdecoration2]
+ButtonsOnLeft=XIA
+ButtonsOnRight=
+library=org.kde.kwin.aurorae
+theme=__aurorae__svg__WhiteSur
+
+[Windows]
+BorderlessMaximizedWindows=false
+
+[Plugins]
+# Liquid Glass: the "glass" effect (kwin-effects-glass) replaces KDE's plain blur.
+blurEnabled=false
+glassEnabled=true
+# Genie-style minimise, like macOS.
+magiclampEnabled=true
+squashEnabled=false
+
+# Mission Control: move the pointer into the top-left corner (or press Meta+W).
+[ElectricBorders]
+TopLeft=None
+
+[Effect-overview]
+BorderActivate=7
+
+# Liquid Glass look for the glass effect: refraction at the edges, bright rims, rounded corners.
+[Effect-blurplus]
+BlurDocks=true
+BlurMenus=true
+BlurDecorations=true
+BlurStrength=8
+DockBlurStrength=7
+Saturation=1.4
+RefractionStrength=8
+RefractionEdgeSize=24
+RefractionRGBFringing=1
+BodyRefraction=false
+RimSpecular=true
+RimSpecularScale=12
+EdgeLighting=true
+EdgeLightingDock=true
+TopCornerRadius=14
+BottomCornerRadius=14
+MenuCornerRadius=12
+DockCornerRadius=20

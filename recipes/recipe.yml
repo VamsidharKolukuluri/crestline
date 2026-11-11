@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=https://schema.blue-build.org/recipe-v1.json
+name: crestline
+description: Crestline — reach the crest. A macOS-inspired KDE Plasma desktop on Fedora Atomic.
+
+# Universal Blue's KDE (Kinoite) image: Fedora Atomic + codecs + sane defaults.
+base-image: ghcr.io/ublue-os/kinoite-main
+image-version: latest
+
+modules:
+  # Everything under files/system is copied onto / in the image.
+  - type: files
+    files:
+      - source: system
+        destination: /
+
+  - type: dnf
+    install:
+      packages:
+        - plymouth-plugin-script # needed by the Crestline boot splash
+        - rsms-inter-fonts # SF-style UI font (open licence)
+        - librsvg2-tools # rsvg-convert, used by render-branding.sh
+
+  - type: script
+    scripts:
+      - build-glass.sh # Liquid Glass KWin effect, compiled against this image's exact KWin
+      - build-dock.sh # Crestline Dock (source in files/system/usr/src/crestline-dock)
+      - install-themes.sh # WhiteSur KDE + icon themes
+      - render-branding.sh # wallpapers + boot splash PNGs
+      - set-os-release.sh # "Crestline" in About This System
+
+  # Rebuilds the initramfs so the Crestline boot splash is used.
+  - type: initramfs
+
+  # Signs the image so `bootc`/`rpm-ostree` can verify updates. Needs cosign.pub + SIGNING_SECRET.
+  - type: signing

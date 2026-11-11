@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8f98ad"/>
+      <stop offset="1" stop-color="#525a6e"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.35"/>
+      <stop offset="0.5" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="13" fill="url(#bg)"/>
+  <rect x="4" y="4" width="56" height="56" rx="13" fill="url(#sheen)"/>
+  <!-- Three sliders. -->
+  <g stroke="#fff" stroke-width="3" stroke-linecap="round">
+    <path d="M17 22h30M17 32h30M17 42h30" stroke-opacity="0.55"/>
+    <path d="M17 22h21M17 32h7M17 42h16"/>
+  </g>
+  <g fill="#fff" stroke="#5f6780" stroke-width="2">
+    <circle cx="38" cy="22" r="5"/>
+    <circle cx="24" cy="32" r="5"/>
+    <circle cx="33" cy="42" r="5"/>
+  </g>
+</svg>

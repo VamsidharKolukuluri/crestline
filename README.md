@@ -1,0 +1,87 @@
+# Crestline
+
+**Reach the crest.** A macOS-inspired Linux desktop built on Fedora Atomic (KDE Plasma) with [BlueBuild](https://blue-build.org).
+
+- Frosted menu bar along the top with the focused app's menus, status icons and clock
+- **Crestline Dock**: magnifying dock with running dots, launch bounce, tooltips, separator and Trash
+- Liquid Glass-style blur and edge refraction on the dock, menu bar and menus
+- Window buttons on the left (close, minimise, maximise), light WhiteSur styling and the Inter font
+- Spotlight-style search on Cmd+Space, Mission Control in the top-left corner (or Meta+W)
+- Crestline wallpapers that switch between light and dark, boot splash, accent colour and app icons
+- Updates can be rolled back, like macOS updates
+
+## Brand
+
+| | |
+|---|---|
+| Name | Crestline (never "Crestline OS" in the logo, only in prose) |
+| Tagline | Reach the crest. |
+| Accent | `#5B8CFF` → `#A45BFF` gradient; `#5B8CFF` alone as the UI accent |
+| Night | `#070B1D` (boot splash, dark wallpaper sky) |
+| Font | Inter (UI), JetBrains Mono (code) |
+| Logo | Two peaks on a gradient rounded square, `files/system/usr/share/pixmaps/crestline-logo.svg` |
+| App icons | Gradient rounded square, soft top sheen, white glyph (`files/system/usr/share/icons/Crestline/`) |
+| Release codenames | Mountain peaks: 1.0 Everest, 1.1 K2, 2.0 Kangchenjunga… |
+
+Brand sources (SVG) are in `files/system/usr/share/crestline/branding/`. PNGs are rendered at build time.
+
+## Layout
+
+| Path | Purpose |
+|---|---|
+| `recipes/recipe.yml` | What goes into the image |
+| `files/system/` | Copied onto `/` in the image: KDE defaults, global theme, wallpapers, boot splash, icons, dock source |
+| `files/system/usr/src/crestline-dock/` | Crestline Dock source (Qt Quick + LayerShellQt + KDE's task manager) |
+| `files/scripts/build-glass.sh` | Builds the glass KWin effect against the image's exact KWin version |
+| `files/scripts/build-dock.sh` | Builds Crestline Dock |
+| `files/scripts/install-themes.sh` | Installs the WhiteSur KDE and icon themes |
+| `files/scripts/render-branding.sh` | Renders wallpaper and boot-splash PNGs from the SVG sources |
+| `files/scripts/set-os-release.sh` | Shows "Crestline" as the system name |
+| `scripts/try-on-fedora.sh` | Applies everything to an ordinary Fedora KDE install |
+| `dev/vm/` | Scripted Fedora test VM for Apple Silicon Macs (see below) |
+| `.github/workflows/build.yml` | Builds the image and publishes it to `ghcr.io/<you>/crestline` |
+
+## 1. Iterate in the dev VM (Apple Silicon Mac)
+
+Needs `brew install qemu`. The VM lives in `~/VMs/crestline-dev` (user `crest`, password `crestline`).
+
+| Command | What it does |
+|---|---|
+| `dev/vm/create.sh` | One-time unattended Fedora KDE install (20–40 min) |
+| `dev/vm/run.sh` | Boots the VM in the background; watch it at `vnc://localhost:5901` |
+| `dev/vm/apply.sh` | Copies the repo in, applies Crestline, logs out and back in with fresh settings |
+| `dev/vm/screenshot.sh out.png` | Saves the VM's screen |
+| `dev/vm/launch.sh dolphin` | Starts an app in the VM's desktop |
+| `dev/vm/click.sh X Y [move]` | Moves the pointer (and clicks) at screen pixel X,Y |
+| `dev/vm/stop.sh` | Shuts the VM down |
+
+`apply.sh` takes `SKIP_GLASS=1` / `SKIP_DOCK=1` to skip recompiling those, and `SKIP_SYSTEM=1` to only re-login.
+The VM has no GPU, so glass renders slowly in software and KWin turns animations such as the genie effect off;
+judge those on real hardware.
+
+## 2. Build the real image
+
+1. Push this repo to GitHub.
+2. Create a signing key: `brew install cosign && cosign generate-key-pair` (leave the password empty).
+   Commit `cosign.pub` to the repo root. Add the contents of `cosign.key` as a repo secret called `SIGNING_SECRET`, and **never commit `cosign.key`**.
+3. The **build-crestline** action runs on every push and publishes `ghcr.io/<you>/crestline:latest`.
+
+## 3. Switch a Fedora Atomic machine to Crestline
+
+```bash
+sudo bootc switch ghcr.io/<you>/crestline:latest
+systemctl reboot
+```
+
+An installable ISO comes later, generated with `bluebuild generate-iso`.
+
+## Known gaps
+
+- Launchpad: KDE's Application Dashboard doesn't look like macOS; Crestline needs its own.
+- Dock: no right-click menu yet (Quit, Keep in Dock); Trash doesn't show when it's full.
+- The image builds for x86-64 only; ARM (Snapdragon laptops, Macs) is still to do.
+- Most icons still come from WhiteSur, which imitates Apple's icons closely.
+
+## Legal
+
+Don't ship Apple fonts, icons, wallpapers, logos or names. WhiteSur is GPL-licensed and its Apple-logo icons are removed during the build, but many of its app icons copy Apple's designs; Crestline replaces those with its own icons (Files, Store, Settings and Terminal so far) and should replace the rest before a public release. Before a public launch, clear the name in the USPTO, WIPO and local trademark registries (Class 9).

@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Renders the SVG brand sources to the PNGs Plymouth and Plasma need.
+# Runs after the files module has copied files/system onto /.
+set -euo pipefail
+
+src=/usr/share/crestline/branding
+walls=/usr/share/wallpapers/Crestline/contents
+
+mkdir -p "$walls/images" "$walls/images_dark"
+for size in 3840x2160 2560x1440 1920x1080; do
+  w="${size%x*}"
+  h="${size#*x}"
+  rsvg-convert -w "$w" -h "$h" "$src/wallpaper-light.svg" -o "$walls/images/$size.png"
+  rsvg-convert -w "$w" -h "$h" "$src/wallpaper-dark.svg" -o "$walls/images_dark/$size.png"
+done
+cp "$walls/images/1920x1080.png" "$walls/screenshot.png"
+
+rsvg-convert -w 128 -h 128 /usr/share/pixmaps/crestline-logo.svg \
+  -o /usr/share/plymouth/themes/crestline/logo.png
+
+gtk-update-icon-cache -f -q /usr/share/icons/Crestline
+
+echo "==> Branding rendered"

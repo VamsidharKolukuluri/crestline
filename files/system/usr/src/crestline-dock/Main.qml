@@ -1,0 +1,167 @@
+import QtQuick
+import org.kde.taskmanager as TaskManager
+import Crestline.Dock
+
+Window {
+    id: root
+
+    // Shown from main.cpp once the layer-shell settings are applied.
+    visible: false
+    color: "transparent"
+    title: "Crestline Dock"
+
+    readonly property int iconSize: 52
+    readonly property int spacing: 6
+    readonly property int padding: 8
+    readonly property int bottomGap: 8
+    readonly property int radius: 20 // keep equal to DockCornerRadius in kwinrc
+    readonly property real maxZoom: 1.75
+    readonly property int tooltipRoom: 40
+    readonly property int exclusiveZone: iconSize + padding * 2 + bottomGap
+    readonly property bool dark: Qt.styleHints.colorScheme === Qt.ColorScheme.Dark
+
+    readonly property int separatorWidth: 1
+    // Width of the icon row (apps, separator, Trash) when nothing is magnified.
+    readonly property real restRowWidth: (repeater.count + 1) * (iconSize + spacing) + separatorWidth
+
+    // 0 when the pointer is away, 1 while it is over the dock; animated so zoom eases in and out.
+    property real hoverAmount: pointer.hovered ? 1 : 0
+    Behavior on hoverAmount {
+        NumberAnimation { duration: 180; easing.type: Easing.OutCubic }
+    }
+
+    width: Math.ceil(restRowWidth + iconSize * 3 + padding * 2)
+    height: Math.ceil(iconSize * maxZoom) + padding + bottomGap + tooltipRoom
+
+    // Magnification for an icon whose resting centre is `centre` (in window coordinates).
+    function zoomAt(centre) {
+        const distance = pointer.point.position.x - centre;
+        const reach = iconSize * 1.25;
+        return 1 + (maxZoom - 1) * hoverAmount * Math.exp(-(distance * distance) / (2 * reach * reach));
+    }
+
+    // Resting centre of the icon in `slot`: app slots first, then Trash after the separator.
+    function slotCentre(slot, afterSeparator) {
+        const left = (width - restRowWidth) / 2;
+        return left + slot * (iconSize + spacing) + (afterSeparator ? separatorWidth + spacing : 0) + iconSize / 2;
+    }
+
+    // Click on an app: launch it, bring it forward, or minimise it if it is already in front.
+    function activateTask(index, task, button) {
+        const idx = tasksModel.makeModelIndex(index);
+        if (button === Qt.MiddleButton) {
+            tasksModel.requestNewInstance(idx);
+        } else if (task.IsGroupParent) {
+            tasksModel.requestActivate(tasksModel.makeModelIndex(index, 0));
+        } else if (task.IsActive && !task.IsLauncher) {
+            tasksModel.requestToggleMinimized(idx);
+        } else {
+            tasksModel.requestActivate(idx);
+        }
+    }
+
+    function updateRegions() {
+        const glass = Qt.rect(background.x, background.y, background.width, background.height);
+        DockHelper.setBlurRegion(root, glass);
+        DockHelper.setInputRegion(root, pointer.hovered ? Qt.rect(0, 0, 0, 0) : glass);
+    }
+
+    onVisibleChanged: if (visible) Qt.callLater(updateRegions)
+
+    TaskManager.TasksModel {
+        id: tasksModel
+        groupMode: TaskManager.TasksModel.GroupApplications
+        sortMode: TaskManager.TasksModel.SortManual
+        launchInPlace: true
+        separateLaunchers: false
+        filterByVirtualDesktop: false
+        filterByScreen: false
+        filterByActivity: false
+        launcherList: [
+            "applications:org.kde.dolphin.desktop",
+            "applications:org.mozilla.firefox.desktop",
+            "applications:org.kde.konsole.desktop",
+            "applications:org.kde.discover.desktop",
+            "applications:systemsettings.desktop"
+        ]
+    }
+
+    // Everything visual lives in one Item so the hover handler has an item to attach to.
+    Item {
+        anchors.fill: parent
+
+        HoverHandler {
+            id: pointer
+            onHoveredChanged: root.updateRegions()
+        }
+
+        // The glass slab. Icons rise out of it when magnified, like on macOS.
+        Rectangle {
+            id: background
+            anchors.horizontalCenter: parent.horizontalCenter
+            anchors.bottom: parent.bottom
+            anchors.bottomMargin: root.bottomGap
+            width: row.width + root.padding * 2
+            height: root.iconSize + root.padding * 2
+            radius: root.radius
+            color: root.dark ? Qt.rgba(0.08, 0.09, 0.16, 0.35) : Qt.rgba(1, 1, 1, 0.28)
+            border.width: 1
+            border.color: Qt.rgba(1, 1, 1, root.dark ? 0.18 : 0.55)
+
+            onXChanged: root.updateRegions()
+            onWidthChanged: root.updateRegions()
+
+            // Soft highlight across the top half, for the glass sheen.
+            Rectangle {
+                anchors.fill: parent
+                anchors.margins: 1
+                radius: root.radius - 1
+                gradient: Gradient {
+                    GradientStop { position: 0.0; color: Qt.rgba(1, 1, 1, root.dark ? 0.10 : 0.30) }
+                    GradientStop { position: 0.5; color: Qt.rgba(1, 1, 1, 0) }
+                }
+            }
+        }
+
+        Row {
+            id: row
+            anchors.horizontalCenter: parent.horizontalCenter
+            anchors.bottom: parent.bottom
+            spacing: root.spacing
+
+            Repeater {
+                id: repeater
+                model: tasksModel
+
+                delegate: DockItem {
+                    required property int index
+                    required property var model
+
+                    dock: root
+                    restCentre: root.slotCentre(index, false)
+                    iconSource: model.decoration
+                    label: model.display
+                    running: !model.IsLauncher
+                    starting: model.IsStartup === true
+                    onTapped: button => root.activateTask(index, model, button)
+                }
+            }
+
+            Rectangle {
+                width: root.separatorWidth
+                height: root.iconSize * 0.75
+                anchors.bottom: parent.bottom
+                anchors.bottomMargin: root.bottomGap + root.padding + root.iconSize * 0.125
+                color: root.dark ? Qt.rgba(1, 1, 1, 0.22) : Qt.rgba(0, 0, 0, 0.16)
+            }
+
+            DockItem {
+                dock: root
+                restCentre: root.slotCentre(repeater.count, true)
+                iconSource: "user-trash"
+                label: qsTr("Trash")
+                onTapped: Qt.openUrlExternally("trash:/")
+            }
+        }
+    }
+}

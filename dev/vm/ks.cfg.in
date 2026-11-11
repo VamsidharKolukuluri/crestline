@@ -1,0 +1,59 @@
+# Unattended Fedora KDE install for the Crestline dev VM.
+# create.sh fills in @SSH_PUBKEY@ and @RELEASE@.
+text
+url --url=https://dl.fedoraproject.org/pub/fedora/linux/releases/@RELEASE@/Everything/aarch64/os/
+repo --name=updates --mirrorlist=https://mirrors.fedoraproject.org/mirrorlist?repo=updates-released-f@RELEASE@&arch=aarch64
+
+lang en_US.UTF-8
+keyboard us
+timezone Etc/UTC
+network --bootproto=dhcp --hostname=crestline-dev
+
+rootpw --lock
+user --name=crest --password=crestline --plaintext --groups=wheel
+sshkey --username=crest "@SSH_PUBKEY@"
+
+zerombr
+clearpart --all --initlabel
+autopart
+bootloader --timeout=1
+firstboot --disable
+services --enabled=sshd
+poweroff
+
+%packages
+@^kde-desktop-environment
+openssh-server
+git
+rsms-inter-fonts
+librsvg2-tools
+-plasma-welcome
+%end
+
+%post
+# Dev VM conveniences: passwordless sudo, auto-login and no screen lock, so screenshots can be taken unattended.
+echo 'crest ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/crest
+chmod 440 /etc/sudoers.d/crest
+
+# Fedora 45 uses Plasma Login Manager. Skip its first-run wizard and log straight in as crest.
+touch /etc/plasma-setup-done
+mkdir -p /etc/plasmalogin.conf.d
+cat > /etc/plasmalogin.conf.d/50-crestline-dev.conf <<'EOF'
+[Autologin]
+User=crest
+Session=plasma
+EOF
+systemctl set-default graphical.target
+
+cat > /etc/xdg/kscreenlockerrc <<'EOF'
+[Daemon]
+Autolock=false
+LockOnResume=false
+EOF
+
+cat > /etc/xdg/powerdevilrc <<'EOF'
+[AC][Display]
+TurnOffDisplayWhenIdle=false
+DimDisplayWhenIdle=false
+EOF
+%end

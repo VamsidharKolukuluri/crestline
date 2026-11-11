@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Crestline
+Description=Crestline boot splash
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/crestline
+ScriptFile=/usr/share/plymouth/themes/crestline/crestline.script
