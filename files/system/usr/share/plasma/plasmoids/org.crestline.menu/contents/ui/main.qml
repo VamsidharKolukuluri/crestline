@@ -16,16 +16,31 @@ PlasmoidItem {
 
     readonly property string logoutPrompt: "dbus-send --session --type=method_call --dest=org.kde.LogoutPrompt /LogoutPrompt org.kde.LogoutPrompt."
 
+    // "glossy" or "frosted"; read from crestline-glass each time the menu opens.
+    property string glassStyle: "glossy"
+
     function run(command) {
         root.expanded = false;
         executable.connectSource(command);
     }
 
+    function setGlass(style) {
+        root.glassStyle = style;
+        executable.connectSource("crestline-glass " + style);
+    }
+
+    onExpandedChanged: if (expanded) executable.connectSource("crestline-glass status")
+
     P5Support.DataSource {
         id: executable
         engine: "executable"
         connectedSources: []
-        onNewData: source => disconnectSource(source)
+        onNewData: (source, data) => {
+            if (source === "crestline-glass status") {
+                root.glassStyle = data.stdout.trim() || "glossy";
+            }
+            disconnectSource(source);
+        }
     }
 
     component Entry: PlasmaComponents.ItemDelegate {
@@ -60,6 +75,30 @@ PlasmoidItem {
         Entry {
             text: i18n("App Store…")
             command: "plasma-discover"
+        }
+        Divider {}
+        // Glass look for the dock, menu bar and menus. Applies immediately; the menu stays open.
+        RowLayout {
+            Layout.fillWidth: true
+            Layout.leftMargin: Kirigami.Units.largeSpacing
+            Layout.rightMargin: Kirigami.Units.smallSpacing
+            spacing: Kirigami.Units.smallSpacing
+
+            PlasmaComponents.Label {
+                text: i18n("Glass")
+                Layout.fillWidth: true
+            }
+            // Not checkable: clicking would set `checked` itself and break the binding to glassStyle.
+            PlasmaComponents.ToolButton {
+                text: i18n("Glossy")
+                checked: root.glassStyle === "glossy"
+                onClicked: root.setGlass("glossy")
+            }
+            PlasmaComponents.ToolButton {
+                text: i18n("Frosted")
+                checked: root.glassStyle === "frosted"
+                onClicked: root.setGlass("frosted")
+            }
         }
         Divider {}
         Entry {

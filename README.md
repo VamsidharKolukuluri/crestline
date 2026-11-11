@@ -9,7 +9,8 @@
 - **Crestline Dock**: magnifying dock with running dots, launch bounce, tooltips, separator and Trash;
   right-click for New Window, Keep in Dock / Remove from Dock and Quit; drag icons to rearrange (saved);
   right-click the Trash to open or empty it (with a confirmation that defaults to Cancel)
-- Liquid Glass-style blur and edge refraction on the dock, menu bar and menus
+- Liquid Glass on the dock, menu bar and menus, in two looks: **Glossy** (clear, refractive, bright rims;
+  the default) and **Frosted** (soft, heavily blurred). Switch in the Crestline menu or with `crestline-glass`
 - Window buttons on the left (close, minimise, maximise), light WhiteSur styling and the Inter font
 - **Crestline Launchpad**: full-screen app grid over the frosted desktop, with search and pages (dock button or Cmd+A)
 - Spotlight-style search on Cmd+Space, Mission Control on Meta+W (top-left hot corner configured, untested on hardware)
@@ -45,6 +46,7 @@ Brand sources (SVG) are in `files/system/usr/share/crestline/branding/`. PNGs ar
 | `files/system/usr/src/crestline-dock/` | Crestline Dock source (Qt Quick + LayerShellQt + KDE's task manager) |
 | `files/system/usr/src/crestline-launchpad/` | Crestline Launchpad source (Qt Quick + LayerShellQt + KService/KIO) |
 | `files/scripts/build-glass.sh` | Builds the glass KWin effect against the image's exact KWin version |
+| `files/system/usr/bin/crestline-glass` | Switches the glass between `glossy` and `frosted` for the current user |
 | `files/scripts/build-apps.sh` | Builds Crestline Dock and Crestline Launchpad |
 | `files/scripts/install-themes.sh` | Installs WhiteSur's Plasma style, colours and window decorations (not its icons, wallpapers or global themes) |
 | `files/system/usr/libexec/crestline/generate-app-tiles.py` | Puts every installed app's own icon on a Crestline tile (run at build time) |

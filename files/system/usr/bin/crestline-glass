@@ -1,0 +1,70 @@
+#!/usr/bin/env bash
+# Switches Crestline's glass between two looks, for the current user:
+#   glossy   clear glass with strong edge refraction and bright rims (Liquid Glass-like; the default)
+#   frosted  soft, heavily blurred glass with a fine grain
+# Usage: crestline-glass glossy|frosted|status
+# The dock follows the choice through ~/.config/crestlinerc; KWin reloads the effect immediately.
+set -euo pipefail
+
+style="${1:-status}"
+
+current() {
+  local value
+  value="$(kreadconfig6 --file crestlinerc --group Appearance --key Glass)"
+  echo "${value:-glossy}"
+}
+
+set_glass() {
+  kwriteconfig6 --file kwinrc --group Effect-blurplus --key "$1" "$2"
+}
+
+case "$style" in
+  status)
+    current
+    exit 0
+    ;;
+  glossy)
+    set_glass BlurStrength 4
+    set_glass DockBlurStrength 3
+    set_glass NoiseStrength 0
+    set_glass Saturation 1.45
+    set_glass Brightness 1.0
+    set_glass Contrast 1.05
+    set_glass RefractionStrength 14
+    set_glass RefractionEdgeSize 30
+    set_glass RefractionBevelIntensity 18
+    set_glass RefractionRGBFringing 1
+    set_glass RimSpecular true
+    set_glass RimSpecularScale 12
+    set_glass RimSpecularTopLeft true
+    set_glass RimSpecularBottomRight true
+    set_glass EdgeLightingDock true
+    ;;
+  frosted)
+    set_glass BlurStrength 11
+    set_glass DockBlurStrength 10
+    set_glass NoiseStrength 3
+    set_glass Saturation 1.25
+    set_glass Brightness 1.0
+    set_glass Contrast 1.0
+    set_glass RefractionStrength 3
+    set_glass RefractionEdgeSize 16
+    set_glass RefractionBevelIntensity 6
+    set_glass RefractionRGBFringing 0
+    set_glass RimSpecular true
+    set_glass RimSpecularScale 8
+    set_glass RimSpecularTopLeft false
+    set_glass RimSpecularBottomRight false
+    set_glass EdgeLightingDock true
+    ;;
+  *)
+    echo "usage: crestline-glass glossy|frosted|status" >&2
+    exit 2
+    ;;
+esac
+
+kwriteconfig6 --file crestlinerc --group Appearance --key Glass "$style"
+
+# Ask KWin to reload the glass effect with the new settings (no-op outside a Plasma session).
+dbus-send --session --type=method_call --dest=org.kde.KWin /Effects org.kde.kwin.Effects.reconfigureEffect string:glass 2>/dev/null || true
+echo "$style"

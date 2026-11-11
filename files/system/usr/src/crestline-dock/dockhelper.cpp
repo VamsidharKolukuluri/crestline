@@ -6,15 +6,23 @@
 #include <QProcess>
 #include <QPushButton>
 #include <QRegion>
+#include <QSettings>
 #include <QStandardPaths>
 
 DockHelper::DockHelper(QObject *parent)
     : QObject(parent)
     , m_trashFiles(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/Trash/files"))
+    , m_configFile(QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QStringLiteral("/crestlinerc"))
 {
     // Watch the data dir too, so a Trash folder that doesn't exist yet is picked up once created.
     connect(&m_watcher, &QFileSystemWatcher::directoryChanged, this, &DockHelper::updateTrash);
     updateTrash();
+
+    // kwriteconfig6 replaces the file rather than editing it, so watch the config dir as well.
+    m_configWatcher.addPath(QFileInfo(m_configFile).path());
+    connect(&m_configWatcher, &QFileSystemWatcher::directoryChanged, this, &DockHelper::updateGlassStyle);
+    connect(&m_configWatcher, &QFileSystemWatcher::fileChanged, this, &DockHelper::updateGlassStyle);
+    updateGlassStyle();
 }
 
 void DockHelper::setInputRegion(QWindow *window, const QRectF &rect)
@@ -52,6 +60,23 @@ void DockHelper::emptyTrash()
     box.exec();
     if (box.clickedButton() == empty) {
         QProcess::startDetached(QStringLiteral("ktrash6"), {QStringLiteral("--empty")});
+    }
+}
+
+QString DockHelper::glassStyle() const
+{
+    return m_glassStyle;
+}
+
+void DockHelper::updateGlassStyle()
+{
+    if (QFileInfo::exists(m_configFile) && !m_configWatcher.files().contains(m_configFile)) {
+        m_configWatcher.addPath(m_configFile);
+    }
+    const QString style = QSettings(m_configFile, QSettings::IniFormat).value(QStringLiteral("Appearance/Glass"), QStringLiteral("glossy")).toString();
+    if (style != m_glassStyle) {
+        m_glassStyle = style;
+        Q_EMIT glassStyleChanged();
     }
 }
 

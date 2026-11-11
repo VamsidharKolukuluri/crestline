@@ -14,6 +14,8 @@ class DockHelper : public QObject
     QML_SINGLETON
     // Whether the home Trash has anything in it (drives the full/empty Trash icon).
     Q_PROPERTY(bool trashFull READ trashFull NOTIFY trashFullChanged)
+    // "glossy" or "frosted", from ~/.config/crestlinerc (set by crestline-glass).
+    Q_PROPERTY(QString glassStyle READ glassStyle NOTIFY glassStyleChanged)
 
 public:
     explicit DockHelper(QObject *parent = nullptr);
@@ -28,14 +30,20 @@ public:
     Q_INVOKABLE void emptyTrash();
 
     bool trashFull() const;
+    QString glassStyle() const;
 
 Q_SIGNALS:
     void trashFullChanged();
+    void glassStyleChanged();
 
 private:
     void updateTrash();
+    void updateGlassStyle();
 
     QString m_trashFiles;
     QFileSystemWatcher m_watcher;
     bool m_trashFull = false;
+    QString m_configFile;
+    QFileSystemWatcher m_configWatcher;
+    QString m_glassStyle = QStringLiteral("glossy");
 };

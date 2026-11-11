@@ -21,6 +21,8 @@ Window {
     readonly property int tooltipRoom: 40
     readonly property int exclusiveZone: iconSize + padding * 2 + bottomGap
     readonly property bool dark: Qt.styleHints.colorScheme === Qt.ColorScheme.Dark
+    // Glossy: clear glass with a bright edge, so KWin's refraction shows through. Frosted: milky slab.
+    readonly property bool glossy: DockHelper.glassStyle !== "frosted"
 
     readonly property int separatorWidth: 1
     // Width of the icon row (Launchpad, apps, separator, Trash) when nothing is magnified.
@@ -190,9 +192,11 @@ Window {
             width: row.width + root.padding * 2
             height: root.iconSize + root.padding * 2
             radius: root.radius
-            color: root.dark ? Qt.rgba(0.08, 0.09, 0.16, 0.35) : Qt.rgba(1, 1, 1, 0.28)
+            color: root.glossy
+                ? (root.dark ? Qt.rgba(0.08, 0.09, 0.16, 0.16) : Qt.rgba(1, 1, 1, 0.10))
+                : (root.dark ? Qt.rgba(0.08, 0.09, 0.16, 0.35) : Qt.rgba(1, 1, 1, 0.28))
             border.width: 1
-            border.color: Qt.rgba(1, 1, 1, root.dark ? 0.18 : 0.55)
+            border.color: Qt.rgba(1, 1, 1, root.glossy ? (root.dark ? 0.32 : 0.80) : (root.dark ? 0.18 : 0.55))
 
             onXChanged: root.updateRegions()
             onWidthChanged: root.updateRegions()
@@ -203,8 +207,8 @@ Window {
                 anchors.margins: 1
                 radius: root.radius - 1
                 gradient: Gradient {
-                    GradientStop { position: 0.0; color: Qt.rgba(1, 1, 1, root.dark ? 0.10 : 0.30) }
-                    GradientStop { position: 0.5; color: Qt.rgba(1, 1, 1, 0) }
+                    GradientStop { position: 0.0; color: Qt.rgba(1, 1, 1, root.glossy ? (root.dark ? 0.18 : 0.45) : (root.dark ? 0.10 : 0.30)) }
+                    GradientStop { position: root.glossy ? 0.42 : 0.5; color: Qt.rgba(1, 1, 1, 0) }
                 }
             }
         }

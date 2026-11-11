@@ -24,21 +24,28 @@ TopLeft=None
 BorderActivate=7
 
 # Liquid Glass look for the glass effect: refraction at the edges, bright rims, rounded corners.
+# Glass defaults = the "glossy" preset of crestline-glass (keep the two in step); "frosted" is the other.
 [Effect-blurplus]
 BlurDocks=true
 BlurMenus=true
 BlurDecorations=true
-BlurStrength=8
-DockBlurStrength=7
-Saturation=1.4
-RefractionStrength=8
-RefractionEdgeSize=24
+BlurStrength=4
+DockBlurStrength=3
+NoiseStrength=0
+Saturation=1.45
+Brightness=1.0
+Contrast=1.05
+RefractionStrength=14
+RefractionEdgeSize=30
+RefractionBevelIntensity=18
 RefractionRGBFringing=1
 BodyRefraction=false
-# Refraction on the dock, menu bar, menus and OSDs only; app windows and Launchpad get plain frosted blur.
+# Refraction on the dock, menu bar, menus and OSDs only; app windows and Launchpad get plain blur.
 RefractionExcludeWindows=true
 RimSpecular=true
 RimSpecularScale=12
+RimSpecularTopLeft=true
+RimSpecularBottomRight=true
 # Bright edges on the dock only; on full-screen surfaces (Launchpad) they draw a frame around the screen.
 EdgeLighting=false
 EdgeLightingDock=true
