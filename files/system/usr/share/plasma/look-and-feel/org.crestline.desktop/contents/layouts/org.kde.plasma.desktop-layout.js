@@ -4,11 +4,12 @@
 // ---- Menu bar ----
 var bar = new Panel;
 bar.location = "top";
-bar.height = 28;
+bar.height = 24; // docs/DESIGN.md: menu bar 24px
 bar.floating = false;
 
 bar.addWidget("org.crestline.menu"); // logo menu: about, settings, sleep, restart, shut down
 
+bar.addWidget("org.crestline.appname"); // the focused app's name in bold
 bar.addWidget("org.kde.plasma.appmenu"); // global menu for the focused app
 bar.addWidget("org.kde.plasma.panelspacer");
 bar.addWidget("org.kde.plasma.systemtray");

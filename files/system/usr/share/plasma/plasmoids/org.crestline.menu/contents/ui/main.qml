@@ -11,7 +11,7 @@ PlasmoidItem {
     id: root
 
     // Plasma draws the menu-bar button from this icon; clicking it opens the popup below.
-    Plasmoid.icon: "/usr/share/pixmaps/crestline-logo.svg"
+    Plasmoid.icon: "crestline-logo-symbolic" // single colour, like the other menu-bar icons
     preferredRepresentation: compactRepresentation
 
     readonly property string logoutPrompt: "dbus-send --session --type=method_call --dest=org.kde.LogoutPrompt /LogoutPrompt org.kde.LogoutPrompt."

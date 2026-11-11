@@ -1,0 +1,18 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Crestline"
+            }
+        ],
+        "Category": "Windows and Tasks",
+        "Description": "The focused app's name in bold, before its menus",
+        "Icon": "crestline-logo",
+        "Id": "org.crestline.appname",
+        "License": "GPL-3.0-or-later",
+        "Name": "App Name",
+        "Version": "0.1"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

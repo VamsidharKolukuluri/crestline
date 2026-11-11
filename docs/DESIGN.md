@@ -1,0 +1,61 @@
+# Crestline design spec
+
+The numbers every Crestline surface is checked against. They follow macOS (Tahoe) proportions in
+logical pixels at 100% scale. When a surface disagrees with this file, the surface is wrong.
+
+## Type
+
+| Use | Face | Size | Weight |
+|---|---|---|---|
+| UI text, menus, labels | Inter | 13px (10pt) | Regular 400 |
+| Menu bar app name | Inter | 13px | Bold 700 |
+| Window titles | Inter | 13px | Semibold 600 |
+| Secondary text, captions | Inter | 11px (8pt) | Regular, 70% opacity |
+| Spotlight field | Inter | 22px | Regular |
+| Launchpad labels | Inter | 13px | Regular, white with soft shadow |
+
+Rendering: greyscale anti-aliasing, no hinting (`XftHintStyle=hintnone`, `XftSubPixel=none`).
+
+## Spacing
+
+A 4px grid. Common steps: 4, 8, 12, 16, 20, 24.
+
+| Element | Value |
+|---|---|
+| Gap between menu titles | 20px (10px padding each side) |
+| Menu bar status icons | 16px glyphs, 12–14px apart |
+| Popup and menu inner padding | 6px around, items 22–24px tall |
+| Control Center tiles | 8px gaps, 12px inner padding |
+| Dock icon spacing | 6px |
+| Dock padding | 8px around the icons |
+
+## Sizes and radii
+
+| Element | Size | Corner radius |
+|---|---|---|
+| Menu bar | 24px tall, full width, no bottom line | — |
+| Dock | 52px icons at rest, 1.75× magnified | 20px |
+| Dock running dot | 4–5px, 2px above the dock's bottom edge | round |
+| Windows | — | 14px (10px when maximised: square) |
+| Menus, popups, tooltips | — | 12px |
+| Control Center tiles | 48px tall | 14px |
+| App icons | rounded square, 56/64 of the canvas | ~23% of the side (13/56) |
+| Launchpad icons | 80px | as app icons |
+
+## Colour
+
+| Token | Light | Dark |
+|---|---|---|
+| Accent | `#5B8CFF` | `#7FA6FF` |
+| Night (splash, dark sky) | — | `#070B1D` |
+| Glass fill (dock) | white 10% (glossy) / 28% (frosted) | night 16% / 35% |
+| Glass edge | white 80% (glossy) / 55% (frosted) | white 32% / 18% |
+
+## Motion
+
+| Interaction | Duration | Easing |
+|---|---|---|
+| Dock magnify in/out | 180ms | OutCubic |
+| Launch bounce | 280ms up, 280ms down | OutQuad / InQuad |
+| Launchpad open / close | 260ms / 180ms | OutCubic / InCubic |
+| Popover appear | 200ms | OutCubic |
