@@ -81,7 +81,7 @@ An installable ISO comes later, generated with `bluebuild generate-iso`.
 
 ## Known gaps
 
-- Dock: Trash doesn't show when it's full; a newly pinned app goes to the end rather than staying in place.
+- Dock: a newly pinned app goes to the end rather than staying in place; no "Empty Trash" menu yet.
 - The image builds for x86-64 only; ARM (Snapdragon laptops, Macs) is still to do.
 - Most icons still come from WhiteSur, which imitates Apple's icons closely.
 

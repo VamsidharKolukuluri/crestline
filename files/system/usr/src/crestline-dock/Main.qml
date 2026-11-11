@@ -228,7 +228,7 @@ Window {
             DockItem {
                 dock: root
                 restCentre: root.slotCentre(repeater.count + 1, true)
-                iconSource: "user-trash"
+                iconSource: DockHelper.trashFull ? "user-trash-full" : "user-trash"
                 label: qsTr("Trash")
                 onTapped: button => { if (button === Qt.LeftButton) Qt.openUrlExternally("trash:/"); }
             }
