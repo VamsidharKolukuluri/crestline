@@ -60,7 +60,7 @@ Item {
     }
 
     TapHandler {
-        acceptedButtons: Qt.LeftButton | Qt.MiddleButton
+        acceptedButtons: Qt.LeftButton | Qt.MiddleButton | Qt.RightButton
         onTapped: (eventPoint, button) => item.tapped(button)
     }
 

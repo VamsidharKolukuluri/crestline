@@ -2,6 +2,7 @@
 # Moves the VM's pointer to x,y (screen pixels, 1920x1080) and optionally clicks:
 #   dev/vm/click.sh 960 540          # move and left-click
 #   dev/vm/click.sh 960 540 move     # move only (hover)
+#   dev/vm/click.sh 960 540 right    # move and right-click
 # Uses QMP because the HMP monitor's mouse_move only sends relative motion, which the tablet ignores.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -28,10 +29,14 @@ def cmd(execute, **arguments):
 f.readline()  # greeting
 cmd("qmp_capabilities")
 abs_ = lambda axis, v, size: {"type": "abs", "data": {"axis": axis, "value": v * 32767 // size}}
-cmd("input-send-event", events=[abs_("x", x, 1920), abs_("y", y, 1080)])
-if action == "click":
+# Glide in over a few steps like a real mouse: Qt menus ignore clicks until the pointer has moved inside them.
+for step in range(10, -1, -1):
+    cmd("input-send-event", events=[abs_("x", x - step * 3, 1920), abs_("y", y, 1080)])
+    time.sleep(0.02)
+if action in ("click", "right"):
+    button = "right" if action == "right" else "left"
     time.sleep(0.1)
     for down in (True, False):
-        cmd("input-send-event", events=[{"type": "btn", "data": {"button": "left", "down": down}}])
+        cmd("input-send-event", events=[{"type": "btn", "data": {"button": button, "down": down}}])
         time.sleep(0.05)
 PYEOF

@@ -3,7 +3,8 @@
 **Reach the crest.** A macOS-inspired Linux desktop built on Fedora Atomic (KDE Plasma) with [BlueBuild](https://blue-build.org).
 
 - Frosted menu bar along the top with the focused app's menus, status icons and clock
-- **Crestline Dock**: magnifying dock with running dots, launch bounce, tooltips, separator and Trash
+- **Crestline Dock**: magnifying dock with running dots, launch bounce, tooltips, separator and Trash;
+  right-click for New Window, Keep in Dock / Remove from Dock and Quit (pins are saved)
 - Liquid Glass-style blur and edge refraction on the dock, menu bar and menus
 - Window buttons on the left (close, minimise, maximise), light WhiteSur styling and the Inter font
 - Spotlight-style search on Cmd+Space, Mission Control in the top-left corner (or Meta+W)
@@ -57,7 +58,8 @@ Needs `brew install qemu`. The VM lives in `~/VMs/crestline-dev` (user `crest`, 
 
 `apply.sh` takes `SKIP_GLASS=1` / `SKIP_DOCK=1` to skip recompiling those, and `SKIP_SYSTEM=1` to only re-login.
 The VM has no GPU, so glass renders slowly in software and KWin turns animations such as the genie effect off;
-judge those on real hardware.
+judge those on real hardware. The VM's virtual mouse can open menus but not pick items in them; use the
+keyboard instead (QEMU monitor `sendkey down` / `sendkey ret`).
 
 ## 2. Build the real image
 
@@ -78,7 +80,7 @@ An installable ISO comes later, generated with `bluebuild generate-iso`.
 ## Known gaps
 
 - Launchpad: KDE's Application Dashboard doesn't look like macOS; Crestline needs its own.
-- Dock: no right-click menu yet (Quit, Keep in Dock); Trash doesn't show when it's full.
+- Dock: Trash doesn't show when it's full; a newly pinned app goes to the end rather than staying in place.
 - The image builds for x86-64 only; ARM (Snapdragon laptops, Macs) is still to do.
 - Most icons still come from WhiteSur, which imitates Apple's icons closely.
 

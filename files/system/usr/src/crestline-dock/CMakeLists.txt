@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.22)
 project(crestline-dock VERSION 0.1 LANGUAGES CXX)
 
-find_package(Qt6 6.6 REQUIRED COMPONENTS Gui Qml Quick)
+find_package(Qt6 6.6 REQUIRED COMPONENTS Gui Qml Quick Widgets)
 find_package(LayerShellQt REQUIRED)
 find_package(KF6WindowSystem REQUIRED)
 include(GNUInstallDirs)
@@ -16,7 +16,7 @@ qt_add_qml_module(crestline-dock
 )
 
 target_link_libraries(crestline-dock PRIVATE
-    Qt6::Gui Qt6::Qml Qt6::Quick
+    Qt6::Gui Qt6::Qml Qt6::Quick Qt6::Widgets
     LayerShellQt::Interface
     KF6::WindowSystem
 )

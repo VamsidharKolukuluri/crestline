@@ -1,4 +1,6 @@
+import QtCore
 import QtQuick
+import org.kde.plasma.extras as PlasmaExtras
 import org.kde.taskmanager as TaskManager
 import Crestline.Dock
 
@@ -47,9 +49,11 @@ Window {
     }
 
     // Click on an app: launch it, bring it forward, or minimise it if it is already in front.
-    function activateTask(index, task, button) {
+    function activateTask(index, task, button, item) {
         const idx = tasksModel.makeModelIndex(index);
-        if (button === Qt.MiddleButton) {
+        if (button === Qt.RightButton) {
+            openTaskMenu(index, task, item);
+        } else if (button === Qt.MiddleButton) {
             tasksModel.requestNewInstance(idx);
         } else if (task.IsGroupParent) {
             tasksModel.requestActivate(tasksModel.makeModelIndex(index, 0));
@@ -58,6 +62,16 @@ Window {
         } else {
             tasksModel.requestActivate(idx);
         }
+    }
+
+    function openTaskMenu(index, task, item) {
+        taskMenu.taskIndex = index;
+        taskMenu.pinned = task.HasLauncher === true;
+        taskMenu.running = !task.IsLauncher;
+        taskMenu.launcherUrl = task.LauncherUrlWithoutIcon ? task.LauncherUrlWithoutIcon.toString() : "";
+        // Above the icon, positioned the way Plasma positions its own panel menus.
+        taskMenu.visualParent = item;
+        taskMenu.openRelative();
     }
 
     function updateRegions() {
@@ -77,13 +91,60 @@ Window {
         filterByVirtualDesktop: false
         filterByScreen: false
         filterByActivity: false
-        launcherList: [
+
+        // Pinned apps are loaded from and saved to the dock's settings.
+        Component.onCompleted: launcherList = settings.launchers
+        onLauncherListChanged: settings.launchers = launcherList
+    }
+
+    Settings {
+        id: settings
+        category: "Dock"
+        property var launchers: [
             "applications:org.kde.dolphin.desktop",
             "applications:org.mozilla.firefox.desktop",
             "applications:org.kde.konsole.desktop",
             "applications:org.kde.discover.desktop",
             "applications:systemsettings.desktop"
         ]
+    }
+
+    // Right-click menu for an app. A QMenu, which KWin places correctly next to layer-shell surfaces.
+    PlasmaExtras.Menu {
+        id: taskMenu
+        placement: PlasmaExtras.Menu.TopPosedLeftAlignedPopup
+
+        property int taskIndex: -1
+        property bool pinned: false
+        property bool running: false
+        property string launcherUrl: ""
+
+        PlasmaExtras.MenuItem {
+            text: qsTr("New Window")
+            onClicked: tasksModel.requestNewInstance(tasksModel.makeModelIndex(taskMenu.taskIndex))
+        }
+        PlasmaExtras.MenuItem {
+            separator: true
+        }
+        PlasmaExtras.MenuItem {
+            text: taskMenu.pinned ? qsTr("Remove from Dock") : qsTr("Keep in Dock")
+            enabled: taskMenu.launcherUrl.length > 0
+            onClicked: {
+                if (taskMenu.pinned) {
+                    tasksModel.requestRemoveLauncher(taskMenu.launcherUrl);
+                } else {
+                    tasksModel.requestAddLauncher(taskMenu.launcherUrl);
+                }
+            }
+        }
+        PlasmaExtras.MenuItem {
+            separator: true
+        }
+        PlasmaExtras.MenuItem {
+            text: qsTr("Quit")
+            enabled: taskMenu.running
+            onClicked: tasksModel.requestClose(tasksModel.makeModelIndex(taskMenu.taskIndex))
+        }
     }
 
     // Everything visual lives in one Item so the hover handler has an item to attach to.
@@ -134,6 +195,7 @@ Window {
                 model: tasksModel
 
                 delegate: DockItem {
+                    id: taskItem
                     required property int index
                     required property var model
 
@@ -143,7 +205,7 @@ Window {
                     label: model.display
                     running: !model.IsLauncher
                     starting: model.IsStartup === true
-                    onTapped: button => root.activateTask(index, model, button)
+                    onTapped: button => root.activateTask(index, model, button, taskItem)
                 }
             }
 
@@ -160,7 +222,7 @@ Window {
                 restCentre: root.slotCentre(repeater.count, true)
                 iconSource: "user-trash"
                 label: qsTr("Trash")
-                onTapped: Qt.openUrlExternally("trash:/")
+                onTapped: button => { if (button === Qt.LeftButton) Qt.openUrlExternally("trash:/"); }
             }
         }
     }

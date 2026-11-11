@@ -1,12 +1,16 @@
 // Crestline Dock: a macOS-style dock for KDE Plasma (Wayland), drawn as a layer-shell surface.
 #include <LayerShellQt/Window>
-#include <QGuiApplication>
+#include <QApplication>
 #include <QQmlApplicationEngine>
 #include <QQuickWindow>
 
 int main(int argc, char *argv[])
 {
-    QGuiApplication app(argc, argv);
+    // QApplication rather than QGuiApplication: the right-click menu is a QMenu (PlasmaExtras.Menu).
+    QApplication app(argc, argv);
+    // Settings (pinned apps) live in ~/.config/Crestline/crestline-dock.conf.
+    QGuiApplication::setOrganizationName(QStringLiteral("Crestline"));
+    QGuiApplication::setApplicationName(QStringLiteral("crestline-dock"));
     // Must match org.crestline.dock.desktop: KWin grants the window-management protocol based on it.
     QGuiApplication::setDesktopFileName(QStringLiteral("org.crestline.dock"));
 
