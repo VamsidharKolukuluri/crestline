@@ -12,8 +12,12 @@ Item {
     property string label
     property bool running: false
     property bool starting: false
+    // Apps can be dragged sideways to rearrange them; `moved` reports how far on release.
+    property bool draggable: false
+    property real dragOffset: 0
 
     signal tapped(int button)
+    signal moved(real offset)
 
     readonly property real zoom: dock.zoomAt(restCentre)
     readonly property real iconSide: dock.iconSize * zoom
@@ -21,6 +25,8 @@ Item {
 
     width: iconSide
     height: dock.height
+    z: drag.active ? 1 : 0
+    transform: Translate { x: item.dragOffset }
 
     Kirigami.Icon {
         id: icon
@@ -57,6 +63,20 @@ Item {
 
     HoverHandler {
         id: hover
+    }
+
+    DragHandler {
+        id: drag
+        enabled: item.draggable
+        target: null
+        yAxis.enabled: false
+        onActiveTranslationChanged: if (active) item.dragOffset = activeTranslation.x
+        onActiveChanged: {
+            if (!active) {
+                item.moved(item.dragOffset);
+                item.dragOffset = 0;
+            }
+        }
     }
 
     TapHandler {

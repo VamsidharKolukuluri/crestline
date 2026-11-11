@@ -7,7 +7,7 @@
   Force Quit, Sleep, Restart, Shut Down, Lock Screen, Log Out
 - "About This Computer" shows the Crestline name and logo
 - **Crestline Dock**: magnifying dock with running dots, launch bounce, tooltips, separator and Trash;
-  right-click for New Window, Keep in Dock / Remove from Dock and Quit (pins are saved)
+  right-click for New Window, Keep in Dock / Remove from Dock and Quit; drag icons to rearrange (saved)
 - Liquid Glass-style blur and edge refraction on the dock, menu bar and menus
 - Window buttons on the left (close, minimise, maximise), light WhiteSur styling and the Inter font
 - **Crestline Launchpad**: full-screen app grid over the frosted desktop, with search and pages (dock button or Cmd+A)
@@ -88,7 +88,7 @@ An installable ISO comes later, generated with `bluebuild generate-iso`.
 
 ## Known gaps
 
-- Dock: a newly pinned app goes to the end rather than staying in place; no "Empty Trash" menu yet.
+- Dock: a newly pinned app goes to the end (drag it back into place); no "Empty Trash" menu yet.
 - The image builds for x86-64 only; ARM (Snapdragon laptops, Macs) is still to do.
 - Most icons still come from WhiteSur, which imitates Apple's icons closely.
 

@@ -64,6 +64,15 @@ Window {
         }
     }
 
+    // Drop a dragged app `offset` pixels from where it started; the new order is saved with the pins.
+    function moveTask(index, offset) {
+        const target = Math.max(0, Math.min(repeater.count - 1, index + Math.round(offset / (iconSize + spacing))));
+        if (target !== index) {
+            tasksModel.move(index, target);
+            tasksModel.syncLaunchers();
+        }
+    }
+
     function openTaskMenu(index, task, item) {
         taskMenu.taskIndex = index;
         taskMenu.pinned = task.HasLauncher === true;
@@ -213,7 +222,9 @@ Window {
                     label: model.display
                     running: !model.IsLauncher
                     starting: model.IsStartup === true
+                    draggable: true
                     onTapped: button => root.activateTask(index, model, button, taskItem)
+                    onMoved: offset => root.moveTask(index, offset)
                 }
             }
 
