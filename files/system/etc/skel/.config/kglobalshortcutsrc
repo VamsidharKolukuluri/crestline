@@ -1,3 +1,4 @@
 # Cmd+Space (Meta+Space) opens search, like Spotlight. The usual KDE shortcuts still work.
+# Lives in /etc/skel because kglobalaccel only reads the user's own file, not /etc/xdg; new users get a copy.
 [services][org.kde.krunner.desktop]
 _launch=Meta+Space\tAlt+Space\tAlt+F2\tSearch
