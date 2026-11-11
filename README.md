@@ -12,7 +12,8 @@
 - Liquid Glass on the dock, menu bar and menus, in two looks: **Glossy** (clear, refractive, bright rims;
   the default) and **Frosted** (soft, heavily blurred). Switch in the Crestline menu or with `crestline-glass`
 - Window buttons on the left (close, minimise, maximise), light WhiteSur styling and the Inter font
-- **Crestline Launchpad**: full-screen app grid over the frosted desktop, with search and pages (dock button or Cmd+A)
+- **Crestline Launchpad**: full-screen app grid over the frosted desktop, with search and pages (dock button or Cmd+A);
+  system and developer tools live in a Utilities folder, and search finds them too
 - Spotlight-style search on Cmd+Space, Mission Control on Meta+W (top-left hot corner configured, untested on hardware)
 - Mac-style shortcuts (Cmd = the Meta/Windows key): Cmd+Q quit, Cmd+M minimise, Cmd+Tab switch,
   Cmd+Shift+3 / 4 / 5 screenshots

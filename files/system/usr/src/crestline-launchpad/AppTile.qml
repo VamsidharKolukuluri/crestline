@@ -1,20 +1,22 @@
 import QtQuick
 import org.kde.kirigami as Kirigami
 
-// One app in the Launchpad grid: a large icon with its name underneath.
+// One entry in the Launchpad grid: a large icon with its name underneath. A folder shows a frosted
+// tile with small previews of the apps inside.
 Item {
     id: tile
 
-    // {name, icon, row} from AppModel.get().
+    // {name, icon, row, isFolder, preview} from AppModel.get().
     required property var app
     signal activated()
+
+    readonly property bool isFolder: app.isFolder === true
 
     width: 136
     height: 128
 
-    Kirigami.Icon {
-        id: icon
-        source: tile.app.icon || "application-x-executable"
+    Item {
+        id: art
         width: 80
         height: 80
         anchors.horizontalCenter: parent.horizontalCenter
@@ -24,10 +26,42 @@ Item {
         Behavior on scale {
             NumberAnimation { duration: 120; easing.type: Easing.OutCubic }
         }
+
+        Kirigami.Icon {
+            anchors.fill: parent
+            visible: !tile.isFolder
+            source: tile.app.icon || "application-x-executable"
+        }
+
+        Rectangle {
+            anchors.fill: parent
+            anchors.margins: 4
+            visible: tile.isFolder
+            radius: 18
+            color: Qt.rgba(1, 1, 1, 0.22)
+            border.width: 1
+            border.color: Qt.rgba(1, 1, 1, 0.45)
+
+            Grid {
+                anchors.centerIn: parent
+                columns: 3
+                spacing: 4
+
+                Repeater {
+                    model: tile.isFolder ? tile.app.preview : []
+                    delegate: Kirigami.Icon {
+                        required property var modelData
+                        width: 18
+                        height: 18
+                        source: modelData
+                    }
+                }
+            }
+        }
     }
 
     Text {
-        anchors.top: icon.bottom
+        anchors.top: art.bottom
         anchors.topMargin: 8
         width: parent.width
         horizontalAlignment: Text.AlignHCenter

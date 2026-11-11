@@ -15,6 +15,8 @@ Window {
     readonly property int perPage: columns * rows
     readonly property int pageCount: Math.max(1, Math.ceil(apps.count / perPage))
     property bool leaving: false
+    // The Utilities folder is open on top of the grid.
+    property bool folderOpen: false
 
     // Zoom back out, then quit. Launchpad starts fresh each time it is opened.
     function dismiss() {
@@ -27,6 +29,14 @@ Window {
 
     AppModel {
         id: apps
+        onLaunched: root.dismiss()
+        onFolderRequested: root.folderOpen = true
+    }
+
+    // Contents of the Utilities folder.
+    AppModel {
+        id: utilities
+        utilitiesOnly: true
         onLaunched: root.dismiss()
     }
 
@@ -55,12 +65,15 @@ Window {
             font.family: "Inter"
             font.pixelSize: 14
             onTextChanged: {
+                root.folderOpen = false;
                 apps.filter = text;
                 pages.currentIndex = 0;
             }
             Keys.onReturnPressed: if (apps.count > 0) apps.launch(0)
             Keys.onEscapePressed: {
-                if (text.length > 0) {
+                if (root.folderOpen) {
+                    root.folderOpen = false;
+                } else if (text.length > 0) {
                     text = "";
                 } else {
                     root.dismiss();
@@ -97,6 +110,11 @@ Window {
             boundsBehavior: Flickable.StopAtBounds
             clip: true
             model: root.pageCount
+            // Fades back while the Utilities folder is open, so its panel reads cleanly.
+            opacity: root.folderOpen ? 0.12 : 1
+            Behavior on opacity {
+                NumberAnimation { duration: 200; easing.type: Easing.OutCubic }
+            }
 
             delegate: Item {
                 id: page
@@ -179,6 +197,78 @@ Window {
                         anchors.margins: -6
                         onClicked: pages.currentIndex = parent.index
                     }
+                }
+            }
+        }
+    }
+
+    // The open Utilities folder: a frosted panel over the dimmed grid. Clicking outside it closes it.
+    Item {
+        id: folder
+        anchors.fill: parent
+        opacity: root.folderOpen ? 1 : 0
+        visible: opacity > 0
+        Behavior on opacity {
+            NumberAnimation { duration: 200; easing.type: Easing.OutCubic }
+        }
+
+        // Dims the grid behind the folder; clicking it closes the folder.
+        Rectangle {
+            anchors.fill: parent
+            color: Qt.rgba(0.02, 0.03, 0.08, 0.35)
+
+            MouseArea {
+                anchors.fill: parent
+                onClicked: root.folderOpen = false
+            }
+        }
+
+        Text {
+            anchors.horizontalCenter: panel.horizontalCenter
+            anchors.bottom: panel.top
+            anchors.bottomMargin: 18
+            text: qsTr("Utilities")
+            font.family: "Inter"
+            font.pixelSize: 26
+            font.weight: Font.DemiBold
+            color: "white"
+            style: Text.Raised
+            styleColor: Qt.rgba(0, 0, 0, 0.3)
+        }
+
+        Rectangle {
+            id: panel
+            anchors.centerIn: parent
+            width: Math.min(5 * 152 + 48, parent.width - 96)
+            height: Math.min(grid.contentHeight + 48, parent.height - 260)
+            radius: 32
+            color: Qt.rgba(1, 1, 1, 0.20)
+            border.width: 1
+            border.color: Qt.rgba(1, 1, 1, 0.45)
+            scale: root.folderOpen ? 1 : 0.9
+            Behavior on scale {
+                NumberAnimation { duration: 220; easing.type: Easing.OutCubic }
+            }
+
+            // Clicks inside the panel stay inside it.
+            MouseArea {
+                anchors.fill: parent
+            }
+
+            GridView {
+                id: grid
+                anchors.fill: parent
+                anchors.margins: 24
+                cellWidth: 152
+                cellHeight: 140
+                clip: true
+                boundsBehavior: Flickable.StopAtBounds
+                model: utilities.revision >= 0 ? utilities.count : 0
+
+                delegate: AppTile {
+                    required property int index
+                    app: utilities.get(index)
+                    onActivated: utilities.launch(index)
                 }
             }
         }
