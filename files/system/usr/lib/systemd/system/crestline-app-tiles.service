@@ -1,0 +1,12 @@
+[Unit]
+Description=Crestline icon tiles for Flatpak apps
+After=local-fs.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/libexec/crestline/generate-app-tiles.py --flatpak
+Nice=10
+
+[Install]
+# Also run at boot, for apps installed while the path unit wasn't watching (e.g. preinstalled Flatpaks).
+WantedBy=multi-user.target

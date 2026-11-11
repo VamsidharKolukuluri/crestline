@@ -29,6 +29,13 @@ modules:
       - render-branding.sh # wallpapers, boot splash, app icon tiles
       - set-os-release.sh # "Crestline" in About This System
 
+  # Keeps Crestline icon tiles in step with installed Flatpak apps.
+  - type: systemd
+    system:
+      enabled:
+        - crestline-app-tiles.path
+        - crestline-app-tiles.service
+
   # Rebuilds the initramfs so the Crestline boot splash is used.
   - type: initramfs
 

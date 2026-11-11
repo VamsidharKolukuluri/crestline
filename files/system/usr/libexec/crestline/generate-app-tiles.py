@@ -1,14 +1,23 @@
 #!/usr/bin/env python3
 """Gives every installed app a Crestline icon tile.
 
-For each app in /usr/share/applications that Crestline has no hand-made icon for, take the app's own
-artwork (Breeze, then the app's hicolor icon) and place it on a Crestline rounded-square tile, written
-as an SVG into the Crestline icon theme. (KDE prefers SVG icons, so PNG tiles lost to Breeze's SVGs.) The artwork stays the app's own; only the frame is Crestline's,
-which gives every icon the same shape.
+For each app that Crestline has no hand-made icon for, take the app's own artwork and place it on a
+Crestline rounded-square tile, written as an SVG into the Crestline icon theme. The artwork stays the
+app's own; only the frame is Crestline's, which gives every icon the same shape. (KDE prefers SVG icons
+across inherited themes, so PNG tiles lost to Breeze's SVGs.)
 
-Run as root after the apps and icon themes are installed. Needs rsvg-convert.
+Two modes:
+  generate-app-tiles.py            apps in /usr/share/applications -> /usr/share/icons/Crestline
+                                   (run while building the image)
+  generate-app-tiles.py --flatpak  system Flatpak apps -> /usr/local/share/icons/Crestline (writable on
+                                   Fedora Atomic; KDE merges it into the Crestline theme). Removes tiles
+                                   of apps that are no longer installed. Run by crestline-app-tiles.path
+                                   whenever Flatpak apps change.
+
+Run as root. Needs rsvg-convert.
 """
 
+import argparse
 import base64
 import configparser
 import glob
@@ -17,7 +26,9 @@ import subprocess
 import sys
 import tempfile
 
-THEME = "/usr/share/icons/Crestline"
+SYSTEM_THEME = "/usr/share/icons/Crestline"
+FLATPAK_THEME = "/usr/local/share/icons/Crestline"
+FLATPAK_EXPORTS = "/var/lib/flatpak/exports/share"
 ART_SIZE = 256  # the app artwork is embedded as a PNG this size
 MARKER = "<!-- crestline: generated tile -->"
 
@@ -37,9 +48,9 @@ TILE = MARKER + """
 """
 
 
-def app_icon_names():
+def app_icon_names(applications_dir):
     names = set()
-    for path in glob.glob("/usr/share/applications/*.desktop"):
+    for path in glob.glob(f"{applications_dir}/*.desktop"):
         parser = configparser.RawConfigParser(strict=False, interpolation=None)
         try:
             parser.read(path, encoding="utf-8")
@@ -54,7 +65,7 @@ def app_icon_names():
     return names
 
 
-def find_source(name):
+def find_source(name, hicolor_roots):
     """Best available artwork for `name`: Breeze SVG, then hicolor SVG, then the largest hicolor PNG."""
     # Breeze apps first; some app icons live in Breeze's other contexts (actions, preferences, ...).
     candidates = sorted(
@@ -62,9 +73,10 @@ def find_source(name):
         key=lambda p: int(p.split("/")[-2]) if p.split("/")[-2].isdigit() else 0,
         reverse=True,
     )
-    candidates += glob.glob(f"/usr/share/icons/hicolor/scalable/apps/{name}.svg")
-    for size in (512, 256, 128, 96, 64, 48):
-        candidates += glob.glob(f"/usr/share/icons/hicolor/{size}x{size}/apps/{name}.png")
+    for root in hicolor_roots:
+        candidates += glob.glob(f"{root}/scalable/apps/{name}.svg")
+        for size in (512, 256, 128, 96, 64, 48):
+            candidates += glob.glob(f"{root}/{size}x{size}/apps/{name}.png")
     candidates += glob.glob(f"/usr/share/pixmaps/{name}.svg") + glob.glob(f"/usr/share/pixmaps/{name}.png")
     for candidate in candidates:
         if os.path.isfile(candidate):
@@ -72,43 +84,77 @@ def find_source(name):
     return None
 
 
-def has_handmade(name):
-    path = f"{THEME}/apps/scalable/{name}.svg"
-    if not os.path.exists(path):
-        return False
+def is_generated(path):
     with open(path, encoding="utf-8", errors="replace") as f:
-        return MARKER not in f.read(200)
+        return MARKER in f.read(200)
+
+
+def write_tile(name, source, out_dir, tmp):
+    # Qt's SVG renderer only draws raster images inside <image>, so embed the art as a PNG.
+    art = os.path.join(tmp, f"{name}.png")
+    subprocess.run(
+        ["rsvg-convert", "-w", str(ART_SIZE), "-h", str(ART_SIZE), "-a", source, "-o", art]
+        if source.endswith(".svg")
+        else ["cp", source, art],
+        check=True,
+    )
+    with open(art, "rb") as f:
+        href = "data:image/png;base64," + base64.b64encode(f.read()).decode()
+    with open(f"{out_dir}/{name}.svg", "w") as f:
+        f.write(TILE.format(href=href))
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Generate Crestline icon tiles for installed apps.")
+    parser.add_argument("--flatpak", action="store_true", help="tile system Flatpak apps into /usr/local")
+    args = parser.parse_args()
+
     if subprocess.run(["which", "rsvg-convert"], capture_output=True).returncode != 0:
         sys.exit("rsvg-convert is required")
 
-    made, skipped = [], []
+    if args.flatpak:
+        theme = FLATPAK_THEME
+        names = app_icon_names(f"{FLATPAK_EXPORTS}/applications")
+        hicolor_roots = [f"{FLATPAK_EXPORTS}/icons/hicolor", "/usr/share/icons/hicolor"]
+    else:
+        theme = SYSTEM_THEME
+        names = app_icon_names("/usr/share/applications")
+        hicolor_roots = ["/usr/share/icons/hicolor"]
+
+    out_dir = f"{theme}/apps/scalable"
+    os.makedirs(out_dir, exist_ok=True)
+    if args.flatpak:
+        # KDE reads the theme's layout from index.theme in each place the theme lives.
+        index = f"{theme}/index.theme"
+        if not os.path.lexists(index):
+            os.symlink(f"{SYSTEM_THEME}/index.theme", index)
+
+    made, skipped, removed = [], [], []
     with tempfile.TemporaryDirectory() as tmp:
-        for name in sorted(app_icon_names()):
-            if has_handmade(name):
-                continue
-            source = find_source(name)
+        for name in sorted(names):
+            system_icon = f"{SYSTEM_THEME}/apps/scalable/{name}.svg"
+            if os.path.exists(system_icon) and (args.flatpak or not is_generated(system_icon)):
+                continue  # hand-made, or (for Flatpaks) already tiled in the image
+            source = find_source(name, hicolor_roots)
             if not source:
                 skipped.append(name)
                 continue
-            # Qt's SVG renderer only draws raster images inside <image>, so embed the art as a PNG.
-            art = os.path.join(tmp, f"{name}.png")
-            subprocess.run(
-                ["rsvg-convert", "-w", str(ART_SIZE), "-h", str(ART_SIZE), "-a", source, "-o", art]
-                if source.endswith(".svg")
-                else ["cp", source, art],
-                check=True,
-            )
-            with open(art, "rb") as f:
-                href = "data:image/png;base64," + base64.b64encode(f.read()).decode()
-            os.makedirs(f"{THEME}/apps/scalable", exist_ok=True)
-            with open(f"{THEME}/apps/scalable/{name}.svg", "w") as f:
-                f.write(TILE.format(href=href))
+            write_tile(name, source, out_dir, tmp)
             made.append(name)
 
-    print(f"==> App tiles: {len(made)} generated, {len(skipped)} without artwork: {' '.join(skipped)}")
+    if args.flatpak:
+        # Drop tiles for Flatpak apps that have been uninstalled.
+        for path in glob.glob(f"{out_dir}/*.svg"):
+            name = os.path.basename(path)[: -len(".svg")]
+            if name not in names and is_generated(path):
+                os.remove(path)
+                removed.append(name)
+
+    subprocess.run(["gtk-update-icon-cache", "-f", "-q", theme], check=False)
+    summary = f"==> App tiles ({'Flatpak' if args.flatpak else 'system'}): {len(made)} generated"
+    if removed:
+        summary += f", {len(removed)} removed"
+    print(f"{summary}, {len(skipped)} without artwork: {' '.join(skipped)}")
 
 
 if __name__ == "__main__":

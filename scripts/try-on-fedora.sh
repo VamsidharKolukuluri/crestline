@@ -28,6 +28,11 @@ fi
 bash "$repo/files/scripts/install-themes.sh"
 bash "$repo/files/scripts/render-branding.sh"
 
+# Tiles for Flatpak apps, now and whenever Flatpak apps change.
+systemctl daemon-reload
+systemctl enable --now crestline-app-tiles.path
+systemctl start crestline-app-tiles.service
+
 # Rebuilds the initramfs with the Crestline boot splash (takes a minute).
 plymouth-set-default-theme -R crestline
 

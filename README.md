@@ -49,7 +49,7 @@ Brand sources (SVG) are in `files/system/usr/share/crestline/branding/`. PNGs ar
 | `files/system/usr/bin/crestline-glass` | Switches the glass between `glossy` and `frosted` for the current user |
 | `files/scripts/build-apps.sh` | Builds Crestline Dock and Crestline Launchpad |
 | `files/scripts/install-themes.sh` | Installs WhiteSur's Plasma style, colours and window decorations (not its icons, wallpapers or global themes) |
-| `files/system/usr/libexec/crestline/generate-app-tiles.py` | Puts every installed app's own icon on a Crestline tile (run at build time) |
+| `files/system/usr/libexec/crestline/generate-app-tiles.py` | Puts every app's own icon on a Crestline tile: built-in apps at build time, Flatpak apps via `crestline-app-tiles.path` whenever they're installed or removed |
 | `dev/icons/` | Sources for the hand-designed app, folder and Trash icons; rerun after editing |
 | `files/scripts/render-branding.sh` | Renders wallpaper and boot-splash PNGs from the SVG sources |
 | `files/scripts/set-os-release.sh` | Shows "Crestline" as the system name |
@@ -97,8 +97,7 @@ An installable ISO comes later, generated with `bluebuild generate-iso`.
 - Dock: a newly pinned app goes to the end (drag it back into place); while the Empty Trash dialog is open
   the dock briefly shows itself as a running app.
 - The image builds for x86-64 only; ARM (Snapdragon laptops, Macs) is still to do.
-- Apps installed after the image was built show their own icon without a Crestline tile until the tiles are
-  regenerated (`sudo /usr/libexec/crestline/generate-app-tiles.py` on a writable system).
+- Flatpak apps installed per user (`flatpak install --user`) don't get tiles yet; system-wide installs (Discover's default) do.
 
 ## Legal
 

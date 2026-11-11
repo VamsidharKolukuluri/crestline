@@ -1,0 +1,10 @@
+[Unit]
+Description=Watch for Flatpak apps being installed or removed, to update Crestline icon tiles
+
+[Path]
+# Flatpak rewrites its exported .desktop files whenever system apps are installed, updated or removed.
+PathChanged=/var/lib/flatpak/exports/share/applications
+Unit=crestline-app-tiles.service
+
+[Install]
+WantedBy=multi-user.target
