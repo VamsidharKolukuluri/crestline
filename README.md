@@ -45,6 +45,8 @@
   Cmd+Shift+3 / 4 / 5 screenshots
 - Crestline wallpaper on the login and lock screens, and a Crestline loading splash after login
 - Firefox uses the system title bar, so it has the same traffic-light buttons as every other window
+- A Finder-like Files sidebar (your folders, Trash, devices) and a status area with only the items a Mac shows;
+  notification banners without KDE's divider and countdown bar
 - Light and dark appearance (Crestline / Crestline Dark global themes, paired for automatic switching)
 - Crestline wallpapers, a mountain lake by day and by night, that switch with light and dark mode, plus
   Dusk, Glacier and Graphite scenes in the wallpaper picker; boot splash, accent colour and app icons
