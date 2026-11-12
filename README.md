@@ -13,6 +13,8 @@
 | ![Terminal in Crestline's light profile](docs/screenshots/terminal.jpg) | ![About This Computer window](docs/screenshots/about.jpg) |
 | **Terminal** like macOS Terminal | **About This Computer** |
 
+![The five Crestline wallpapers: day, night, Dusk, Glacier and Graphite](docs/screenshots/wallpapers.jpg)
+
 ## Features
 
 - A clear menu bar along the top, as in macOS Tahoe: the focused app's name and menus, status icons and the clock
