@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates Crestline's wallpapers: files/system/usr/share/crestline/branding/wallpaper-{light,dark}.svg.
+"""Generates Crestline's wallpapers: files/system/usr/share/crestline/branding/wallpaper-*.svg.
 
 A mountain lake by day (light) and at night (dark): layered ridges that fade into haze at their feet,
 the Crestline peak with a snow cap and a shadowed flank, the ridges mirrored in the lake, and fine
@@ -213,8 +213,44 @@ DARK = dict(
     reflection_opacity=0.45, shoreline="#9fb0ff", grain=0.06,
 )
 
+# More scenes for the wallpaper picker: the same lake in other light.
+DUSK = dict(  # a low sun going down behind the far ridges
+    sky=[(0, "#3b2a6b"), (0.30, "#7a3f86"), (0.52, "#d06a7e"), (0.66, "#f39a6b"), (0.80, "#ffc98a")],
+    light=(int(0.66 * W), int(0.47 * H)), halo="#ffb37a", halo_opacity=0.9, halo_r=820,
+    disc="#ffe2b8", disc_r=96, disc_opacity=0.95, glitter="#ffd2a0",
+    layers=[("#8a5aa8", "#e7a0a0"), ("#5b3f97", "#c9809a"), ("#3e2f7a", "#94658f"), ("#2a2160", "#5a3f7c")],
+    wash_opacity=0.30,
+    snow=("#ffe9e4", "#f4b8b4"), shadow="#2a1a50", shadow_opacity=0.32,
+    water=[(0, "#f2a98a", 0.55), (0.4, "#8a5a9a", 0.62), (1, "#2a1f55", 0.9)],
+    reflection_opacity=0.5, shoreline="#ffd9b0", grain=0.05,
+)
+
+GLACIER = dict(  # clear, cold daylight
+    sky=[(0, "#6fb8e6"), (0.40, "#a9def0"), (0.66, "#dff4f5"), (0.80, "#f2fbf8")],
+    light=(int(0.78 * W), int(0.20 * H)), halo="#ffffff", halo_opacity=0.8, halo_r=600,
+    disc="#ffffff", disc_r=70, disc_opacity=0.9,
+    layers=[("#a8d8e0", "#e6f6f4"), ("#6fb3cf", "#bfe3ea"), ("#3f8fb3", "#93cddb"), ("#22668f", "#4e9cb8")],
+    wash_opacity=0.2,
+    snow=("#ffffff", "#e2f3f7"), shadow="#174a6b", shadow_opacity=0.25,
+    water=[(0, "#d4f1f4", 0.5), (0.35, "#79bcd2", 0.55), (1, "#1f5f86", 0.85)],
+    reflection_opacity=0.55, shoreline="#ffffff", grain=0.04,
+)
+
+GRAPHITE = dict(  # a quiet, neutral night
+    sky=[(0, "#101216"), (0.45, "#1d2027"), (0.68, "#2c3038"), (0.80, "#3a3f49")],
+    stars=True,
+    light=(int(0.74 * W), int(0.22 * H)), halo="#d8dde6", halo_opacity=0.3, halo_r=480,
+    disc="#eef1f5", disc_r=60, disc_opacity=0.9, glitter="#d8dde6",
+    layers=[("#3a3f49", "#4a505b"), ("#525a68", "#3d434f"), ("#2c3039", "#363b45"), ("#1b1e24", "#24282f")],
+    wash_opacity=0.08,
+    snow=("#e8ebf0", "#aab1bd"), shadow="#07080a", shadow_opacity=0.45,
+    water=[(0, "#2c3038", 0.5), (0.4, "#16181d", 0.78), (1, "#08090b", 0.95)],
+    reflection_opacity=0.4, shoreline="#aab1bd", grain=0.06,
+)
+
 if __name__ == "__main__":
-    for name, palette in (("light", LIGHT), ("dark", DARK)):
+    for name, palette in (("light", LIGHT), ("dark", DARK), ("dusk", DUSK), ("glacier", GLACIER),
+                          ("graphite", GRAPHITE)):
         target = OUT / f"wallpaper-{name}.svg"
         target.write_text(svg(palette))
         print("wrote", target)

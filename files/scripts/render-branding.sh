@@ -15,6 +15,16 @@ for size in 3840x2160 2560x1440 1920x1080; do
 done
 cp "$walls/images/1920x1080.png" "$walls/screenshot.png"
 
+# More scenes for the wallpaper picker (one image each).
+for scene in dusk glacier graphite; do
+  pack="/usr/share/wallpapers/Crestline${scene^}/contents"
+  mkdir -p "$pack/images"
+  for size in 3840x2160 2560x1440 1920x1080; do
+    rsvg-convert -w "${size%x*}" -h "${size#*x}" "$src/wallpaper-$scene.svg" -o "$pack/images/$size.png"
+  done
+  cp "$pack/images/1920x1080.png" "$pack/screenshot.png"
+done
+
 rsvg-convert -w 128 -h 128 /usr/share/pixmaps/crestline-logo.svg \
   -o /usr/share/plymouth/themes/crestline/logo.png
 

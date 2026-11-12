@@ -44,7 +44,8 @@
 - Crestline wallpaper on the login and lock screens, and a Crestline loading splash after login
 - Firefox uses the system title bar, so it has the same traffic-light buttons as every other window
 - Light and dark appearance (Crestline / Crestline Dark global themes, paired for automatic switching)
-- Crestline wallpapers, a mountain lake by day and by night, that switch with light and dark mode; boot splash, accent colour and app icons
+- Crestline wallpapers, a mountain lake by day and by night, that switch with light and dark mode, plus
+  Dusk, Glacier and Graphite scenes in the wallpaper picker; boot splash, accent colour and app icons
 - Updates can be rolled back, like macOS updates
 
 ## Brand

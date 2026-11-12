@@ -1,0 +1,12 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Crestline"
+            }
+        ],
+        "Id": "CrestlineGraphite",
+        "License": "CC-BY-SA-4.0",
+        "Name": "Crestline Graphite"
+    }
+}
