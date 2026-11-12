@@ -12,7 +12,7 @@
 - **Crestline Dock**: magnifying dock with running dots, launch bounce, tooltips, separator and Trash;
   right-click for New Window, Keep in Dock / Remove from Dock and Quit; drag icons to rearrange (saved);
   right-click the Trash to open or empty it (with a confirmation that defaults to Cancel)
-- Liquid Glass on the dock, menus and popups, in two looks: **Glossy** (clear, refractive, bright rims;
+- Liquid Glass on the dock, menus (including every app's right-click menus) and popups, in two looks: **Glossy** (clear, refractive, bright rims;
   the default) and **Frosted** (soft, heavily blurred). Switch in the Crestline menu or with `crestline-glass`
 - Mac-style windows drawn by Klassy: red/yellow/green traffic lights on the left (symbols on hover, grey when
   the window is inactive), 14px rounded corners, a title bar that matches the app, soft deep shadows; Inter font
