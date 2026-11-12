@@ -11,7 +11,7 @@ fi
 
 repo="$(cd "$(dirname "$0")/.." && pwd)"
 
-dnf install -y plymouth-plugin-script rsms-inter-fonts librsvg2-tools curl tar
+dnf install -y plymouth-plugin-script rsms-inter-fonts jetbrains-mono-fonts librsvg2-tools curl tar
 cp -rv "$repo/files/system/." /
 
 # The prebuilt COPR package lags behind Fedora's KWin, so build the glass effect locally instead.

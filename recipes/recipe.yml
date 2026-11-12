@@ -18,6 +18,7 @@ modules:
       packages:
         - plymouth-plugin-script # needed by the Crestline boot splash
         - rsms-inter-fonts # SF-style UI font (open licence)
+        - jetbrains-mono-fonts # monospace for Terminal and editors (in the role of SF Mono)
         - librsvg2-tools # rsvg-convert, used by render-branding.sh
         - python3 # runs the app icon tile generator
 

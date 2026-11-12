@@ -13,6 +13,7 @@ logical pixels at 100% scale. When a surface disagrees with this file, the surfa
 | Secondary text, captions | Inter | 11px (8pt) | Regular, 70% opacity |
 | Spotlight field | Inter | 22px | Regular |
 | Launchpad labels | Inter | 13px | Regular, white with soft shadow |
+| Terminal, code | JetBrains Mono | 11pt in Terminal, 10pt elsewhere | Regular |
 
 Rendering: greyscale anti-aliasing, no hinting (`XftHintStyle=hintnone`, `XftSubPixel=none`).
 

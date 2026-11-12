@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Gives everyday apps plain names, the way macOS does ("Files", not "Dolphin"): in the dock, Launchpad,
 # the menu bar and search. The old name stays searchable (it's added to Keywords), and translations
-# are left alone. Apple's own app names aren't used. Safe to run more than once; apps that aren't
-# installed are skipped.
+# are left alone. Apple's own app names aren't used. Also adds a few launch flags (e.g. Terminal
+# without its toolbar). Safe to run more than once; apps that aren't installed are skipped.
 set -euo pipefail
 
 python3 -I - /usr/share/applications <<'PY'
@@ -82,4 +82,24 @@ for app_id, name in NAMES.items():
     path.write_text("\n".join(out + tail) + "\n")
     renamed += 1
 print(f"==> Plain app names: {renamed} renamed")
+
+# Launch flags, so apps open looking like their macOS counterparts. Every Exec line (the app and its
+# actions, e.g. New Window) gets the flag once.
+FLAGS = {
+    "org.kde.konsole": "--hide-toolbars",  # Terminal: no toolbar; Konsole then remembers it hidden
+}
+for app_id, flag in FLAGS.items():
+    path = apps / f"{app_id}.desktop"
+    if not path.is_file():
+        continue
+    lines = path.read_text().splitlines()
+    changed = False
+    for i, l in enumerate(lines):
+        if l.startswith("Exec=") and flag not in l:
+            command, _, rest = l[len("Exec="):].partition(" ")
+            lines[i] = f"Exec={command} {flag}" + (f" {rest}" if rest else "")
+            changed = True
+    if changed:
+        path.write_text("\n".join(lines) + "\n")
+        print(f"==> {app_id}: {flag}")
 PY

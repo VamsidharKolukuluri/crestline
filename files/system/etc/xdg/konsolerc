@@ -1,0 +1,4 @@
+# Terminal (Konsole): Crestline's profile. crestline-control switches between Crestline and
+# Crestline Dark with Dark Mode. (Its toolbars are hidden by a launch flag; see rename-apps.sh.)
+[Desktop Entry]
+DefaultProfile=Crestline.profile

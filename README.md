@@ -16,6 +16,7 @@
   the default) and **Frosted** (soft, heavily blurred). Switch in the Crestline menu or with `crestline-glass`
 - Mac-style windows drawn by Klassy: red/yellow/green traffic lights on the left (symbols on hover, grey when
   the window is inactive), 14px rounded corners, a title bar that matches the app, soft deep shadows; Inter font
+- Terminal like macOS Terminal: no toolbar, a padded light page (dark in Dark Mode), JetBrains Mono
 - Plain app names, as on macOS: Files, Terminal, App Store, Calculator, Screenshot... (old names still work in search)
 - **Crestline Launchpad**: full-screen app grid over the frosted desktop, with search and pages (dock button or Cmd+A);
   system and developer tools live in a Utilities folder, and search finds them too

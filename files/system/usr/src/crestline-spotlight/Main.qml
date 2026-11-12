@@ -92,6 +92,9 @@ Window {
         scale: panel.scale
         onWidthChanged: requestPaint()
         onHeightChanged: requestPaint()
+        // Search stays running across light/dark switches; the shadow's strength follows.
+        readonly property bool dark: root.dark
+        onDarkChanged: requestPaint()
         onPaint: {
             const ctx = getContext("2d");
             ctx.reset();

@@ -64,6 +64,15 @@ brightness_state() {
   echo $(( $(display_property "$path" Brightness) * 100 / max ))
 }
 
+# Terminal (Konsole) can't follow the system's light/dark setting, so its default profile is switched
+# with Dark Mode; new Terminal windows open in the matching one. A profile the user chose is left alone.
+terminal_profile() { # terminal_profile <profile file name>
+  case "$(kreadconfig6 --file konsolerc --group "Desktop Entry" --key DefaultProfile)" in
+    "" | Crestline.profile | "Crestline Dark.profile")
+      kwriteconfig6 --file konsolerc --group "Desktop Entry" --key DefaultProfile "$1" ;;
+  esac
+}
+
 status() {
   local volume
   echo "wifi=$(wifi_state)"
@@ -104,8 +113,8 @@ case "${1:-status}" in
     ;;
   dark)
     case "${2:?on or off}" in
-      on) plasma-apply-lookandfeel -a org.crestline.dark.desktop >/dev/null ;;
-      off) plasma-apply-lookandfeel -a org.crestline.desktop >/dev/null ;;
+      on) plasma-apply-lookandfeel -a org.crestline.dark.desktop >/dev/null; terminal_profile "Crestline Dark.profile" ;;
+      off) plasma-apply-lookandfeel -a org.crestline.desktop >/dev/null; terminal_profile Crestline.profile ;;
     esac
     ;;
   glass)
