@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Effects
 import org.kde.kirigami as Kirigami
 
 // One icon in the dock: magnification, running dot, launch bounce and name tooltip.
@@ -37,6 +38,18 @@ Item {
         anchors.bottomMargin: item.dock.bottomGap + item.dock.padding + item.bounce
         anchors.horizontalCenter: parent.horizontalCenter
         smooth: true
+
+        // A soft shadow lifts the icon off the glass (docs/DESIGN.md: dock icon shadow).
+        layer.enabled: true
+        layer.effect: MultiEffect {
+            shadowEnabled: true
+            shadowColor: "black"
+            shadowOpacity: item.dock.dark ? 0.45 : 0.28
+            blurMax: 12
+            shadowBlur: 0.5
+            shadowVerticalOffset: 2
+            shadowHorizontalOffset: 0
+        }
     }
 
     // Running indicator.

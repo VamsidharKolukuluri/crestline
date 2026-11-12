@@ -35,6 +35,7 @@ A 4px grid. Common steps: 4, 8, 12, 16, 20, 24.
 |---|---|---|
 | Menu bar | 24px tall, full width, clear: no fill, blur or line (solid while a window is maximised); first item 16px from the left edge | — |
 | Dock | 52px icons at rest, 1.75× magnified | 20px |
+| Dock icon shadow | black 28% (dark mode 45%), 2px down, ~6px blur | — |
 | Dock running dot | 4–5px, 2px above the dock's bottom edge | round |
 | Windows | — | 14px (10px when maximised: square) |
 | Menus, popups, tooltips | — | 12px |
