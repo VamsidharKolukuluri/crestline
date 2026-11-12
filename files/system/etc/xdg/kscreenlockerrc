@@ -1,0 +1,6 @@
+# Lock screen: Crestline's wallpaper (its light or dark version follows the Plasma style), not Fedora's.
+[Greeter]
+WallpaperPlugin=org.kde.image
+
+[Greeter][Wallpaper][org.kde.image][General]
+Image=/usr/share/wallpapers/Crestline/

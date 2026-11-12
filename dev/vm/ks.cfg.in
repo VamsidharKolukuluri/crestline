@@ -45,11 +45,14 @@ Session=plasma
 EOF
 systemctl set-default graphical.target
 
-cat > /etc/xdg/kscreenlockerrc <<'EOF'
+# The test user's own file: /etc/xdg/kscreenlockerrc comes from the image (the lock screen wallpaper).
+mkdir -p /home/crest/.config
+cat > /home/crest/.config/kscreenlockerrc <<'EOF'
 [Daemon]
 Autolock=false
 LockOnResume=false
 EOF
+chown -R crest:crest /home/crest/.config
 
 cat > /etc/xdg/powerdevilrc <<'EOF'
 [AC][Display]
