@@ -2,6 +2,19 @@
 
 **Reach the crest.** A macOS-inspired Linux desktop built on Fedora Atomic (KDE Plasma) with [BlueBuild](https://blue-build.org).
 
+![Crestline desktop: a clear menu bar, a Files window with traffic-light buttons, the mountain-lake wallpaper and the dock](docs/screenshots/desktop.jpg)
+
+| | |
+|---|---|
+| ![Dark mode with the night wallpaper](docs/screenshots/dark-mode.jpg) | ![Crestline Search, opened with Cmd+Space](docs/screenshots/search.jpg) |
+| **Dark mode**: windows, menu bar, dock and wallpaper switch together | **Search** on Cmd+Space, backed by KRunner |
+| ![Launchpad with plain app names](docs/screenshots/launchpad.jpg) | ![A translucent glass right-click menu](docs/screenshots/glass-menu.jpg) |
+| **Launchpad** with plain app names and a Utilities folder | **Liquid Glass** menus, dock and popups |
+| ![Terminal in Crestline's light profile](docs/screenshots/terminal.jpg) | ![About This Computer window](docs/screenshots/about.jpg) |
+| **Terminal** like macOS Terminal | **About This Computer** |
+
+## Features
+
 - A clear menu bar along the top, as in macOS Tahoe: the focused app's name and menus, status icons and the clock
   straight over the wallpaper (it turns solid while a window is maximised, so it stays readable)
 - **Control Center** in the menu bar: Wi-Fi, Bluetooth, Do Not Disturb and Dark Mode tiles, the glass style,
