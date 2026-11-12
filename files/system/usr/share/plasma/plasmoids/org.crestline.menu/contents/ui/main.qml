@@ -68,7 +68,7 @@ PlasmoidItem {
 
         Entry {
             text: i18n("About This Computer")
-            command: "kinfocenter"
+            command: "crestline-about"
         }
         Divider {}
         Entry {

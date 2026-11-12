@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Builds Crestline's own apps from /usr/src (put there by the files module) and installs them:
-# Crestline Dock, Launchpad and Search. One install/remove cycle of build tools for all of them.
+# Crestline Dock, Launchpad, Search and About This Computer. One install/remove cycle of build tools for all of them.
 # KEEP_BUILD_DEPS=1 leaves the compilers and -devel packages installed (handy on a dev machine).
 set -euo pipefail
 
-apps=(crestline-dock crestline-launchpad crestline-spotlight)
+apps=(crestline-dock crestline-launchpad crestline-spotlight crestline-about)
 
 workdir="$(mktemp -d)"
 trap 'rm -rf "$workdir"' EXIT

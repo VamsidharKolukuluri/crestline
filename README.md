@@ -17,6 +17,8 @@
 - Mac-style windows drawn by Klassy: red/yellow/green traffic lights on the left (symbols on hover, grey when
   the window is inactive), 14px rounded corners, a title bar that matches the app, soft deep shadows; Inter font
 - Terminal like macOS Terminal: no toolbar, a padded light page (dark in Dark Mode), JetBrains Mono
+- **About This Computer** in the Crestline menu, like About This Mac: the computer's name, processor, memory,
+  graphics, storage and Crestline version, with More Info… for the rest
 - Plain app names, as on macOS: Files, Terminal, App Store, Calculator, Screenshot... (old names still work in search)
 - **Crestline Launchpad**: full-screen app grid over the frosted desktop, with search and pages (dock button or Cmd+A);
   system and developer tools live in a Utilities folder, and search finds them too
@@ -57,10 +59,11 @@ Brand sources (SVG) are in `files/system/usr/share/crestline/branding/`. PNGs ar
 | `files/system/usr/src/crestline-dock/` | Crestline Dock source (Qt Quick + LayerShellQt + KDE's task manager) |
 | `files/system/usr/src/crestline-launchpad/` | Crestline Launchpad source (Qt Quick + LayerShellQt + KService/KIO) |
 | `files/system/usr/src/crestline-spotlight/` | Crestline Search source (Qt Quick + LayerShellQt + KRunner's results model) |
+| `files/system/usr/src/crestline-about/` | About This Computer: the computer's name, processor, memory, graphics, storage and version |
 | `files/scripts/build-glass.sh` | Builds the glass KWin effect against the image's exact KWin version |
 | `files/system/usr/bin/crestline-glass` | Switches the glass between `glossy` and `frosted` for the current user |
 | `files/system/usr/bin/crestline-control` | Control Center backend: status and on/off/level commands (also handy in a terminal) |
-| `files/scripts/build-apps.sh` | Builds Crestline Dock, Launchpad and Search |
+| `files/scripts/build-apps.sh` | Builds Crestline Dock, Launchpad, Search and About This Computer |
 | `files/scripts/install-themes.sh` | Installs WhiteSur's Plasma style and colours (not its icons, wallpapers, window decorations or global themes) and makes Crestline's Plasma styles from them, with a clear menu bar |
 | `files/scripts/rename-apps.sh` | Gives everyday apps plain names ("Files", not "Dolphin"); the old name stays a search keyword |
 | `files/scripts/build-klassy.sh` | Builds Klassy, the window decoration; its Crestline settings are in `files/system/etc/xdg/klassy/klassyrc` (made from `dev/klassy/Crestline.klpw`) |

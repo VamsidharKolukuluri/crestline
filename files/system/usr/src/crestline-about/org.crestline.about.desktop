@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=About This Computer
+Comment=Your computer's name, processor, memory, graphics, storage and Crestline version
+Exec=/usr/bin/crestline-about
+Icon=crestline-logo
+# Opened from the Crestline menu; not shown as an app.
+NoDisplay=true
