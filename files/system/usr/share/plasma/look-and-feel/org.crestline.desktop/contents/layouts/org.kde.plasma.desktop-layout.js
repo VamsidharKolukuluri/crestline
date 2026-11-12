@@ -23,6 +23,17 @@ bar.addWidget("org.kde.plasma.panelspacer");
 var tray = bar.addWidget("org.kde.plasma.systemtray");
 tray.currentConfigGroup = ["General"];
 tray.writeConfig("hiddenItems", ["org.kde.plasma.volume", "org.kde.plasma.brightness", "org.kde.plasma.bluetooth", "org.kde.kscreen"]);
+// Only status items a Mac user would expect. KDE Connect, Vaults, Input Method, Dwell Click and an
+// unconfigured Weather Report are left out; marking them known keeps the tray from adding them back.
+// They can still be turned on in the tray's settings.
+var trayItems = ["org.kde.plasma.networkmanagement", "org.kde.plasma.battery", "org.kde.plasma.brightness",
+    "org.kde.plasma.cameraindicator", "org.kde.plasma.clipboard", "org.kde.plasma.devicenotifier",
+    "org.kde.plasma.mediacontroller", "org.kde.plasma.notifications", "org.kde.plasma.keyboardlayout",
+    "org.kde.plasma.printmanager", "org.kde.kscreen", "org.kde.plasma.bluetooth", "org.kde.plasma.volume",
+    "org.kde.plasma.keyboardindicator"];
+tray.writeConfig("extraItems", trayItems);
+tray.writeConfig("knownItems", trayItems.concat(["org.kde.kdeconnect", "org.kde.plasma.vault",
+    "org.kde.plasma.manage-inputmethod", "org.kde.plasma.dwellclicker", "org.kde.plasma.weather"]));
 tray.writeConfig("iconSpacing", 1); // "small": the same gap as between Search, Control Center and the clock
 bar.addWidget("org.crestline.search"); // magnifier: opens Crestline Search
 bar.addWidget("org.crestline.controlcenter"); // quick settings, between the status icons and the clock

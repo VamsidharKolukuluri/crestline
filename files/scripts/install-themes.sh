@@ -42,6 +42,10 @@ make_style() { # make_style <WhiteSur variant> <Crestline id>
     -e '/"Name\[zh_CN\]"/d' -e '/"Description\[zh_CN\]"/d' \
     -e 's/"Description": ".*"/"Description": "Crestline, based on WhiteSur by Vince Liuice"/' "$dst/metadata.json"
   rm -f "$dst/metadata.desktop" "$dst/widgets/panel-background.svgz"
+  # No hairline under popup headings (notification banners, tray popups), as on macOS.
+  local heading="$dst/widgets/plasmoidheading.svgz"
+  zcat "$heading" | sed -E 's/(fill:#(000000|ffffff);opacity:)0\.15?"/\10"/' | gzip -9n > "$heading.new"
+  mv "$heading.new" "$heading"
   # Every frame element is present (Plasma needs them for sizing) but nothing is painted, and
   # build-glass.sh keeps glass off Plasma's panels. The thick-hint margins set the bar's padding
   # (Panel.qml adds 4px to them).
