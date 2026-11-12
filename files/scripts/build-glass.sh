@@ -26,19 +26,28 @@ mkdir "$workdir/source"
 curl -fsSL "https://github.com/4v3ngR/kwin-effects-glass/archive/$GLASS_REF.tar.gz" \
   | tar -xz -C "$workdir/source" --strip-components=1
 
-# Crestline's menu bar is clear, like Tahoe's: no glass behind it. Plasma always asks for blur behind
-# its panels (an empty area means the whole panel), so the effect skips Plasma's panels; the menu bar
-# is the only one. The dock, menus and popups keep their glass.
+# Two small Crestline patches, each checked to apply exactly once:
+# - The menu bar is clear, like Tahoe's: no glass behind it. Plasma always asks for blur behind its
+#   panels (an empty area means the whole panel), so the effect skips Plasma's panels; the menu bar is
+#   the only one. The dock, menus and popups keep their glass.
+# - Crestline Search gets glass without refraction: its corner glints read as glitches over text.
+#   (It's a "dock" surface, so the dock's refraction settings would otherwise apply.)
 python3 - "$workdir/source/src/blur.cpp" <<'PY'
 import sys
 path = sys.argv[1]
 src = open(path).read()
-anchor = "    if (w->isDesktop()) {\n        return false;\n    }\n"
-patch = anchor + ("\n    if (w->isDock() && w->window()->resourceClass() == QLatin1String(\"plasmashell\")) {\n"
-                  "        return false; // Crestline: the menu bar stays clear\n    }\n")
-if src.count(anchor) != 1:
-    sys.exit("build-glass.sh: patch anchor not found once in blur.cpp; update the patch for this GLASS_REF")
-open(path, "w").write(src.replace(anchor, patch))
+patches = [
+    ("    if (w->isDesktop()) {\n        return false;\n    }\n",
+     "\n    if (w->isDock() && w->window()->resourceClass() == QLatin1String(\"plasmashell\")) {\n"
+     "        return false; // Crestline: the menu bar stays clear\n    }\n"),
+    ("        (m_settings.refraction.excludeDocks && w->isDock()) ||\n",
+     "        w->window()->resourceClass() == QLatin1String(\"crestline-spotlight\") || // Crestline Search\n"),
+]
+for anchor, addition in patches:
+    if src.count(anchor) != 1:
+        sys.exit("build-glass.sh: patch anchor not found once in blur.cpp; update the patches for this GLASS_REF:\n" + anchor)
+    src = src.replace(anchor, anchor + addition)
+open(path, "w").write(src)
 PY
 
 cmake -S "$workdir/source" -B "$workdir/build" -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release

@@ -16,7 +16,7 @@ Window {
     readonly property color textColor: dark ? "#f2f4ff" : "#1c1d22"
     // Selected rows carry white text, so dark mode uses a deeper blue than its usual accent.
     readonly property color accent: dark ? "#4a74e8" : "#5b8cff"
-    readonly property int radius: 20 // keep equal to DockCornerRadius in kwinrc
+    readonly property int radius: 20 // as the dock's
     readonly property int fieldHeight: 52
     readonly property int rowHeight: 40
     readonly property int maxListHeight: 440
@@ -49,6 +49,40 @@ Window {
     MouseArea {
         anchors.fill: parent
         onClicked: Qt.quit()
+    }
+
+    // A deep, soft shadow, as macOS gives Spotlight, so the panel stands clear of whatever is behind
+    // it (a white window, say). KWin draws no shadow for this surface; the panel's own shape is cut
+    // out so the glass isn't darkened.
+    Canvas {
+        readonly property int spread: 48
+        x: panel.x - spread
+        y: panel.y - spread
+        width: panel.width + spread * 2
+        height: panel.height + spread * 2
+        opacity: panel.opacity
+        scale: panel.scale
+        onWidthChanged: requestPaint()
+        onHeightChanged: requestPaint()
+        onPaint: {
+            const ctx = getContext("2d");
+            ctx.reset();
+            const outline = () => {
+                ctx.beginPath();
+                ctx.roundedRect(spread, spread, panel.width, panel.height, root.radius, root.radius);
+                ctx.closePath();
+            };
+            ctx.shadowColor = Qt.rgba(0, 0, 0, root.dark ? 0.5 : 0.24);
+            ctx.shadowBlur = 40;
+            ctx.shadowOffsetY = 12;
+            ctx.fillStyle = "black";
+            outline();
+            ctx.fill();
+            ctx.shadowColor = "transparent";
+            ctx.globalCompositeOperation = "destination-out";
+            outline();
+            ctx.fill();
+        }
     }
 
     Rectangle {

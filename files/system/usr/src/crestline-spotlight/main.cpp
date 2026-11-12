@@ -36,8 +36,8 @@ int main(int argc, char *argv[])
 
     auto *window = qobject_cast<QQuickWindow *>(engine.rootObjects().constFirst());
     auto *layer = LayerShellQt::Window::get(window);
-    // KWin gives "dock" surfaces the glass treatment for a blur area smaller than the window,
-    // with DockCornerRadius corners, so Search's panel matches the dock.
+    // The glass effect honours a blur area smaller than the window only for "dock" surfaces; for
+    // others it blurs the whole screen. searchhelper.cpp rounds the area to match the panel.
     layer->setScope(QStringLiteral("dock"));
     layer->setLayer(LayerShellQt::Window::LayerOverlay);
     layer->setAnchors(LayerShellQt::Window::Anchors(LayerShellQt::Window::AnchorTop | LayerShellQt::Window::AnchorBottom
