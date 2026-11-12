@@ -39,7 +39,8 @@ A 4px grid. Common steps: 4, 8, 12, 16, 20, 24.
 | Dock icon shadow | black 28% (dark mode 45%), 2px down, ~6px blur | — |
 | Dock running dot | 4–5px, 2px above the dock's bottom edge | round |
 | Windows | — | 14px (10px when maximised: square) |
-| Menus, popups, tooltips | — | 12px |
+| Menus, popups, tooltips | — | 12px (Plasma popups), 10px (app menus); app menus 82% opaque glass |
+| Buttons, fields, list selections | — | 10px |
 | Control Center tiles | 48px tall | 14px |
 | App icons | rounded square, 56/64 of the canvas | ~23% of the side (13/56) |
 | Launchpad icons | 80px | as app icons |

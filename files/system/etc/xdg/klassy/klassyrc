@@ -76,3 +76,10 @@ LockWindowOutlineStyleActiveInactive=true
 WindowOutlineShadowColorOpacity=12
 WindowOutlineStyleActive=WindowOutlineShadowColor
 WindowOutlineStyleInactive=WindowOutlineShadowColor
+
+# Application style (Klassy, a Breeze fork): rounder controls, as in macOS Tahoe, and glass menus:
+# slightly see-through, so KWin's glass effect blurs what's behind them.
+[Style]
+FrameCornerRadius=FCR_Custom
+FrameCustomCornerRadius=10
+MenuOpacity=82
