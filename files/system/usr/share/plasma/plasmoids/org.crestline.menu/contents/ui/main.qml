@@ -13,6 +13,9 @@ PlasmoidItem {
     // Plasma draws the menu-bar button from this icon; clicking it opens the popup below.
     Plasmoid.icon: "crestline-logo-symbolic" // single colour, like the other menu-bar icons
     preferredRepresentation: compactRepresentation
+    // No hover tooltip: menu bar items on macOS just open when clicked.
+    toolTipMainText: ""
+    toolTipSubText: ""
 
     readonly property string logoutPrompt: "dbus-send --session --type=method_call --dest=org.kde.LogoutPrompt /LogoutPrompt org.kde.LogoutPrompt."
 

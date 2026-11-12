@@ -19,17 +19,13 @@ class SearchHelper : public QObject
     Q_OBJECT
     QML_ELEMENT
     QML_SINGLETON
-    // "glossy" or "frosted", from ~/.config/crestlinerc (set by crestline-glass).
-    Q_PROPERTY(QString glassStyle READ glassStyle CONSTANT)
 
 public:
-    explicit SearchHelper(QObject *parent = nullptr);
+    using QObject::QObject;
 
     // Asks KWin to blur (and apply glass to) what is behind `rect`, with its corners rounded by `radius`.
     Q_INVOKABLE void setBlurRegion(QWindow *window, const QRectF &rect, int radius);
 
-    QString glassStyle() const;
-
-private:
-    QString m_glassStyle;
+    // "glossy" or "frosted", from ~/.config/crestlinerc (set by crestline-glass).
+    Q_INVOKABLE QString readGlassStyle() const;
 };

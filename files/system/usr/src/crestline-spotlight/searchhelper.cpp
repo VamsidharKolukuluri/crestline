@@ -24,14 +24,6 @@ QRegion roundedRegion(const QRect &rect, int radius)
 }
 }
 
-SearchHelper::SearchHelper(QObject *parent)
-    : QObject(parent)
-{
-    // Search is open for seconds at a time, so the setting is read once rather than watched.
-    const QString configFile = QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QStringLiteral("/crestlinerc");
-    m_glassStyle = QSettings(configFile, QSettings::IniFormat).value(QStringLiteral("Appearance/Glass"), QStringLiteral("glossy")).toString();
-}
-
 void SearchHelper::setBlurRegion(QWindow *window, const QRectF &rect, int radius)
 {
     if (window) {
@@ -39,7 +31,8 @@ void SearchHelper::setBlurRegion(QWindow *window, const QRectF &rect, int radius
     }
 }
 
-QString SearchHelper::glassStyle() const
+QString SearchHelper::readGlassStyle() const
 {
-    return m_glassStyle;
+    const QString configFile = QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QStringLiteral("/crestlinerc");
+    return QSettings(configFile, QSettings::IniFormat).value(QStringLiteral("Appearance/Glass"), QStringLiteral("glossy")).toString();
 }

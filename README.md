@@ -20,7 +20,8 @@
 - **Crestline Launchpad**: full-screen app grid over the frosted desktop, with search and pages (dock button or Cmd+A);
   system and developer tools live in a Utilities folder, and search finds them too
 - **Crestline Search** on Cmd+Space, like Spotlight: a glass bar with large type; results (apps, files, settings,
-  sums, unit conversions...) come from KRunner's plugins. Press Cmd+Space again or Escape to close
+  sums, unit conversions...) come from KRunner's plugins. It stays running in the background, so it opens
+  instantly; Cmd+Space again, Escape or a click outside hides it. The magnifier in the menu bar opens it too
 - Mission Control on Meta+W (top-left hot corner configured, untested on hardware)
 - Mac-style shortcuts (Cmd = the Meta/Windows key): Cmd+Q quit, Cmd+M minimise, Cmd+Tab switch,
   Cmd+Shift+3 / 4 / 5 screenshots

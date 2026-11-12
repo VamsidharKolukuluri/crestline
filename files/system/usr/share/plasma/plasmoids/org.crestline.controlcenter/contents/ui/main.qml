@@ -12,6 +12,9 @@ PlasmoidItem {
 
     Plasmoid.icon: "crestline-control-center-symbolic"
     preferredRepresentation: compactRepresentation
+    // No hover tooltip: menu bar items on macOS just open when clicked.
+    toolTipMainText: ""
+    toolTipSubText: ""
 
     // A 16px glyph like the other status icons (Plasma's default scales it to the bar's height).
     compactRepresentation: MouseArea {

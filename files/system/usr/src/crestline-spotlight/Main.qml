@@ -6,13 +6,14 @@ import Crestline.Spotlight
 Window {
     id: root
 
-    // Shown from main.cpp once the layer-shell settings are applied.
+    // Shown and hidden by toggle(), called from main.cpp; it stays running in between, like Spotlight.
     visible: false
     color: "transparent"
     title: qsTr("Search")
 
     readonly property bool dark: Qt.styleHints.colorScheme === Qt.ColorScheme.Dark
-    readonly property bool glossy: SearchHelper.glassStyle !== "frosted"
+    // Read each time Search opens, since it may have changed since login.
+    property bool glossy: true
     readonly property color textColor: dark ? "#f2f4ff" : "#1c1d22"
     // Selected rows carry white text, so dark mode uses a deeper blue than its usual accent.
     readonly property color accent: dark ? "#4a74e8" : "#5b8cff"
@@ -26,12 +27,39 @@ Window {
         SearchHelper.setBlurRegion(root, Qt.rect(panel.x, panel.y, panel.width, panel.height), root.radius);
     }
 
+    function toggle() {
+        if (visible) {
+            dismiss();
+        } else {
+            present();
+        }
+    }
+
+    function present() {
+        glossy = SearchHelper.readGlassStyle() !== "frosted";
+        panel.opacity = 0;
+        panel.scale = 0.97;
+        visible = true;
+        requestActivate();
+        field.forceActiveFocus();
+        updateBlur();
+        appear.restart();
+    }
+
+    // The surface is new each time it's shown; set the blur area again once it exists.
+    onVisibleChanged: if (visible) Qt.callLater(updateBlur)
+
+    function dismiss() {
+        visible = false;
+        field.text = "";
+    }
+
     function runCurrent() {
         if (list.count === 0) {
             return;
         }
         if (results.run(results.index(Math.max(0, list.currentIndex), 0))) {
-            Qt.quit();
+            dismiss();
         }
     }
 
@@ -48,7 +76,7 @@ Window {
     // A click anywhere outside the panel closes Search.
     MouseArea {
         anchors.fill: parent
-        onClicked: Qt.quit()
+        onClicked: root.dismiss()
     }
 
     // A deep, soft shadow, as macOS gives Spotlight, so the panel stands clear of whatever is behind
@@ -105,10 +133,6 @@ Window {
 
         opacity: 0
         scale: 0.97
-        Component.onCompleted: {
-            appear.start();
-            field.forceActiveFocus();
-        }
         ParallelAnimation {
             id: appear
             NumberAnimation { target: panel; property: "opacity"; to: 1; duration: 200; easing.type: Easing.OutCubic }
@@ -170,7 +194,7 @@ Window {
                 if (text.length > 0) {
                     text = "";
                 } else {
-                    Qt.quit();
+                    root.dismiss();
                 }
             }
             Keys.onReturnPressed: root.runCurrent()

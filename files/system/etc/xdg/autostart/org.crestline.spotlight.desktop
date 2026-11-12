@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Crestline Search
+Comment=Starts Search hidden, so Cmd+Space opens it at once
+Exec=/usr/bin/crestline-spotlight --background
+Icon=search
+NoDisplay=true
+X-KDE-Wayland-Interfaces=org_kde_kwin_blur
