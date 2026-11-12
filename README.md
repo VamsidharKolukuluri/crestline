@@ -23,7 +23,7 @@
   Cmd+Shift+3 / 4 / 5 screenshots
 - Crestline wallpaper on the login screen and a Crestline loading splash after login
 - Light and dark appearance (Crestline / Crestline Dark global themes, paired for automatic switching)
-- Crestline wallpapers that switch between light and dark, boot splash, accent colour and app icons
+- Crestline wallpapers, a mountain lake by day and by night, that switch with light and dark mode; boot splash, accent colour and app icons
 - Updates can be rolled back, like macOS updates
 
 ## Brand
@@ -33,7 +33,7 @@
 | Name | Crestline (never "Crestline OS" in the logo, only in prose) |
 | Tagline | Reach the crest. |
 | Accent | `#5B8CFF` → `#A45BFF` gradient; `#5B8CFF` alone as the UI accent |
-| Night | `#070B1D` (boot splash, dark wallpaper sky) |
+| Night | `#070B1D` (boot splash) |
 | Font | Inter (UI), JetBrains Mono (code) |
 | Logo | Two peaks on a gradient rounded square, `files/system/usr/share/pixmaps/crestline-logo.svg` |
 | App icons | Gradient rounded square, soft top sheen, white glyph (`files/system/usr/share/icons/Crestline/`); other apps get their own art on a white Crestline tile |
@@ -57,6 +57,7 @@ Brand sources (SVG) are in `files/system/usr/share/crestline/branding/`. PNGs ar
 | `files/scripts/install-themes.sh` | Installs WhiteSur's Plasma style and colours (not its icons, wallpapers, window decorations or global themes) and makes Crestline's Plasma styles from them, with a clear menu bar |
 | `files/scripts/build-klassy.sh` | Builds Klassy, the window decoration; its Crestline settings are in `files/system/etc/xdg/klassy/klassyrc` (made from `dev/klassy/Crestline.klpw`) |
 | `files/system/usr/libexec/crestline/generate-app-tiles.py` | Puts every app's own icon on a Crestline tile: built-in apps at build time, Flatpak apps via `crestline-app-tiles.path` whenever they're installed or removed |
+| `dev/branding/make_wallpapers.py` | Generates the wallpaper SVGs (seeded, so it's reproducible); rerun after editing |
 | `dev/icons/` | Sources for the hand-designed app, folder and Trash icons; rerun after editing |
 | `files/scripts/render-branding.sh` | Renders wallpaper and boot-splash PNGs from the SVG sources |
 | `files/scripts/set-os-release.sh` | Shows "Crestline" as the system name |
