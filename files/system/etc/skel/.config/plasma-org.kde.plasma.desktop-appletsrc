@@ -1,0 +1,14 @@
+# The desktop's right-click menu, kept to what Finder's offers: new items, paste, arrange icons and the
+# wallpaper. Lock and log out are in the Crestline menu. Plasma adds the rest of the layout (menu bar,
+# desktop) on first login from the Crestline look-and-feel's layout script.
+[ActionPlugins][0]
+RightButton;NoModifier=org.kde.contextmenu
+
+[ActionPlugins][0][RightButton;NoModifier]
+_display_settings=false
+_lock_screen=false
+_logout=false
+_open_terminal=false
+_sep2=false
+_sep3=false
+desktop edit mode=false

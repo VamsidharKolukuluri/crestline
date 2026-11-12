@@ -33,7 +33,10 @@ vm_ssh "sudo systemd-run --quiet --collect --unit=crestline-relogin-\$RANDOM bas
   # Wait for the desktop to exit (SSH logins as crest may come and go, so do not wait on the user).
   while pgrep -u crest -x plasmashell >/dev/null || pgrep -u crest -x kwin_wayland >/dev/null; do sleep 1; done
   $reset
-  install -D -o crest -g crest -m 600 /etc/skel/.config/kglobalshortcutsrc /home/crest/.config/kglobalshortcutsrc
+  # What a new user gets from /etc/skel (the VM user was created before these existed).
+  for f in kglobalshortcutsrc plasma-org.kde.plasma.desktop-appletsrc; do
+    [ -e /home/crest/.config/\$f ] || install -D -o crest -g crest -m 600 /etc/skel/.config/\$f /home/crest/.config/\$f
+  done
   systemctl start plasmalogin
 '"
 
