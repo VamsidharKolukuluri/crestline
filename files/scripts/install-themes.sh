@@ -31,12 +31,55 @@ for f in /usr/share/plasma/desktoptheme/WhiteSur*/metadata.desktop /usr/share/pl
   [[ -f "$f" ]] && sed -i 's/^defaultWallpaperTheme=.*/defaultWallpaperTheme=Crestline/' "$f"
 done
 
+# Crestline's Plasma styles: WhiteSur's, but with a clear menu bar, as in macOS Tahoe: just text and
+# icons over the wallpaper. While a window is maximised Plasma's adaptive opacity swaps in
+# the copied solid/ background, which keeps the bar readable over the window.
+make_style() { # make_style <WhiteSur variant> <Crestline id>
+  local src="/usr/share/plasma/desktoptheme/$1" dst="/usr/share/plasma/desktoptheme/$2"
+  rm -rf "$dst"
+  cp -a "$src" "$dst"
+  sed -i -e "s/\"Id\": \"$1\"/\"Id\": \"$2\"/" -e "s/\"Name\": \"$1\"/\"Name\": \"$2\"/" \
+    -e '/"Name\[zh_CN\]"/d' -e '/"Description\[zh_CN\]"/d' \
+    -e 's/"Description": ".*"/"Description": "Crestline, based on WhiteSur by Vince Liuice"/' "$dst/metadata.json"
+  rm -f "$dst/metadata.desktop" "$dst/widgets/panel-background.svgz"
+  # Every frame element is present (Plasma needs them for sizing) but nothing is painted, and
+  # build-glass.sh keeps glass off Plasma's panels. The thick-hint margins set the bar's padding
+  # (Panel.qml adds 4px to them).
+  local svg="" el x=0
+  for el in topleft top topright left center right bottomleft bottom bottomright thick-center; do
+    svg+="<rect id=\"$el\" x=\"$x\" y=\"0\" width=\"8\" height=\"8\" fill=\"#000\" fill-opacity=\"0\"/>"
+    x=$((x + 10))
+  done
+  cat > "$dst/widgets/panel-background.svg" <<SVG
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="40" viewBox="0 0 240 40">
+  $svg
+  <rect id="thick-hint-top-margin" x="20" y="30" width="4" height="2" fill="#f0f"/>
+  <rect id="thick-hint-bottom-margin" x="26" y="30" width="4" height="2" fill="#f0f"/>
+  <rect id="thick-hint-left-margin" x="32" y="30" width="6" height="4" fill="#f0f"/>
+  <rect id="thick-hint-right-margin" x="40" y="30" width="6" height="4" fill="#f0f"/>
+  <rect id="hint-top-margin" x="100" y="20" width="4" height="2" fill="#f0f"/>
+  <rect id="hint-bottom-margin" x="106" y="20" width="4" height="2" fill="#f0f"/>
+  <rect id="hint-left-margin" x="112" y="20" width="6" height="4" fill="#f0f"/>
+  <rect id="hint-right-margin" x="124" y="20" width="6" height="4" fill="#f0f"/>
+  <rect id="hint-top-inset" x="136" y="20" width="4" height="8" fill="#0f0"/>
+  <rect id="hint-bottom-inset" x="142" y="20" width="4" height="8" fill="#0f0"/>
+  <rect id="hint-left-inset" x="148" y="20" width="8" height="4" fill="#0f0"/>
+  <rect id="hint-right-inset" x="158" y="20" width="8" height="4" fill="#0f0"/>
+  <rect id="hint-tile-center" x="168" y="20" width="5" height="5" fill="#f60"/>
+</svg>
+SVG
+}
+make_style WhiteSur-alt Crestline
+make_style WhiteSur-dark CrestlineDark
+
 # Fail loudly if the installers put things somewhere other than /usr/share
 # (e.g. into root's home), since the defaults in look-and-feel depend on these names.
 missing=0
 for path in \
   /usr/share/plasma/desktoptheme/WhiteSur-alt \
   /usr/share/plasma/desktoptheme/WhiteSur-dark \
+  /usr/share/plasma/desktoptheme/Crestline/widgets/panel-background.svg \
+  /usr/share/plasma/desktoptheme/CrestlineDark/widgets/panel-background.svg \
   /usr/share/color-schemes/WhiteSurLiquid.colors \
   /usr/share/color-schemes/WhiteSurDark.colors; do
   if [[ ! -e "$path" ]]; then

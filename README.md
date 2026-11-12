@@ -2,7 +2,8 @@
 
 **Reach the crest.** A macOS-inspired Linux desktop built on Fedora Atomic (KDE Plasma) with [BlueBuild](https://blue-build.org).
 
-- Frosted menu bar along the top with the focused app's menus, status icons and clock
+- A clear menu bar along the top, as in macOS Tahoe: the focused app's name and menus, status icons and the clock
+  straight over the wallpaper (it turns solid while a window is maximised, so it stays readable)
 - **Control Center** in the menu bar: Wi-Fi, Bluetooth, Do Not Disturb and Dark Mode tiles, the glass style,
   and display and sound sliders (anything the machine lacks is hidden)
 - **Crestline menu** behind the logo, like the Apple menu: About This Computer, System Settings, App Store,
@@ -11,7 +12,7 @@
 - **Crestline Dock**: magnifying dock with running dots, launch bounce, tooltips, separator and Trash;
   right-click for New Window, Keep in Dock / Remove from Dock and Quit; drag icons to rearrange (saved);
   right-click the Trash to open or empty it (with a confirmation that defaults to Cancel)
-- Liquid Glass on the dock, menu bar and menus, in two looks: **Glossy** (clear, refractive, bright rims;
+- Liquid Glass on the dock, menus and popups, in two looks: **Glossy** (clear, refractive, bright rims;
   the default) and **Frosted** (soft, heavily blurred). Switch in the Crestline menu or with `crestline-glass`
 - Mac-style windows drawn by Klassy: red/yellow/green traffic lights on the left (symbols on hover, grey when
   the window is inactive), 14px rounded corners, a title bar that matches the app, soft deep shadows; Inter font
@@ -53,7 +54,7 @@ Brand sources (SVG) are in `files/system/usr/share/crestline/branding/`. PNGs ar
 | `files/system/usr/bin/crestline-glass` | Switches the glass between `glossy` and `frosted` for the current user |
 | `files/system/usr/bin/crestline-control` | Control Center backend: status and on/off/level commands (also handy in a terminal) |
 | `files/scripts/build-apps.sh` | Builds Crestline Dock and Crestline Launchpad |
-| `files/scripts/install-themes.sh` | Installs WhiteSur's Plasma style and colours (not its icons, wallpapers, window decorations or global themes) |
+| `files/scripts/install-themes.sh` | Installs WhiteSur's Plasma style and colours (not its icons, wallpapers, window decorations or global themes) and makes Crestline's Plasma styles from them, with a clear menu bar |
 | `files/scripts/build-klassy.sh` | Builds Klassy, the window decoration; its Crestline settings are in `files/system/etc/xdg/klassy/klassyrc` (made from `dev/klassy/Crestline.klpw`) |
 | `files/system/usr/libexec/crestline/generate-app-tiles.py` | Puts every app's own icon on a Crestline tile: built-in apps at build time, Flatpak apps via `crestline-app-tiles.path` whenever they're installed or removed |
 | `dev/icons/` | Sources for the hand-designed app, folder and Trash icons; rerun after editing |

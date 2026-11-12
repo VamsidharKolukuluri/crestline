@@ -7,6 +7,12 @@ bar.location = "top";
 bar.height = 24; // docs/DESIGN.md: menu bar 24px
 bar.floating = false;
 
+// Plasma caps a thin bar's padding at about 2px; a fixed spacer insets the logo like macOS's
+var inset = bar.addWidget("org.kde.plasma.panelspacer"); // 10px + the bar's own 2px = 12px
+inset.currentConfigGroup = ["General"];
+inset.writeConfig("expanding", false);
+inset.writeConfig("length", 10);
+
 bar.addWidget("org.crestline.menu"); // logo menu: about, settings, sleep, restart, shut down
 
 bar.addWidget("org.crestline.appname"); // the focused app's name in bold

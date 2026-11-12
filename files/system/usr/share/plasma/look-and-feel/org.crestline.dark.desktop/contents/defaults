@@ -8,7 +8,7 @@ ColorScheme=WhiteSurDark
 Theme=Crestline
 
 [plasmarc][Theme]
-name=WhiteSur-dark
+name=CrestlineDark
 
 [kwinrc][org.kde.kdecoration2]
 library=org.kde.klassy
