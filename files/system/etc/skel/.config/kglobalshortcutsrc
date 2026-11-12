@@ -1,7 +1,12 @@
-# Cmd+Space (Meta+Space) opens search, like Spotlight. The usual KDE shortcuts still work.
 # Lives in /etc/skel because kglobalaccel only reads the user's own file, not /etc/xdg; new users get a copy.
+
+# Cmd+Space (Meta+Space) opens Crestline Search, like Spotlight; pressing it again closes it.
+[services][org.crestline.spotlight.desktop]
+_launch=Meta+Space\tSearch
+
+# KDE's own search (KRunner) stays on its usual keys.
 [services][org.kde.krunner.desktop]
-_launch=Meta+Space\tAlt+Space\tAlt+F2\tSearch
+_launch=Alt+Space\tAlt+F2
 
 # Cmd+A (Meta+A) opens Launchpad.
 [services][org.crestline.launchpad.desktop]

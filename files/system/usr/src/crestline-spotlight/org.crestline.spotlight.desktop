@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Search
+Comment=Find apps, files and settings, do quick sums and more
+Exec=/usr/bin/crestline-spotlight
+Icon=search
+# Opened with Cmd+Space (see /etc/skel/.config/kglobalshortcutsrc); not shown as an app.
+NoDisplay=true

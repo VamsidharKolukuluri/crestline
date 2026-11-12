@@ -43,6 +43,7 @@ A 4px grid. Common steps: 4, 8, 12, 16, 20, 24.
 | App icons | rounded square, 56/64 of the canvas | ~23% of the side (13/56) |
 | Launchpad icons | 80px | as app icons |
 | Launchpad search field | 260×32px, white 16% fill (22% focused), white 30% edge | pill |
+| Search panel | 680px wide, 52px field, 40px result rows, 22% down the screen | 20px (as the dock) |
 
 ## Colour
 

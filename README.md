@@ -19,7 +19,9 @@
 - Plain app names, as on macOS: Files, Terminal, App Store, Calculator, Screenshot... (old names still work in search)
 - **Crestline Launchpad**: full-screen app grid over the frosted desktop, with search and pages (dock button or Cmd+A);
   system and developer tools live in a Utilities folder, and search finds them too
-- Spotlight-style search on Cmd+Space, Mission Control on Meta+W (top-left hot corner configured, untested on hardware)
+- **Crestline Search** on Cmd+Space, like Spotlight: a glass bar with large type; results (apps, files, settings,
+  sums, unit conversions...) come from KRunner's plugins. Press Cmd+Space again or Escape to close
+- Mission Control on Meta+W (top-left hot corner configured, untested on hardware)
 - Mac-style shortcuts (Cmd = the Meta/Windows key): Cmd+Q quit, Cmd+M minimise, Cmd+Tab switch,
   Cmd+Shift+3 / 4 / 5 screenshots
 - Crestline wallpaper on the login screen and a Crestline loading splash after login
@@ -51,10 +53,11 @@ Brand sources (SVG) are in `files/system/usr/share/crestline/branding/`. PNGs ar
 | `files/system/` | Copied onto `/` in the image: KDE defaults, global theme, wallpapers, boot splash, icons, dock source |
 | `files/system/usr/src/crestline-dock/` | Crestline Dock source (Qt Quick + LayerShellQt + KDE's task manager) |
 | `files/system/usr/src/crestline-launchpad/` | Crestline Launchpad source (Qt Quick + LayerShellQt + KService/KIO) |
+| `files/system/usr/src/crestline-spotlight/` | Crestline Search source (Qt Quick + LayerShellQt + KRunner's results model) |
 | `files/scripts/build-glass.sh` | Builds the glass KWin effect against the image's exact KWin version |
 | `files/system/usr/bin/crestline-glass` | Switches the glass between `glossy` and `frosted` for the current user |
 | `files/system/usr/bin/crestline-control` | Control Center backend: status and on/off/level commands (also handy in a terminal) |
-| `files/scripts/build-apps.sh` | Builds Crestline Dock and Crestline Launchpad |
+| `files/scripts/build-apps.sh` | Builds Crestline Dock, Launchpad and Search |
 | `files/scripts/install-themes.sh` | Installs WhiteSur's Plasma style and colours (not its icons, wallpapers, window decorations or global themes) and makes Crestline's Plasma styles from them, with a clear menu bar |
 | `files/scripts/rename-apps.sh` | Gives everyday apps plain names ("Files", not "Dolphin"); the old name stays a search keyword |
 | `files/scripts/build-klassy.sh` | Builds Klassy, the window decoration; its Crestline settings are in `files/system/etc/xdg/klassy/klassyrc` (made from `dev/klassy/Crestline.klpw`) |
