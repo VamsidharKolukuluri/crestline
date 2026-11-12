@@ -18,8 +18,20 @@ bar.addWidget("org.crestline.menu"); // logo menu: about, settings, sleep, resta
 bar.addWidget("org.crestline.appname"); // the focused app's name in bold
 bar.addWidget("org.kde.plasma.appmenu"); // global menu for the focused app
 bar.addWidget("org.kde.plasma.panelspacer");
-bar.addWidget("org.kde.plasma.systemtray");
+// Status icons: like macOS, sound, brightness and Bluetooth live in Control Center rather than the bar.
+// (They stay loaded, so their keyboard shortcuts work, and are listed under the tray's arrow.)
+var tray = bar.addWidget("org.kde.plasma.systemtray");
+tray.currentConfigGroup = ["General"];
+tray.writeConfig("hiddenItems", ["org.kde.plasma.volume", "org.kde.plasma.brightness", "org.kde.plasma.bluetooth", "org.kde.kscreen"]);
+tray.writeConfig("iconSpacing", 1); // "small": the same gap as between Search, Control Center and the clock
+bar.addWidget("org.crestline.search"); // magnifier: opens Crestline Search
 bar.addWidget("org.crestline.controlcenter"); // quick settings, between the status icons and the clock
+
+// The clock's text starts flush with its cell; a little space makes its gap match the icons' gaps.
+var gap = bar.addWidget("org.kde.plasma.panelspacer");
+gap.currentConfigGroup = ["General"];
+gap.writeConfig("expanding", false);
+gap.writeConfig("length", 2);
 
 var clock = bar.addWidget("org.kde.plasma.digitalclock");
 clock.currentConfigGroup = ["Appearance"];

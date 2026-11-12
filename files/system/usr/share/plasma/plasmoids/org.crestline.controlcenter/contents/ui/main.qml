@@ -13,6 +13,25 @@ PlasmoidItem {
     Plasmoid.icon: "crestline-control-center-symbolic"
     preferredRepresentation: compactRepresentation
 
+    // A 16px glyph like the other status icons (Plasma's default scales it to the bar's height).
+    compactRepresentation: MouseArea {
+        property bool wasExpanded: false
+        Layout.minimumWidth: Kirigami.Units.iconSizes.small + Kirigami.Units.smallSpacing * 2
+        Layout.preferredWidth: Layout.minimumWidth
+        hoverEnabled: true
+        // Pressing closes an open popup before the click arrives, so decide from the state at press time.
+        onPressed: wasExpanded = root.expanded
+        onClicked: root.expanded = !wasExpanded
+
+        Kirigami.Icon {
+            anchors.centerIn: parent
+            width: Kirigami.Units.iconSizes.small
+            height: width
+            source: Plasmoid.icon
+            active: parent.containsMouse || root.expanded
+        }
+    }
+
     // Last `crestline-control status`, as key -> value ("none" means the machine doesn't have it).
     property var status: ({})
     // Slider values waiting to be sent; flushed by levelTimer so dragging doesn't spawn a process per step.
@@ -41,7 +60,9 @@ PlasmoidItem {
         levelTimer.restart();
     }
 
-    onExpandedChanged: if (expanded) refresh()
+    // Fetched once at login too, so the panel opens showing the last known state and then updates.
+    Component.onCompleted: refresh()
+    onExpandedChanged: if (root.expanded) refresh()
 
     Timer {
         id: levelTimer
@@ -201,7 +222,7 @@ PlasmoidItem {
             Toggle {
                 key: "dnd"
                 title: i18n("Do Not Disturb")
-                detail: root.status.dnd === "on" ? i18n("Notifications silenced") : ""
+                detail: root.status.dnd === "on" ? i18n("On") : i18n("Off")
                 iconName: "notifications-disabled-symbolic"
             }
             Toggle {

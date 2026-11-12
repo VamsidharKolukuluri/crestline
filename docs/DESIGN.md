@@ -23,7 +23,7 @@ A 4px grid. Common steps: 4, 8, 12, 16, 20, 24.
 | Element | Value |
 |---|---|
 | Gap between menu titles | 20px (10px padding each side) |
-| Menu bar status icons | 16px glyphs, 12–14px apart |
+| Menu bar status icons | 16px glyphs, 10–12px apart (tray, Search, Control Center and the clock alike) |
 | Popup and menu inner padding | 6px around, items 22–24px tall |
 | Control Center tiles | 8px gaps, 12px inner padding |
 | Dock icon spacing | 6px |

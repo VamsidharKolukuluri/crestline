@@ -29,7 +29,7 @@ PlasmoidItem {
         executable.connectSource("crestline-glass " + style);
     }
 
-    onExpandedChanged: if (expanded) executable.connectSource("crestline-glass status")
+    onExpandedChanged: if (root.expanded) executable.connectSource("crestline-glass status")
 
     P5Support.DataSource {
         id: executable

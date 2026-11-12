@@ -1,0 +1,18 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Crestline"
+            }
+        ],
+        "Category": "Application Launchers",
+        "Description": "A magnifier in the menu bar that opens Crestline Search (also on Cmd+Space)",
+        "Icon": "search",
+        "Id": "org.crestline.search",
+        "License": "GPL-3.0-or-later",
+        "Name": "Search",
+        "Version": "0.1"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
