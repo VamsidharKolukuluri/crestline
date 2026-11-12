@@ -16,6 +16,7 @@
   the default) and **Frosted** (soft, heavily blurred). Switch in the Crestline menu or with `crestline-glass`
 - Mac-style windows drawn by Klassy: red/yellow/green traffic lights on the left (symbols on hover, grey when
   the window is inactive), 14px rounded corners, a title bar that matches the app, soft deep shadows; Inter font
+- Plain app names, as on macOS: Files, Terminal, App Store, Calculator, Screenshot... (old names still work in search)
 - **Crestline Launchpad**: full-screen app grid over the frosted desktop, with search and pages (dock button or Cmd+A);
   system and developer tools live in a Utilities folder, and search finds them too
 - Spotlight-style search on Cmd+Space, Mission Control on Meta+W (top-left hot corner configured, untested on hardware)
@@ -55,6 +56,7 @@ Brand sources (SVG) are in `files/system/usr/share/crestline/branding/`. PNGs ar
 | `files/system/usr/bin/crestline-control` | Control Center backend: status and on/off/level commands (also handy in a terminal) |
 | `files/scripts/build-apps.sh` | Builds Crestline Dock and Crestline Launchpad |
 | `files/scripts/install-themes.sh` | Installs WhiteSur's Plasma style and colours (not its icons, wallpapers, window decorations or global themes) and makes Crestline's Plasma styles from them, with a clear menu bar |
+| `files/scripts/rename-apps.sh` | Gives everyday apps plain names ("Files", not "Dolphin"); the old name stays a search keyword |
 | `files/scripts/build-klassy.sh` | Builds Klassy, the window decoration; its Crestline settings are in `files/system/etc/xdg/klassy/klassyrc` (made from `dev/klassy/Crestline.klpw`) |
 | `files/system/usr/libexec/crestline/generate-app-tiles.py` | Puts every app's own icon on a Crestline tile: built-in apps at build time, Flatpak apps via `crestline-app-tiles.path` whenever they're installed or removed |
 | `dev/branding/make_wallpapers.py` | Generates the wallpaper SVGs (seeded, so it's reproducible); rerun after editing |

@@ -1,0 +1,85 @@
+#!/usr/bin/env bash
+# Gives everyday apps plain names, the way macOS does ("Files", not "Dolphin"): in the dock, Launchpad,
+# the menu bar and search. The old name stays searchable (it's added to Keywords), and translations
+# are left alone. Apple's own app names aren't used. Safe to run more than once; apps that aren't
+# installed are skipped.
+set -euo pipefail
+
+python3 -I - /usr/share/applications <<'PY'
+import sys
+from pathlib import Path
+
+NAMES = {
+    "org.kde.dolphin": "Files",
+    "org.kde.konsole": "Terminal",
+    "org.kde.discover": "App Store",
+    "org.kde.spectacle": "Screenshot",
+    "org.kde.kcalc": "Calculator",
+    "org.kde.kwrite": "Text Editor",
+    "org.kde.kate": "Code Editor",
+    "org.kde.gwenview": "Image Viewer",
+    "org.kde.okular": "Document Viewer",
+    "org.kde.elisa": "Music",
+    "org.kde.dragonplayer": "Video Player",
+    "org.kde.haruna": "Video Player",
+    "org.kde.kamoso": "Camera",
+    "org.kde.ark": "Archive Manager",
+    "org.kde.filelight": "Disk Usage",
+    "org.kde.partitionmanager": "Disks",
+    "org.kde.kcharselect": "Characters",
+    "org.kde.plasma.emojier": "Emoji",
+    "org.kde.kinfocenter": "System Info",
+    "org.kde.kwalletmanager": "Passwords",
+    "org.kde.khelpcenter": "Help",
+    "org.kde.kfind": "Find Files",
+    "org.kde.krdc": "Remote Desktop",
+    "org.kde.kolourpaint": "Paint",
+    "org.kde.kmail2": "Mail",
+    "org.kde.korganizer": "Calendar",
+    "org.kde.kaddressbook": "Contacts",
+    "org.kde.skanpage": "Scanner",
+    "org.kde.kclock": "Clock",
+    "org.kde.kweather": "Weather",
+    "org.kde.akregator": "News",
+    "org.kde.kmahjongg": "Mahjongg",
+    "org.kde.kmines": "Mines",
+    "org.kde.kpat": "Solitaire",
+    "org.kde.krfb": "Screen Sharing",
+    "org.kde.ktorrent": "Torrents",
+    "org.kde.kleopatra": "Encryption Keys",
+    "org.kde.k3b": "Disc Burner",
+    "org.kde.plasma-systemmonitor": "System Monitor",
+}
+MARK = "X-Crestline-OriginalName="
+
+apps = Path(sys.argv[1])
+renamed = 0
+for app_id, name in NAMES.items():
+    path = apps / f"{app_id}.desktop"
+    if not path.is_file():
+        continue
+    lines = path.read_text().splitlines()
+    if any(l.startswith(MARK) for l in lines):
+        continue  # already done
+    # Only the [Desktop Entry] group; actions ([Desktop Action ...]) have their own Name keys.
+    start = lines.index("[Desktop Entry]")
+    end = next((i for i in range(start + 1, len(lines)) if lines[i].startswith("[")), len(lines))
+    before, group, tail = lines[:start + 1], lines[start + 1:end], lines[end:]
+    original = next(l.split("=", 1)[1] for l in group if l.startswith("Name="))
+    out, has_keywords = list(before), False
+    for l in group:
+        if l.startswith("Name="):
+            l = f"Name={name}"
+        elif l.startswith("Name[en"):  # English variants would override the new name
+            continue
+        elif l.startswith("Keywords="):
+            l = l.rstrip(";") + f";{original};"
+            has_keywords = True
+        out.append(l)
+    if not has_keywords:
+        out.append(f"Keywords={original};")
+    out.append(MARK + original)
+    path.write_text("\n".join(out + tail) + "\n")
+    renamed += 1
+print(f"==> Plain app names: {renamed} renamed")
+PY

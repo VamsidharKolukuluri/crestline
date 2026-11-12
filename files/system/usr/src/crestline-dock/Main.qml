@@ -239,7 +239,7 @@ Window {
                     dock: root
                     restCentre: root.slotCentre(index + 1, false)
                     iconSource: model.decoration
-                    label: model.display
+                    label: model.AppName || model.display // the app's name, as on macOS, not the window title
                     running: !model.IsLauncher
                     starting: model.IsStartup === true
                     draggable: true

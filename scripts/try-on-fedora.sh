@@ -29,6 +29,7 @@ if [[ "${SKIP_APPS:-0}" != 1 ]]; then
 fi
 
 bash "$repo/files/scripts/install-themes.sh"
+bash "$repo/files/scripts/rename-apps.sh"
 bash "$repo/files/scripts/render-branding.sh"
 
 # Tiles for Flatpak apps, now and whenever Flatpak apps change.

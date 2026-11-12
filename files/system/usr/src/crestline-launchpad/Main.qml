@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Controls
+import org.kde.kirigami as Kirigami
 import Crestline.Launchpad
 
 Window {
@@ -58,12 +59,36 @@ Window {
             id: search
             anchors.horizontalCenter: parent.horizontalCenter
             y: 56
-            width: 280
+            width: 260
+            height: 32
             focus: true
             placeholderText: qsTr("Search")
-            horizontalAlignment: activeFocus || text.length > 0 ? Text.AlignLeft : Text.AlignHCenter
             font.family: "Inter"
             font.pixelSize: 14
+            // A translucent pill over the frosted desktop, as in macOS.
+            color: "white"
+            placeholderTextColor: Qt.rgba(1, 1, 1, 0.72)
+            selectionColor: Qt.rgba(1, 1, 1, 0.35)
+            selectedTextColor: "white"
+            leftPadding: 34
+            rightPadding: 14
+            verticalAlignment: TextInput.AlignVCenter
+            background: Rectangle {
+                radius: height / 2
+                color: Qt.rgba(1, 1, 1, search.activeFocus ? 0.22 : 0.16)
+                border.width: 1
+                border.color: Qt.rgba(1, 1, 1, search.activeFocus ? 0.5 : 0.3)
+
+                Kirigami.Icon {
+                    source: "search"
+                    isMask: true
+                    color: Qt.rgba(1, 1, 1, 0.8)
+                    width: 16
+                    height: 16
+                    x: 12
+                    anchors.verticalCenter: parent.verticalCenter
+                }
+            }
             onTextChanged: {
                 root.folderOpen = false;
                 apps.filter = text;
