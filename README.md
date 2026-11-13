@@ -140,4 +140,4 @@ An installable ISO comes later, generated with `bluebuild generate-iso`.
 
 ## Legal
 
-Don't ship Apple fonts, icons, wallpapers, logos or names. WhiteSur is GPL-licensed and its Apple-logo icons are removed during the build, but many of its app icons copy Apple's designs; Crestline replaces those with its own icons (Files, Store, Settings and Terminal so far) and should replace the rest before a public release. Before a public launch, clear the name in the USPTO, WIPO and local trademark registries (Class 9).
+Don't ship Apple fonts, icons, wallpapers, logos or names. Crestline uses only WhiteSur's GPL-licensed Plasma style and colours, not its icons (many of which copy Apple's designs). App icons are Crestline's own, on top of KDE's Breeze icons; other apps keep their own artwork on a Crestline tile. Apple's app names aren't used either (Files, not Finder). Before a public launch, clear the name in the USPTO, WIPO and local trademark registries (Class 9).
