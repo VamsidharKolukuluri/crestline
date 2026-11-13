@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
+import QtQuick.Templates as T
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.components as PlasmaComponents
 import org.kde.plasma.plasma5support as P5Support
@@ -99,6 +100,28 @@ PlasmoidItem {
         }
     }
 
+    // Spacing, on a 4px grid like macOS: the popup adds 12px around everything; groups sit 8px apart
+    // on soft platters with 10px padding.
+    readonly property int gap: 8
+    readonly property int platterPadding: 10
+    readonly property int platterRadius: 10
+    readonly property color platterColor: Qt.alpha(Kirigami.Theme.textColor, 0.06)
+
+    component Platter: Rectangle {
+        default property alias content: inner.data
+        Layout.fillWidth: true
+        implicitHeight: inner.implicitHeight + 2 * root.platterPadding
+        radius: root.platterRadius
+        color: root.platterColor
+
+        ColumnLayout {
+            id: inner
+            anchors.fill: parent
+            anchors.margins: root.platterPadding
+            spacing: 8
+        }
+    }
+
     component Toggle: Rectangle {
         id: tile
         property string key
@@ -109,25 +132,28 @@ PlasmoidItem {
 
         visible: root.available(key)
         Layout.fillWidth: true
-        Layout.preferredHeight: Kirigami.Units.gridUnit * 3
-        radius: Kirigami.Units.cornerRadius * 2
-        color: on ? Kirigami.Theme.highlightColor : Qt.alpha(Kirigami.Theme.textColor, 0.07)
+        Layout.preferredWidth: 1 // equal columns
+        implicitHeight: 52
+        radius: root.platterRadius
+        color: root.platterColor
 
         RowLayout {
             anchors.fill: parent
-            anchors.margins: Kirigami.Units.largeSpacing
-            spacing: Kirigami.Units.largeSpacing
+            anchors.leftMargin: root.platterPadding
+            anchors.rightMargin: root.platterPadding
+            spacing: 8
 
+            // The round button carries the state, as in macOS: blue when on.
             Rectangle {
-                Layout.preferredWidth: Kirigami.Units.gridUnit * 1.6
-                Layout.preferredHeight: Layout.preferredWidth
-                radius: width / 2
-                color: tile.on ? Qt.alpha(Kirigami.Theme.highlightedTextColor, 0.25) : Qt.alpha(Kirigami.Theme.textColor, 0.10)
+                Layout.preferredWidth: 28
+                Layout.preferredHeight: 28
+                radius: 14
+                color: tile.on ? Kirigami.Theme.highlightColor : Qt.alpha(Kirigami.Theme.textColor, 0.10)
 
                 Kirigami.Icon {
                     anchors.centerIn: parent
-                    width: Kirigami.Units.iconSizes.small
-                    height: width
+                    width: 16
+                    height: 16
                     source: tile.iconName
                     isMask: true
                     color: tile.on ? Kirigami.Theme.highlightedTextColor : Kirigami.Theme.textColor
@@ -143,7 +169,6 @@ PlasmoidItem {
                     text: tile.title
                     font.weight: Font.DemiBold
                     elide: Text.ElideRight
-                    color: tile.on ? Kirigami.Theme.highlightedTextColor : Kirigami.Theme.textColor
                 }
                 PlasmaComponents.Label {
                     Layout.fillWidth: true
@@ -151,8 +176,7 @@ PlasmoidItem {
                     visible: text.length > 0
                     font: Kirigami.Theme.smallFont
                     elide: Text.ElideRight
-                    opacity: 0.75
-                    color: tile.on ? Kirigami.Theme.highlightedTextColor : Kirigami.Theme.textColor
+                    opacity: 0.6
                 }
             }
         }
@@ -163,42 +187,104 @@ PlasmoidItem {
         }
     }
 
-    component Level: ColumnLayout {
+    // macOS Control Center's slider: a thick pill that fills from the left, with its symbol inside.
+    component PillSlider: T.Slider {
+        id: slider
+        property string iconName
+        Layout.fillWidth: true
+        implicitHeight: 24
+        from: 0
+        to: 100
+        stepSize: 1
+
+        background: Rectangle {
+            radius: height / 2
+            color: Qt.alpha(Kirigami.Theme.textColor, 0.10)
+
+            Rectangle {
+                // Never narrower than the round end, so low values still read as a filled pill.
+                width: Math.max(height, slider.visualPosition * parent.width)
+                height: parent.height
+                radius: height / 2
+                color: Kirigami.Theme.backgroundColor
+            }
+            Kirigami.Icon {
+                x: 4
+                anchors.verticalCenter: parent.verticalCenter
+                width: 16
+                height: 16
+                source: slider.iconName
+                isMask: true
+                color: Kirigami.Theme.textColor
+                opacity: 0.75
+            }
+        }
+        handle: Item {} // the end of the fill is the handle, as on macOS
+    }
+
+    component Level: Platter {
         id: level
         property string key
         property string title
         property string iconName
-
         visible: root.available(key)
-        Layout.fillWidth: true
-        spacing: Kirigami.Units.smallSpacing
 
         PlasmaComponents.Label {
             text: level.title
             font.weight: Font.DemiBold
         }
-        RowLayout {
-            Layout.fillWidth: true
+        PillSlider {
+            iconName: level.iconName
+            value: Number(root.status[level.key]) || 0
+            onMoved: root.setLevel(level.key, value)
+        }
+    }
 
-            Kirigami.Icon {
-                Layout.preferredWidth: Kirigami.Units.iconSizes.small
-                Layout.preferredHeight: Layout.preferredWidth
-                source: level.iconName
-            }
-            PlasmaComponents.Slider {
-                Layout.fillWidth: true
-                from: 0
-                to: 100
-                stepSize: 1
-                value: Number(root.status[level.key]) || 0
-                onMoved: root.setLevel(level.key, value)
+    // Two-way segmented control (Glossy / Frosted).
+    component Segmented: Rectangle {
+        id: segmented
+        property var options: []   // [{text, value}]
+        property string current
+        signal picked(string value)
+
+        implicitWidth: row.implicitWidth + 4
+        implicitHeight: 24
+        radius: height / 2
+        color: Qt.alpha(Kirigami.Theme.textColor, 0.10)
+
+        Row {
+            id: row
+            anchors.centerIn: parent
+            spacing: 0
+
+            Repeater {
+                model: segmented.options
+                delegate: Rectangle {
+                    required property var modelData
+                    readonly property bool selected: modelData.value === segmented.current
+                    width: label.implicitWidth + 24
+                    height: segmented.height - 4
+                    radius: height / 2
+                    color: selected ? Kirigami.Theme.backgroundColor : "transparent"
+
+                    PlasmaComponents.Label {
+                        id: label
+                        anchors.centerIn: parent
+                        text: parent.modelData.text
+                        font: Kirigami.Theme.smallFont
+                    }
+                    MouseArea {
+                        anchors.fill: parent
+                        onClicked: segmented.picked(parent.modelData.value)
+                    }
+                }
             }
         }
     }
 
     fullRepresentation: ColumnLayout {
-        spacing: Kirigami.Units.largeSpacing
-        Layout.preferredWidth: Kirigami.Units.gridUnit * 18
+        spacing: root.gap
+        Layout.preferredWidth: 336
         Layout.minimumWidth: Layout.preferredWidth
         Layout.maximumWidth: Layout.preferredWidth
         Layout.minimumHeight: implicitHeight
@@ -207,8 +293,8 @@ PlasmoidItem {
         GridLayout {
             Layout.fillWidth: true
             columns: 2
-            columnSpacing: Kirigami.Units.smallSpacing * 2
-            rowSpacing: Kirigami.Units.smallSpacing * 2
+            columnSpacing: root.gap
+            rowSpacing: root.gap
 
             Toggle {
                 key: "wifi"
@@ -236,25 +322,19 @@ PlasmoidItem {
             }
         }
 
-        RowLayout {
-            Layout.fillWidth: true
-            spacing: Kirigami.Units.smallSpacing
-
-            PlasmaComponents.Label {
-                text: i18n("Glass")
-                font.weight: Font.DemiBold
+        Platter {
+            RowLayout {
                 Layout.fillWidth: true
-            }
-            // Not checkable: clicking would set `checked` itself and break the binding to status.
-            PlasmaComponents.ToolButton {
-                text: i18n("Glossy")
-                checked: root.status.glass !== "frosted"
-                onClicked: root.set("glass", "glossy")
-            }
-            PlasmaComponents.ToolButton {
-                text: i18n("Frosted")
-                checked: root.status.glass === "frosted"
-                onClicked: root.set("glass", "frosted")
+                PlasmaComponents.Label {
+                    text: i18n("Glass")
+                    font.weight: Font.DemiBold
+                    Layout.fillWidth: true
+                }
+                Segmented {
+                    options: [{ text: i18n("Glossy"), value: "glossy" }, { text: i18n("Frosted"), value: "frosted" }]
+                    current: root.status.glass === "frosted" ? "frosted" : "glossy"
+                    onPicked: value => root.set("glass", value)
+                }
             }
         }
 

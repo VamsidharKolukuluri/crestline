@@ -46,6 +46,21 @@ make_style() { # make_style <WhiteSur variant> <Crestline id>
   local heading="$dst/widgets/plasmoidheading.svgz"
   zcat "$heading" | sed -E 's/(fill:#(000000|ffffff);opacity:)0\.15?"/\10"/' | gzip -9n > "$heading.new"
   mv "$heading.new" "$heading"
+  # Popups (Control Center, calendar, notification banners, the app switcher) get 12px of padding
+  # instead of WhiteSur's 8, like macOS popovers. Each hint's height is its margin (left and right
+  # are rotated). The Crestline menu pulls its rows back out to sit like a macOS menu's.
+  python3 - "$dst/dialogs/background.svgz" <<'PY'
+import gzip, re, sys
+path = sys.argv[1]
+svg = gzip.open(path, "rt").read()
+for side in ("top", "bottom", "left", "right"):
+    tag = re.search(r'<rect[^>]*id="hint-%s-margin"[^>]*>' % side, svg)
+    if not tag:
+        sys.exit("install-themes.sh: hint-%s-margin not found in %s" % (side, path))
+    svg = svg.replace(tag.group(0), re.sub(r'height="[0-9.]+"', 'height="12"', tag.group(0)))
+with gzip.open(path, "wt") as out:
+    out.write(svg)
+PY
   # Every frame element is present (Plasma needs them for sizing) but nothing is painted, and
   # build-glass.sh keeps glass off Plasma's panels. The thick-hint margins set the bar's padding
   # (Panel.qml adds 4px to them).

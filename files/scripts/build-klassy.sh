@@ -56,6 +56,28 @@ for old, new, count in patches:
 open(path, "w").write(src)
 PY
 
+# Crestline patch: menu rows 24px tall, like macOS's, instead of 29. Rows were sized to fit a 20px
+# arrow and checkbox even when the menu has neither (the floor becomes the 16px menu-icon size), with
+# 4px above and below Inter's 20px text box (now 2; the text is centred, so nothing clips).
+python3 - "$workdir/source/kstyle/breezestyle.cpp" <<'PY'
+import sys
+path = sys.argv[1]
+src = open(path).read()
+old = """        size.setHeight(qMax(size.height(), int(Metrics::MenuButton_IndicatorWidth)));
+        size.setHeight(qMax(size.height(), int(Metrics::CheckBox_Size)));
+        size.setHeight(qMax(size.height(), iconWidth));
+        size.setHeight(size.height() + 1); // Make sure to add one pixel here to follow QQC2 style more closely
+        return expandSize(size, Metrics::MenuItem_MarginWidth, Metrics::MenuItem_MarginHeight);
+"""
+new = """        size.setHeight(qMax(size.height(), 16)); // Crestline: 24px rows
+        size.setHeight(qMax(size.height(), iconWidth));
+        return expandSize(size, Metrics::MenuItem_MarginWidth, 2);
+"""
+if src.count(old) != 1:
+    sys.exit("build-klassy.sh: menu row anchor not found once in breezestyle.cpp; update the patch for this KLASSY_REF")
+open(path, "w").write(src.replace(old, new))
+PY
+
 cmake -S "$workdir/source" -B "$workdir/build" \
   -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF \
   -DBUILD_QT5=OFF -DKDE_INSTALL_USE_QT_SYS_PATHS=ON

@@ -13,7 +13,7 @@ Rectangle {
 
     signal activated()
 
-    radius: 10
+    radius: 12 // concentric with the panel: its 20px corner less the list's 8px inset
     color: selected ? accent : (hover.hovered ? Qt.rgba(textColor.r, textColor.g, textColor.b, 0.08) : "transparent")
 
     HoverHandler {

@@ -46,7 +46,7 @@ KWin.TabBoxSwitcher {
             spacing: 6
 
             readonly property int maxWidth: tabBox.screenGeometry.width * 0.9
-            width: Math.min(Math.max(icons.contentWidth, 3 * icons.cellWidth) + 12, maxWidth)
+            width: Math.min(Math.max(icons.contentWidth, 3 * icons.cellWidth), maxWidth)
 
             ListView {
                 id: icons
@@ -55,8 +55,7 @@ KWin.TabBoxSwitcher {
                 readonly property int padding: 12 // around each icon, inside the highlight
 
                 Layout.alignment: Qt.AlignHCenter
-                Layout.topMargin: 6
-                Layout.preferredWidth: Math.min(contentWidth, dialogMainItem.maxWidth - 12)
+                Layout.preferredWidth: Math.min(contentWidth, dialogMainItem.maxWidth)
                 Layout.preferredHeight: iconSize + 2 * padding
                 readonly property int cellWidth: iconSize + 2 * padding
 
@@ -120,7 +119,6 @@ KWin.TabBoxSwitcher {
                 font.pixelSize: 15
                 font.weight: Font.DemiBold
                 Layout.fillWidth: true
-                Layout.bottomMargin: 6
             }
 
             Connections {

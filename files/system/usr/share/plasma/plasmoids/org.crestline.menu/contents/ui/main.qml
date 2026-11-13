@@ -46,27 +46,100 @@ PlasmoidItem {
         }
     }
 
-    component Entry: PlasmaComponents.ItemDelegate {
+    // Laid out like a macOS menu: the popup pads its content by 12px, so rows reach back out to sit
+    // 5px from the menu's edge; 24px rows with a rounded highlight, text 12px inside it, and
+    // separators that line up with the text.
+    readonly property int edgeInset: 5
+    readonly property int popupPadding: 12
+    readonly property int textInset: 12
+
+    component Entry: MouseArea {
+        id: entry
+        property string text
         property string command
         Layout.fillWidth: true
+        Layout.leftMargin: root.edgeInset - root.popupPadding
+        Layout.rightMargin: root.edgeInset - root.popupPadding
+        implicitHeight: 24
+        hoverEnabled: true
         onClicked: root.run(command)
+
+        Rectangle {
+            anchors.fill: parent
+            radius: 6
+            color: Kirigami.Theme.highlightColor
+            visible: entry.containsMouse
+        }
+        PlasmaComponents.Label {
+            anchors.left: parent.left
+            anchors.leftMargin: root.textInset
+            anchors.verticalCenter: parent.verticalCenter
+            text: entry.text
+            color: entry.containsMouse ? Kirigami.Theme.highlightedTextColor : Kirigami.Theme.textColor
+        }
     }
 
-    component Divider: Kirigami.Separator {
+    component Divider: Rectangle {
         Layout.fillWidth: true
-        Layout.topMargin: Kirigami.Units.smallSpacing
-        Layout.bottomMargin: Kirigami.Units.smallSpacing
+        Layout.leftMargin: root.edgeInset + root.textInset - root.popupPadding
+        Layout.rightMargin: root.edgeInset + root.textInset - root.popupPadding
+        Layout.topMargin: 5
+        Layout.bottomMargin: 5
+        implicitHeight: 1
+        color: Qt.alpha(Kirigami.Theme.textColor, 0.12)
+    }
+
+    // Two-way segmented control (Glossy / Frosted), as in Control Center.
+    component Segmented: Rectangle {
+        id: segmented
+        property var options: []   // [{text, value}]
+        property string current
+        signal picked(string value)
+
+        implicitWidth: row.implicitWidth + 4
+        implicitHeight: 22
+        radius: height / 2
+        color: Qt.alpha(Kirigami.Theme.textColor, 0.10)
+
+        Row {
+            id: row
+            anchors.centerIn: parent
+
+            Repeater {
+                model: segmented.options
+                delegate: Rectangle {
+                    required property var modelData
+                    readonly property bool selected: modelData.value === segmented.current
+                    width: label.implicitWidth + 20
+                    height: segmented.height - 4
+                    radius: height / 2
+                    color: selected ? Kirigami.Theme.backgroundColor : "transparent"
+
+                    PlasmaComponents.Label {
+                        id: label
+                        anchors.centerIn: parent
+                        text: parent.modelData.text
+                        font: Kirigami.Theme.smallFont
+                    }
+                    MouseArea {
+                        anchors.fill: parent
+                        onClicked: segmented.picked(parent.modelData.value)
+                    }
+                }
+            }
+        }
     }
 
     fullRepresentation: ColumnLayout {
         spacing: 0
-        Layout.preferredWidth: Kirigami.Units.gridUnit * 13
+        Layout.preferredWidth: 220
         Layout.minimumWidth: Layout.preferredWidth
         Layout.maximumWidth: Layout.preferredWidth
         Layout.minimumHeight: implicitHeight
         Layout.maximumHeight: implicitHeight
 
         Entry {
+            Layout.topMargin: root.edgeInset - root.popupPadding
             text: i18n("About This Computer")
             command: "crestline-about"
         }
@@ -83,24 +156,19 @@ PlasmoidItem {
         // Glass look for the dock, menu bar and menus. Applies immediately; the menu stays open.
         RowLayout {
             Layout.fillWidth: true
-            Layout.leftMargin: Kirigami.Units.largeSpacing
-            Layout.rightMargin: Kirigami.Units.smallSpacing
-            spacing: Kirigami.Units.smallSpacing
+            Layout.leftMargin: root.edgeInset + root.textInset - root.popupPadding
+            Layout.rightMargin: root.edgeInset + 2 - root.popupPadding
+            implicitHeight: 28
+            spacing: 8
 
             PlasmaComponents.Label {
                 text: i18n("Glass")
                 Layout.fillWidth: true
             }
-            // Not checkable: clicking would set `checked` itself and break the binding to glassStyle.
-            PlasmaComponents.ToolButton {
-                text: i18n("Glossy")
-                checked: root.glassStyle === "glossy"
-                onClicked: root.setGlass("glossy")
-            }
-            PlasmaComponents.ToolButton {
-                text: i18n("Frosted")
-                checked: root.glassStyle === "frosted"
-                onClicked: root.setGlass("frosted")
+            Segmented {
+                options: [{ text: i18n("Glossy"), value: "glossy" }, { text: i18n("Frosted"), value: "frosted" }]
+                current: root.glassStyle
+                onPicked: value => root.setGlass(value)
             }
         }
         Divider {}
@@ -128,6 +196,7 @@ PlasmoidItem {
             command: "loginctl lock-session"
         }
         Entry {
+            Layout.bottomMargin: root.edgeInset - root.popupPadding
             text: i18n("Log Out…")
             command: root.logoutPrompt + "promptLogout"
         }
