@@ -47,6 +47,8 @@
 - Firefox uses the system title bar, so it has the same traffic-light buttons as every other window
 - A Finder-like Files sidebar (your folders, Trash, devices) and a status area with only the items a Mac shows;
   notification banners without KDE's divider and countdown bar
+- No update icon in the menu bar: the system stages OS updates and updates Flatpak apps by itself
+  (App Store > Updates lists anything pending)
 - Light and dark appearance (Crestline / Crestline Dark global themes, paired for automatic switching)
 - Crestline wallpapers, a mountain lake by day and by night, that switch with light and dark mode, plus
   Dusk, Glacier and Graphite scenes in the wallpaper picker; boot splash, accent colour and app icons
