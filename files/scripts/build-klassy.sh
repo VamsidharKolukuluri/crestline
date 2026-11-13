@@ -24,6 +24,38 @@ dnf install -y --setopt=install_weak_deps=False \
 mkdir "$workdir/source"
 curl -fsSL "https://github.com/paulmcauley/klassy/archive/refs/tags/$KLASSY_REF.tar.gz" \
   | tar -xz -C "$workdir/source" --strip-components=1
+
+# Crestline patch, checked to apply exactly: titles show the document or place, not the app, as on
+# macOS ("Home", not "Home — Dolphin"). KDE apps and Firefox end captions with " — <app name>"; the
+# last such segment is dropped when it's short and something is left. Captions are unchanged otherwise.
+python3 - "$workdir/source/kdecoration/breezedecoration.cpp" <<'PY'
+import sys
+path = sys.argv[1]
+src = open(path).read()
+helper = '''static std::mutex g_setGlobalLookAndFeelOptionsMutex;
+
+// Crestline: the caption without a trailing " \\u2014 <app name>".
+static QString shownCaption(const QString &caption)
+{
+    const QString separator = QStringLiteral(" \\u2014 ");
+    const int index = caption.lastIndexOf(separator);
+    if (index > 0 && caption.size() - index - separator.size() <= 40) {
+        return caption.left(index);
+    }
+    return caption;
+}
+'''
+patches = [  # (exact text, replacement, expected count)
+    ("static std::mutex g_setGlobalLookAndFeelOptionsMutex;\n", helper, 1),
+    ("c->caption()", "shownCaption(c->caption())", 2),
+]
+for old, new, count in patches:
+    if src.count(old) != count:
+        sys.exit("build-klassy.sh: patch anchor not found as expected in breezedecoration.cpp; update the patch for this KLASSY_REF:\n" + old)
+    src = src.replace(old, new)
+open(path, "w").write(src)
+PY
+
 cmake -S "$workdir/source" -B "$workdir/build" \
   -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF \
   -DBUILD_QT5=OFF -DKDE_INSTALL_USE_QT_SYS_PATHS=ON

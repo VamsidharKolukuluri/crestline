@@ -30,7 +30,8 @@
 - Liquid Glass on the dock, menus (including every app's right-click menus) and popups, in two looks: **Glossy** (clear, refractive, bright rims;
   the default) and **Frosted** (soft, heavily blurred). Switch in the Crestline menu or with `crestline-glass`
 - Mac-style windows drawn by Klassy: red/yellow/green traffic lights on the left (symbols on hover, grey when
-  the window is inactive), 14px rounded corners, a title bar that matches the app, soft deep shadows; Inter font
+  the window is inactive), 14px rounded corners, a title bar that matches the app, soft deep shadows; Inter font;
+  titles name the document or place, not the app ("Home", not "Home — Dolphin")
 - Terminal like macOS Terminal: no toolbar, a padded light page (dark in Dark Mode), JetBrains Mono
 - **About This Computer** in the Crestline menu, like About This Mac: the computer's name, processor, memory,
   graphics, storage and Crestline version, with More Info… for the rest
