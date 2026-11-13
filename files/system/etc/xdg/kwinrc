@@ -20,6 +20,13 @@ magiclampEnabled=true
 squashEnabled=false
 
 # Mission Control: move the pointer into the top-left corner (or press Meta+W).
+# Cmd+Tab like macOS: one large icon per app in a row (Crestline's switcher), without dimming the
+# other windows while choosing.
+[TabBox]
+LayoutName=crestline
+ApplicationsMode=1
+HighlightWindows=false
+
 [ElectricBorders]
 TopLeft=None
 

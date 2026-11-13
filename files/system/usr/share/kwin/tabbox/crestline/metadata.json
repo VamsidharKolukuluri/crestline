@@ -1,0 +1,11 @@
+{
+    "KPackageStructure": "KWin/WindowSwitcher",
+    "KPlugin": {
+        "Authors": [ { "Name": "Crestline" } ],
+        "Description": "Large app icons in one row, like macOS's app switcher (based on KWin's Large Icons)",
+        "Icon": "preferences-system-windows-switcher-big-icons",
+        "Id": "crestline",
+        "License": "GPL",
+        "Name": "Crestline"
+    }
+}

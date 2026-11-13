@@ -42,6 +42,7 @@
   sums, unit conversions...) come from KRunner's plugins. It stays running in the background, so it opens
   instantly; Cmd+Space again, Escape or a click outside hides it. The magnifier in the menu bar opens it too
 - Mission Control on Meta+W (top-left hot corner configured, untested on hardware)
+- Cmd+Tab app switcher like macOS's: one large icon per app in a row on glass, with the window's title
 - Mac-style shortcuts (Cmd = the Meta/Windows key): Cmd+Q quit, Cmd+M minimise, Cmd+Tab switch,
   Cmd+Shift+3 / 4 / 5 screenshots
 - Crestline wallpaper on the login and lock screens, and a Crestline loading splash after login
