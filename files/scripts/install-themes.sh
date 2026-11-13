@@ -76,6 +76,21 @@ SVG
 make_style WhiteSur-alt Crestline
 make_style WhiteSur-dark CrestlineDark
 
+# Crestline's light colours: WhiteSur Liquid, but selected rows and text are a deeper Crestline
+# blue with white text, as on macOS, instead of pale periwinkle with black text (4.9:1 contrast).
+awk '
+  /^\[/ { sel = ($0 == "[Colors:Selection]") }
+  /^Name=/ { print "Name=Crestline"; next }
+  sel && /^BackgroundNormal=/ { print "BackgroundNormal=52,104,235"; next }
+  sel && /^BackgroundAlternate=/ { print "BackgroundAlternate=91,140,255"; next }
+  sel && /^Foreground(Normal|Active)=/ { sub(/=.*/, "=255,255,255"); print; next }
+  sel && /^ForegroundInactive=/ { print "ForegroundInactive=214,225,255"; next }
+  sel && /^ForegroundLink=/ { print "ForegroundLink=230,236,255"; next }
+  sel && /^ForegroundVisited=/ { print "ForegroundVisited=214,225,255"; next }
+  sel && /^Decoration(Focus|Hover)=/ { sub(/=.*/, "=52,104,235"); print; next }
+  { print }
+' /usr/share/color-schemes/WhiteSurLiquid.colors > /usr/share/color-schemes/Crestline.colors
+
 # Fail loudly if the installers put things somewhere other than /usr/share
 # (e.g. into root's home), since the defaults in look-and-feel depend on these names.
 missing=0
@@ -84,7 +99,7 @@ for path in \
   /usr/share/plasma/desktoptheme/WhiteSur-dark \
   /usr/share/plasma/desktoptheme/Crestline/widgets/panel-background.svg \
   /usr/share/plasma/desktoptheme/CrestlineDark/widgets/panel-background.svg \
-  /usr/share/color-schemes/WhiteSurLiquid.colors \
+  /usr/share/color-schemes/Crestline.colors \
   /usr/share/color-schemes/WhiteSurDark.colors; do
   if [[ ! -e "$path" ]]; then
     echo "MISSING: $path" >&2

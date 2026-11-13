@@ -5,8 +5,8 @@ DefaultLightLookAndFeel=org.crestline.desktop
 DefaultDarkLookAndFeel=org.crestline.dark.desktop
 
 [General]
-# Crestline blue (#5B8CFF)
-AccentColor=91,140,255
+# No AccentColor: Plasma would derive selections from it (a pale blue that needs black text).
+# The Crestline colour scheme sets the blues itself.
 font=Inter,10
 menuFont=Inter,10
 toolBarFont=Inter,9

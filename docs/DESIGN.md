@@ -52,6 +52,7 @@ A 4px grid. Common steps: 4, 8, 12, 16, 20, 24.
 | Token | Light | Dark |
 |---|---|---|
 | Accent | `#5B8CFF` | `#7FA6FF` |
+| Selection (rows, text), white text | `#3468EB` | `#315BEF` |
 | Night (splash, dark sky) | — | `#070B1D` |
 | Glass fill (dock) | white 10% (glossy) / 28% (frosted) | night 16% / 35% |
 | Glass edge | white 80% (glossy) / 55% (frosted) | white 32% / 18% |
