@@ -32,13 +32,16 @@ curl -fsSL "https://github.com/4v3ngR/kwin-effects-glass/archive/$GLASS_REF.tar.
 #   the only one. The dock, menus and popups keep their glass.
 # - Crestline Search gets glass without refraction: its corner glints read as glitches over text.
 #   (It's a "dock" surface, so the dock's refraction settings would otherwise apply.)
-# - Launchpad fills the screen, so it gets no rounded corners and no rim highlight, which drew a frame
-#   around the screen. (KWin doesn't count a full-screen layer surface as a full-screen window.)
+# - Surfaces that fill their screen (Launchpad, the login screen) get no rounded corners and no rim
+#   highlight, which drew a frame around the screen. (KWin doesn't count a full-screen layer surface as
+#   a full-screen window.)
 python3 - "$workdir/source/src/blur.cpp" <<'PY'
 import sys
 path = sys.argv[1]
 src = open(path).read()
-launchpad = 'w->window()->resourceClass() != QLatin1String("crestline-launchpad")'
+# Not Launchpad, and not a surface covering exactly its screen.
+framed = ('(w->window()->resourceClass() != QLatin1String("crestline-launchpad") && '
+          'QRectF(effects->clientArea(FullScreenArea, w)) != QRectF(w->frameGeometry()))')
 patches = [  # (exact text, replacement)
     ("    if (w->isDesktop()) {\n        return false;\n    }\n",
      "    if (w->isDesktop()) {\n        return false;\n    }\n"
@@ -49,9 +52,9 @@ patches = [  # (exact text, replacement)
      "        w->window()->resourceClass() == QLatin1String(\"crestline-spotlight\") || // Crestline Search\n"),
     ("    const bool roundWindowCorners = !w->isFullScreen() &&\n",
      "    const bool roundWindowCorners = !w->isFullScreen() &&\n"
-     "        " + launchpad + " && // Crestline: full-screen Launchpad\n"),
+     "        " + framed + " && // Crestline: Launchpad, login screen\n"),
     ("m_roundedOnscreenPass.rimSpecularLocation, m_settings.general.rimSpecular ? 1 : 0);",
-     "m_roundedOnscreenPass.rimSpecularLocation, (m_settings.general.rimSpecular && " + launchpad + ") ? 1 : 0);"),
+     "m_roundedOnscreenPass.rimSpecularLocation, (m_settings.general.rimSpecular && " + framed + ") ? 1 : 0);"),
 ]
 for old, new in patches:
     if src.count(old) != 1:
