@@ -12,7 +12,8 @@ Window {
     readonly property int fixedHeight: 450
 
     visible: true
-    title: ""
+    // No title in the title bar, like About This Mac (an empty one would fall back to the app's id).
+    title: " "
     width: fixedWidth
     height: fixedHeight
     minimumWidth: fixedWidth

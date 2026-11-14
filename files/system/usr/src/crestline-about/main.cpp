@@ -10,7 +10,8 @@ int main(int argc, char *argv[])
 {
     QGuiApplication app(argc, argv);
     QGuiApplication::setApplicationName(QStringLiteral("crestline-about"));
-    QGuiApplication::setApplicationDisplayName(QStringLiteral("About This Computer"));
+    // No display name: Qt would append it to the window title, which stays blank like About This Mac's.
+    // The menu bar and dock take the name from the desktop file.
     QGuiApplication::setDesktopFileName(QStringLiteral("org.crestline.about"));
 
     // One window at a time.
