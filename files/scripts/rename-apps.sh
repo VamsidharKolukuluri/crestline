@@ -83,6 +83,16 @@ for app_id, name in NAMES.items():
     renamed += 1
 print(f"==> Plain app names: {renamed} renamed")
 
+# Gwenview's hidden importer entry claims the window class "gwenview", so the task manager (and with
+# it the menu bar and dock) took every Image Viewer window for "Gwenview Importer". Its own binary
+# is gwenview_importer.
+importer = apps / "org.kde.gwenview_importer.desktop"
+if importer.is_file():
+    text = importer.read_text()
+    if "\nStartupWMClass=gwenview\n" in text:
+        importer.write_text(text.replace("\nStartupWMClass=gwenview\n", "\nStartupWMClass=gwenview_importer\n"))
+        print("==> Gwenview Importer: window class corrected")
+
 # Launch flags, so apps open looking like their macOS counterparts. Every Exec line (the app and its
 # actions, e.g. New Window) gets the flag once.
 FLAGS = {
