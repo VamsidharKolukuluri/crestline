@@ -108,6 +108,20 @@ new = """    const bool sunken = enabled && (state & (State_Sunken | State_Selec
 """
 if src.count(old) != 1:
     sys.exit("build-klassy.sh: menu highlight anchor not found once in breezestyle.cpp; update the patch for this KLASSY_REF")
+src = src.replace(old, new)
+
+# Crestline patch: no small arrow on toolbar buttons whose menu opens on a long press (Back and
+# Forward's history), as on macOS. The menu still opens on a long press.
+old = """    if (hasDelayedMenu) {
+        return ToolButtonMenuArrowStyle::InlineSmall;
+    }
+"""
+new = """    if (hasDelayedMenu) {
+        return ToolButtonMenuArrowStyle::None; // Crestline: no arrow, as on macOS
+    }
+"""
+if src.count(old) != 1:
+    sys.exit("build-klassy.sh: delayed menu anchor not found once in breezestyle.cpp; update the patch for this KLASSY_REF")
 open(path, "w").write(src.replace(old, new))
 PY
 
