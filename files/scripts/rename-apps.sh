@@ -96,7 +96,10 @@ if importer.is_file():
 # Launch flags, so apps open looking like their macOS counterparts. Every Exec line (the app and its
 # actions, e.g. New Window) gets the flag once.
 FLAGS = {
-    "org.kde.konsole": "--hide-toolbars",  # Terminal: no toolbar; Konsole then remembers it hidden
+    # Terminal: no toolbar. Its toolbars are also removed from Konsole's own toolbar files in
+    # /usr/share/kxmlgui5/konsole, which covers plain `konsole` launches too; this flag is the fallback
+    # for when a Konsole update outdates those copies.
+    "org.kde.konsole": "--hide-toolbars",
 }
 for app_id, flag in FLAGS.items():
     path = apps / f"{app_id}.desktop"
