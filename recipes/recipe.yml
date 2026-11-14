@@ -27,6 +27,7 @@ modules:
       - build-glass.sh # Liquid Glass KWin effect, compiled against this image's exact KWin
       - build-apps.sh # Crestline Dock and Launchpad (sources in files/system/usr/src/)
       - build-klassy.sh # Klassy window decoration: traffic lights, unified title bar, soft shadows
+      - build-notifications.sh # macOS-style notification banners (Plasma's applet, rebuilt)
       - install-themes.sh # Crestline Plasma styles (from WhiteSur's) and colours
       - rename-apps.sh # plain app names: Files, Terminal, App Store...
       - render-branding.sh # wallpapers, boot splash, app icon tiles

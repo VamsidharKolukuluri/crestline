@@ -20,7 +20,8 @@
 - A clear menu bar along the top, as in macOS Tahoe: the focused app's name and menus, status icons and the clock
   straight over the wallpaper (it turns solid while a window is maximised, so it stays readable)
 - **Control Center** in the menu bar: Wi-Fi, Bluetooth, Do Not Disturb and Dark Mode tiles, the glass style,
-  and display and sound sliders (anything the machine lacks is hidden)
+  and display and sound sliders, grouped on platters with macOS-style pill sliders (anything the machine
+  lacks is hidden)
 - **Crestline menu** behind the logo, like the Apple menu: About This Computer, System Settings, App Store,
   Force Quit, Sleep, Restart, Shut Down, Lock Screen, Log Out
 - "About This Computer" shows the Crestline name and logo
@@ -47,8 +48,8 @@
   Cmd+Shift+3 / 4 / 5 screenshots
 - Crestline wallpaper on the login and lock screens, and a Crestline loading splash after login
 - Firefox uses the system title bar, so it has the same traffic-light buttons as every other window
-- A Finder-like Files sidebar (your folders, Trash, devices) and a status area with only the items a Mac shows;
-  notification banners without KDE's divider and countdown bar
+- A Finder-like Files sidebar (your folders, Trash, devices) and a status area with only the items a Mac shows
+- Notification banners like macOS's: the app's icon at the leading edge, the title and text beside it
 - No update icon in the menu bar: the system stages OS updates and updates Flatpak apps by itself
   (App Store > Updates lists anything pending)
 - Light and dark appearance (Crestline / Crestline Dark global themes, paired for automatic switching)
@@ -89,6 +90,7 @@ Brand sources (SVG) are in `files/system/usr/share/crestline/branding/`. PNGs ar
 | `files/scripts/install-themes.sh` | Installs WhiteSur's Plasma style and colours (not its icons, wallpapers, window decorations or global themes) and makes Crestline's Plasma styles from them, with a clear menu bar |
 | `files/scripts/rename-apps.sh` | Gives everyday apps plain names ("Files", not "Dolphin"); the old name stays a search keyword |
 | `files/scripts/build-klassy.sh` | Builds Klassy, the window decoration; its Crestline settings are in `files/system/etc/xdg/klassy/klassyrc` (made from `dev/klassy/Crestline.klpw`) |
+| `files/scripts/build-notifications.sh` | Rebuilds Plasma's notifications applet with Crestline's banner (`files/system/usr/share/crestline/notifications/DelegatePopup.qml`); keeps KDE's if Plasma's file has changed |
 | `files/system/usr/libexec/crestline/generate-app-tiles.py` | Puts every app's own icon on a Crestline tile: built-in apps at build time, Flatpak apps via `crestline-app-tiles.path` whenever they're installed or removed |
 | `dev/branding/make_wallpapers.py` | Generates the wallpaper SVGs (seeded, so it's reproducible); rerun after editing |
 | `dev/icons/` | Sources for the hand-designed app, folder and Trash icons; rerun after editing |

@@ -27,6 +27,9 @@ fi
 if [[ "${SKIP_APPS:-0}" != 1 ]]; then
   KEEP_BUILD_DEPS=1 bash "$repo/files/scripts/build-apps.sh"
 fi
+if [[ "${SKIP_NOTIFICATIONS:-0}" != 1 ]]; then
+  KEEP_BUILD_DEPS=1 bash "$repo/files/scripts/build-notifications.sh"
+fi
 
 bash "$repo/files/scripts/install-themes.sh"
 bash "$repo/files/scripts/rename-apps.sh"

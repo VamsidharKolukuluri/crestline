@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Copies this repo into the running dev VM, applies Crestline and logs the desktop out and back in.
 # Run again after every change to see it. SKIP_SYSTEM=1 skips the system-wide install step;
-# SKIP_GLASS=1 / SKIP_APPS=1 / SKIP_KLASSY=1 skip rebuilding the glass effect / dock and Launchpad / Klassy.
+# SKIP_GLASS=1 / SKIP_APPS=1 / SKIP_KLASSY=1 / SKIP_NOTIFICATIONS=1 skip rebuilding the glass effect /
+# dock and Launchpad / Klassy / notification banners.
 set -euo pipefail
 cd "$(dirname "$0")"
 source ./common.sh
@@ -12,7 +13,7 @@ COPYFILE_DISABLE=1 tar --no-xattrs -C "$repo" --exclude .git --exclude dev -czf 
 
 if [[ "${SKIP_SYSTEM:-0}" != 1 ]]; then
   echo "==> Applying Crestline"
-  vm_ssh "cd ~/crestline && sudo SKIP_GLASS=${SKIP_GLASS:-0} SKIP_APPS=${SKIP_APPS:-0} SKIP_KLASSY=${SKIP_KLASSY:-0} ./scripts/try-on-fedora.sh"
+  vm_ssh "cd ~/crestline && sudo SKIP_GLASS=${SKIP_GLASS:-0} SKIP_APPS=${SKIP_APPS:-0} SKIP_KLASSY=${SKIP_KLASSY:-0} SKIP_NOTIFICATIONS=${SKIP_NOTIFICATIONS:-0} ./scripts/try-on-fedora.sh"
 fi
 
 # Ending the session also ends this SSH connection, so the log-out, settings reset and log-in

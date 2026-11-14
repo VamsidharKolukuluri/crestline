@@ -19,14 +19,18 @@ Rendering: greyscale anti-aliasing, no hinting (`XftHintStyle=hintnone`, `XftSub
 
 ## Spacing
 
-A 4px grid. Common steps: 4, 8, 12, 16, 20, 24.
+A 4px grid. Common steps: 4, 8, 12, 16, 20, 24. Two rules from Apple's guidelines decide the rest:
+group with space, not lines (related things sit on a shared platter, groups are 8px apart); and keep
+corners concentric (a shape inset by *p* inside a corner of radius *R* gets radius *R − p*).
 
 | Element | Value |
 |---|---|
 | Gap between menu titles | 20px (10px padding each side) |
 | Menu bar status icons | 16px glyphs, 10–12px apart (tray, Search, Control Center and the clock alike) |
-| Popup and menu inner padding | 6px around, items 22–24px tall |
-| Control Center tiles | 8px gaps, 12px inner padding |
+| Popup padding (Control Center, calendar, banners, Cmd+Tab) | 12px around the content |
+| Menus (Crestline menu and app menus) | 24px rows; highlight 5px from the menu's edge, text 12px inside it; 5px above and below separators |
+| Control Center | 8px between groups; platters with 10px padding; toggles 52px tall with a 28px round button |
+| Notification banners | 12px padding; 40px icon at the leading edge, 12px to the text; title, then body 2px below |
 | Dock icon spacing | 6px |
 | Dock padding | 8px around the icons |
 
@@ -41,11 +45,13 @@ A 4px grid. Common steps: 4, 8, 12, 16, 20, 24.
 | Windows | — | 14px (10px when maximised: square) |
 | Menus, popups, tooltips | — | 12px (Plasma popups), 10px (app menus); app menus 82% opaque glass |
 | Buttons, fields, list selections | — | 10px |
-| Control Center tiles | 48px tall | 14px |
+| Control Center platters and toggles | toggles 52px tall | 10px |
+| Control Center sliders, segmented controls | 24px tall | pill |
 | App icons | rounded square, 56/64 of the canvas | ~23% of the side (13/56) |
 | Launchpad icons | 80px | as app icons |
 | Launchpad search field | 260×32px, white 16% fill (22% focused), white 30% edge | pill |
-| Search panel | 680px wide, 52px field, 40px result rows, 22% down the screen | 20px (as the dock) |
+| Search panel | 680px wide, 52px field, 40px result rows, 22% down the screen | 20px (as the dock); result rows 12px (concentric: 20 − 8px inset) |
+| Cmd+Tab switcher | 96px icons in 120px cells | highlight 20px |
 
 ## Colour
 
