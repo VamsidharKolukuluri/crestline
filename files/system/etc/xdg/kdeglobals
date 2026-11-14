@@ -16,3 +16,8 @@ fixed=JetBrains Mono,10
 XftAntialias=true
 XftHintStyle=hintnone
 XftSubPixel=none
+
+# Open/Save dialogs: a Places panel wide enough for its names ("Documents", not "Docum…"), which
+# KDE's default of about 100px isn't. The dialog saves the user's own width over this.
+[KFileDialog Settings]
+Speedbar Width=170
