@@ -50,6 +50,7 @@
 - Firefox uses the system title bar, so it has the same traffic-light buttons as every other window
 - A Finder-like Files sidebar (your folders, Trash, devices) and a status area with only the items a Mac shows
 - Notification banners like macOS's: the app's icon at the leading edge, the title and text beside it
+- Shut Down, Restart and Log Out ask with a macOS-style alert (a small card over the blurred desktop)
 - No update icon in the menu bar: the system stages OS updates and updates Flatpak apps by itself
   (App Store > Updates lists anything pending)
 - Light and dark appearance (Crestline / Crestline Dark global themes, paired for automatic switching)

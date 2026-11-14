@@ -32,6 +32,7 @@ corners concentric (a shape inset by *p* inside a corner of radius *R* gets radi
 | Control Center | 8px between groups; platters with 10px padding; toggles 52px tall with a 28px round button |
 | Notification banners | 12px padding; 40px icon at the leading edge, 12px to the text; title, then body 2px below |
 | Traffic lights | 12px buttons, centres 20px apart, the first 20px from the window's left edge |
+| Alerts (Shut Down, Restart, Log Out) | 280px card, 20px padding, 16px corners; 64px icon, bold question 14px below, detail 6px below; 28px pill buttons 8px apart, the default one blue and last; screen dimmed 30% |
 | Sidebars (Files' Places) | rows inset 8px from the sidebar's edges |
 | Dock icon spacing | 6px |
 | Dock padding | 8px around the icons |
