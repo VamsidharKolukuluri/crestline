@@ -95,7 +95,8 @@ Brand sources (SVG) are in `files/system/usr/share/crestline/branding/`. PNGs ar
 | `files/scripts/build-apps.sh` | Builds Crestline Dock, Launchpad, Search and About This Computer |
 | `files/scripts/install-themes.sh` | Installs WhiteSur's Plasma style and colours (not its icons, wallpapers, window decorations or global themes) and makes Crestline's Plasma styles from them, with a clear menu bar |
 | `files/scripts/rename-apps.sh` | Gives everyday apps plain names ("Files", not "Dolphin"); the old name stays a search keyword |
-| `files/system/etc/xdg/dolphinrc`, `files/system/usr/share/kxmlgui5/dolphin/dolphinui.rc` | Files' defaults: the full-width status bar, and its toolbar without the hamburger menu (a copy of Dolphin's with that one change; a Dolphin update that bumps the file's version brings the button back until the copy is refreshed) |
+| `files/system/etc/xdg/dolphinrc` | Files' defaults: the full-width status bar without the zoom slider |
+| `files/system/usr/share/kxmlgui5/` | Toolbars for Files, Document Viewer, Image Viewer and Archive Manager without the hamburger menu (copies of each app's 26.08 toolbar file with that one change; an update that bumps a file's version brings the button back until the copy is refreshed) |
 | `files/scripts/build-klassy.sh` | Builds Klassy, the window decoration; its Crestline settings are in `files/system/etc/xdg/klassy/klassyrc` (made from `dev/klassy/Crestline.klpw`) |
 | `files/scripts/install-session-screens.sh`, `files/scripts/install-calendar.sh` | Patch Plasma's QML for the Shut Down / Restart / Log Out alert, the lock screen's password field and the calendar's today circle; each keeps KDE's if the Plasma file has changed |
 | `files/scripts/build-notifications.sh` | Rebuilds Plasma's notifications applet with Crestline's banner (`files/system/usr/share/crestline/notifications/DelegatePopup.qml`); keeps KDE's if Plasma's file has changed |
