@@ -25,7 +25,8 @@ PlasmoidItem {
         : ""
 
     fullRepresentation: Item {
-        Layout.minimumWidth: root.appName.length > 0 ? label.implicitWidth + Kirigami.Units.largeSpacing : 0
+        // 20px from the logo to the name, as between menu titles (the logo's button adds 6)
+        Layout.minimumWidth: root.appName.length > 0 ? label.implicitWidth + 18 : 0
         Layout.preferredWidth: Layout.minimumWidth
         Layout.fillHeight: true
 
@@ -33,7 +34,7 @@ PlasmoidItem {
             id: label
             anchors.verticalCenter: parent.verticalCenter
             anchors.left: parent.left
-            anchors.leftMargin: Kirigami.Units.smallSpacing
+            anchors.leftMargin: 14
             text: root.appName
             font.weight: Font.Bold
         }
