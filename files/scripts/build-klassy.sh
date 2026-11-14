@@ -145,7 +145,14 @@ PY
 cmake -S "$workdir/source" -B "$workdir/build" \
   -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF \
   -DBUILD_QT5=OFF -DKDE_INSTALL_USE_QT_SYS_PATHS=ON
-cmake --build "$workdir/build" -j"$(nproc)"
+# Klassy's style and its settings module each run kconfig_compiler on the same .kcfgc, and the
+# settings module's moc has been seen reading the generated header while it was still being
+# written (a build failed with "Klassy::Klassy has not been declared", the same source having
+# built minutes earlier). A second pass sees the finished header and re-runs moc on it.
+cmake --build "$workdir/build" -j"$(nproc)" || {
+  echo "==> Klassy build failed once; retrying (generated-header race)" >&2
+  cmake --build "$workdir/build" -j"$(nproc)"
+}
 cmake --install "$workdir/build"
 
 if [[ "${KEEP_BUILD_DEPS:-0}" != 1 ]]; then
