@@ -116,6 +116,8 @@ Brand sources (SVG) are in `files/system/usr/share/crestline/branding/`. PNGs ar
 ## 1. Iterate in the dev VM (Apple Silicon Mac)
 
 Needs `brew install qemu`. The VM lives in `~/VMs/crestline-dev` (user `crest`, password `crestline`).
+It's a plain Fedora KDE install with Crestline applied on top, not the image itself, so its app set differs
+(Kinoite leaves some apps to Flatpaks); the build log's `==>` lines show what the image actually did.
 
 | Command | What it does |
 |---|---|
@@ -155,6 +157,9 @@ An installable ISO comes later, generated with `bluebuild generate-iso`.
   the dock briefly shows itself as a running app.
 - The image builds for x86-64 only; ARM (Snapdragon laptops, Macs) is still to do.
 - Flatpak apps installed per user (`flatpak install --user`) don't get tiles yet; system-wide installs (Discover's default) do.
+- The login screen is still KDE's: its QML is compiled into Plasma Login Manager's greeter, unlike the lock screen's.
+- The hamburger-free toolbars and Terminal's missing toolbar are copies of each app's 26.08 toolbar file; an app
+  update that bumps the file's version brings the app's own back until the copy is refreshed (the build still passes).
 
 ## Legal
 
