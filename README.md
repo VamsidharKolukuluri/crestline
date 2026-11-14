@@ -36,7 +36,8 @@
   the window is inactive), 14px rounded corners, a title bar that matches the app, soft deep shadows; Inter font;
   titles name the document or place, not the app ("Home", not "Home — Dolphin")
 - Files like Finder: an icon-only toolbar with no hamburger menu (the menus are in the menu bar), Places inset
-  from the sidebar's edges, and a full-width status bar with the item count and free space
+  from the sidebar's edges, a full-width status bar with the item count and free space, and no outline around
+  the "current" item (the selection shows where you are)
 - Terminal like macOS Terminal: no toolbar, a padded light page (dark in Dark Mode), JetBrains Mono
 - **About This Computer** in the Crestline menu, like About This Mac: the computer's name, processor, memory,
   graphics, storage and Crestline version, with More Info… for the rest

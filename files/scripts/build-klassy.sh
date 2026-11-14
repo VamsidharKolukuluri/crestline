@@ -122,6 +122,23 @@ new = """    if (hasDelayedMenu) {
 """
 if src.count(old) != 1:
     sys.exit("build-klassy.sh: delayed menu anchor not found once in breezestyle.cpp; update the patch for this KLASSY_REF")
+src = src.replace(old, new)
+
+# Crestline patch: no outline around the current item in Files' views. Finder draws none; the
+# selection shows where you are, and the outline sat on the first folder in every fresh window.
+old = """    // Dolphin uses these
+    if (qobject_cast<const QGraphicsWidget *>(option->styleObject)) {
+        drawItemViewFocus();
+        return true;
+    }
+"""
+new = """    // Dolphin uses these
+    if (qobject_cast<const QGraphicsWidget *>(option->styleObject)) {
+        return true; // Crestline: no current-item outline, as in Finder
+    }
+"""
+if src.count(old) != 1:
+    sys.exit("build-klassy.sh: Dolphin focus anchor not found once in breezestyle.cpp; update the patch for this KLASSY_REF")
 open(path, "w").write(src.replace(old, new))
 PY
 
