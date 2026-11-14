@@ -35,6 +35,8 @@
 - Mac-style windows drawn by Klassy: red/yellow/green traffic lights on the left (symbols on hover, grey when
   the window is inactive), 14px rounded corners, a title bar that matches the app, soft deep shadows; Inter font;
   titles name the document or place, not the app ("Home", not "Home — Dolphin")
+- Files like Finder: an icon-only toolbar with no hamburger menu (the menus are in the menu bar), Places inset
+  from the sidebar's edges, and a full-width status bar with the item count and free space
 - Terminal like macOS Terminal: no toolbar, a padded light page (dark in Dark Mode), JetBrains Mono
 - **About This Computer** in the Crestline menu, like About This Mac: the computer's name, processor, memory,
   graphics, storage and Crestline version, with More Info… for the rest
@@ -93,6 +95,7 @@ Brand sources (SVG) are in `files/system/usr/share/crestline/branding/`. PNGs ar
 | `files/scripts/build-apps.sh` | Builds Crestline Dock, Launchpad, Search and About This Computer |
 | `files/scripts/install-themes.sh` | Installs WhiteSur's Plasma style and colours (not its icons, wallpapers, window decorations or global themes) and makes Crestline's Plasma styles from them, with a clear menu bar |
 | `files/scripts/rename-apps.sh` | Gives everyday apps plain names ("Files", not "Dolphin"); the old name stays a search keyword |
+| `files/system/etc/xdg/dolphinrc`, `files/system/usr/share/kxmlgui5/dolphin/dolphinui.rc` | Files' defaults: the full-width status bar, and its toolbar without the hamburger menu (a copy of Dolphin's with that one change; a Dolphin update that bumps the file's version brings the button back until the copy is refreshed) |
 | `files/scripts/build-klassy.sh` | Builds Klassy, the window decoration; its Crestline settings are in `files/system/etc/xdg/klassy/klassyrc` (made from `dev/klassy/Crestline.klpw`) |
 | `files/scripts/build-notifications.sh` | Rebuilds Plasma's notifications applet with Crestline's banner (`files/system/usr/share/crestline/notifications/DelegatePopup.qml`); keeps KDE's if Plasma's file has changed |
 | `files/system/usr/libexec/crestline/generate-app-tiles.py` | Puts every app's own icon on a Crestline tile: built-in apps at build time, Flatpak apps via `crestline-app-tiles.path` whenever they're installed or removed |
