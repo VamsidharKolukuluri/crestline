@@ -10,6 +10,8 @@ import org.kde.plasma.plasmoid
 PlasmoidItem {
     id: root
 
+    readonly property bool darkMode: Kirigami.Theme.textColor.hslLightness > 0.5
+
     // Plasma draws the menu-bar button from this icon; clicking it opens the popup below.
     Plasmoid.icon: "crestline-logo-symbolic" // single colour, like the other menu-bar icons
     preferredRepresentation: compactRepresentation
@@ -113,7 +115,8 @@ PlasmoidItem {
                     width: label.implicitWidth + 20
                     height: segmented.height - 4
                     radius: height / 2
-                    color: selected ? Kirigami.Theme.backgroundColor : "transparent"
+                    // The chosen segment is lifted: white in light mode, a lighter grey in dark.
+                    color: selected ? (root.darkMode ? Qt.alpha("white", 0.22) : "white") : "transparent"
 
                     PlasmaComponents.Label {
                         id: label

@@ -11,6 +11,8 @@ import org.kde.plasma.plasmoid
 PlasmoidItem {
     id: root
 
+    readonly property bool darkMode: Kirigami.Theme.textColor.hslLightness > 0.5
+
     Plasmoid.icon: "crestline-control-center-symbolic"
     preferredRepresentation: compactRepresentation
     // No hover tooltip: menu bar items on macOS just open when clicked.
@@ -203,10 +205,11 @@ PlasmoidItem {
 
             Rectangle {
                 // Never narrower than the round end, so low values still read as a filled pill.
+                // White in both modes, as on macOS.
                 width: Math.max(height, slider.visualPosition * parent.width)
                 height: parent.height
                 radius: height / 2
-                color: Kirigami.Theme.backgroundColor
+                color: "white"
             }
             Kirigami.Icon {
                 x: 4
@@ -215,8 +218,8 @@ PlasmoidItem {
                 height: 16
                 source: slider.iconName
                 isMask: true
-                color: Kirigami.Theme.textColor
-                opacity: 0.75
+                color: "#3a3a3c" // on the white fill
+
             }
         }
         handle: Item {} // the end of the fill is the handle, as on macOS
@@ -265,7 +268,8 @@ PlasmoidItem {
                     width: label.implicitWidth + 24
                     height: segmented.height - 4
                     radius: height / 2
-                    color: selected ? Kirigami.Theme.backgroundColor : "transparent"
+                    // The chosen segment is lifted: white in light mode, a lighter grey in dark.
+                    color: selected ? (root.darkMode ? Qt.alpha("white", 0.22) : "white") : "transparent"
 
                     PlasmaComponents.Label {
                         id: label
