@@ -41,6 +41,8 @@
 - **About This Computer** in the Crestline menu, like About This Mac: the computer's name, processor, memory,
   graphics, storage and Crestline version, with More Info… for the rest
 - Plain app names, as on macOS: Files, Terminal, App Store, Calculator, Screenshot... (old names still work in search)
+- Image Viewer, Document Viewer and Calculator built in (Fedora Kinoite leaves them to Flatpaks), so pictures,
+  PDFs and sums work out of the box, in the same style as everything else
 - **Crestline Launchpad**: full-screen app grid over the frosted desktop, with search and pages (dock button or Cmd+A);
   system and developer tools live in a Utilities folder, and search finds them too
 - **Crestline Search** on Cmd+Space, like Spotlight: a glass bar with large type; results (apps, files, settings,

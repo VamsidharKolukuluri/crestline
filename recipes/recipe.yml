@@ -21,6 +21,12 @@ modules:
         - jetbrains-mono-fonts # monospace for Terminal and editors (in the role of SF Mono)
         - librsvg2-tools # rsvg-convert, used by render-branding.sh
         - python3 # runs the app icon tile generator
+        # The everyday apps macOS has built in that Fedora Kinoite leaves to Flatpaks (since Fedora 39):
+        # Image Viewer, Document Viewer and Calculator. As RPMs they get Crestline's names, tiles,
+        # toolbars and window decoration like the rest, and work before any Flatpak is installed.
+        - gwenview
+        - okular
+        - kcalc
 
   - type: script
     scripts:
