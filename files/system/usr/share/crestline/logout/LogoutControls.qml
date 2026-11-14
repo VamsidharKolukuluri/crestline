@@ -3,7 +3,7 @@
     middle of the screen with the logo, a bold question, what happens if you do nothing, and pill
     buttons with the default one in blue. Replaces Plasma's
     shells/org.kde.plasma.desktop/contents/logout/LogoutControls.qml at build time
-    (files/scripts/install-logout.sh); Logout.qml beside it still runs the countdown and actions.
+    (files/scripts/install-session-screens.sh); Logout.qml beside it still runs the countdown and actions.
 
     SPDX-FileCopyrightText: 2014 Aleix Pol Gonzalez <aleixpol@blue-systems.com>
 

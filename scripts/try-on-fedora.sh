@@ -32,7 +32,7 @@ if [[ "${SKIP_NOTIFICATIONS:-0}" != 1 ]]; then
 fi
 
 bash "$repo/files/scripts/install-themes.sh"
-bash "$repo/files/scripts/install-logout.sh"
+bash "$repo/files/scripts/install-session-screens.sh"
 bash "$repo/files/scripts/rename-apps.sh"
 bash "$repo/files/scripts/render-branding.sh"
 
