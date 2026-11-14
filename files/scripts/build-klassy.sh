@@ -18,7 +18,7 @@ dnf install -y --setopt=install_weak_deps=False \
   cmake extra-cmake-modules gcc-c++ gettext \
   "cmake(KDecoration3)" "cmake(KF6ColorScheme)" "cmake(KF6Config)" "cmake(KF6CoreAddons)" \
   "cmake(KF6FrameworkIntegration)" "cmake(KF6GuiAddons)" "cmake(KF6I18n)" "cmake(KF6KCMUtils)" \
-  "cmake(KF6WindowSystem)" "cmake(KF6IconThemes)" "cmake(KF6Kirigami)" \
+  "cmake(KF6WindowSystem)" "cmake(KF6IconThemes)" "cmake(KF6Kirigami)" "cmake(KF6Service)" \
   "cmake(Qt6Core)" "cmake(Qt6DBus)" "cmake(Qt6Quick)" "cmake(Qt6Svg)" "cmake(Qt6Widgets)" "cmake(Qt6Xml)"
 
 mkdir "$workdir/source"
@@ -27,33 +27,72 @@ curl -fsSL "https://github.com/paulmcauley/klassy/archive/refs/tags/$KLASSY_REF.
 
 # Crestline patch, checked to apply exactly: titles show the document or place, not the app, as on
 # macOS ("Home", not "Home — Dolphin"). KDE apps and Firefox end captions with " — <app name>"; the
-# last such segment is dropped when it's short and something is left. Captions are unchanged otherwise.
+# last such segment is dropped when it's short and something is left. And an app with nothing open,
+# which titles its window with its own name ("Okular"), shows the plain name its launcher shows
+# ("Document Viewer"). Captions are unchanged otherwise.
 python3 - "$workdir/source/kdecoration/breezedecoration.cpp" <<'PY'
 import sys
 path = sys.argv[1]
 src = open(path).read()
 helper = '''static std::mutex g_setGlobalLookAndFeelOptionsMutex;
 
-// Crestline: the caption without a trailing " \\u2014 <app name>".
-static QString shownCaption(const QString &caption)
+// Crestline: the caption without a trailing " \\u2014 <app name>" ("Home", not "Home \\u2014 Dolphin").
+// And when an app with nothing open titles its window with its own name ("Okular"), the plain name
+// its launcher shows ("Document Viewer").
+template<typename Window>
+static QString shownCaption(const Window &c)
 {
+    QString caption = c->caption();
     const QString separator = QStringLiteral(" \\u2014 ");
     const int index = caption.lastIndexOf(separator);
     if (index > 0 && caption.size() - index - separator.size() <= 40) {
-        return caption.left(index);
+        caption = caption.left(index);
+    }
+    const QString appId = c->windowClass().section(QLatin1Char(' '), -1); // "org.kde.okular"
+    const QString shortId = appId.section(QLatin1Char('.'), -1); // "okular"
+    if (!shortId.isEmpty() && caption.compare(shortId, Qt::CaseInsensitive) == 0) {
+        static QHash<QString, QString> names;
+        auto it = names.constFind(appId);
+        if (it == names.constEnd()) {
+            KService::Ptr service = KService::serviceByDesktopName(appId);
+            if (!service && appId != shortId) {
+                service = KService::serviceByDesktopName(shortId);
+            }
+            it = names.insert(appId, service ? service->name() : QString());
+        }
+        if (!it->isEmpty()) {
+            return *it;
+        }
     }
     return caption;
 }
 '''
-patches = [  # (exact text, replacement, expected count)
+patches = [  # (exact text, replacement, expected count); the call sites first, since the helper has one too
+    ("c->caption()", "shownCaption(c)", 2),
     ("static std::mutex g_setGlobalLookAndFeelOptionsMutex;\n", helper, 1),
-    ("c->caption()", "shownCaption(c->caption())", 2),
+    ("#include <KWindowSystem>\n", "#include <KWindowSystem>\n#include <KService>\n#include <QHash>\n", 1),
 ]
 for old, new, count in patches:
     if src.count(old) != count:
         sys.exit("build-klassy.sh: patch anchor not found as expected in breezedecoration.cpp; update the patch for this KLASSY_REF:\n" + old)
     src = src.replace(old, new)
 open(path, "w").write(src)
+PY
+
+# The plain-name lookup above needs KService linked into the decoration.
+python3 - "$workdir/source/kdecoration/CMakeLists.txt" <<'PY'
+import sys
+path = sys.argv[1]
+src = open(path).read()
+old = "        KF6::WindowSystem\n        KDecoration3::KDecoration\n"
+new = "        KF6::WindowSystem\n        KF6::Service\n        KDecoration3::KDecoration\n"
+if src.count(old) != 1:
+    sys.exit("build-klassy.sh: link anchor not found once in kdecoration/CMakeLists.txt; update the patch for this KLASSY_REF")
+src = src.replace(old, new)
+anchor = "target_link_libraries(klassydecoration\n"
+if src.count(anchor) != 1:
+    sys.exit("build-klassy.sh: target anchor not found once in kdecoration/CMakeLists.txt; update the patch for this KLASSY_REF")
+open(path, "w").write(src.replace(anchor, "find_package(KF6Service ${KF6_MIN_VERSION} REQUIRED) # Crestline: plain app names in titles\n" + anchor))
 PY
 
 # Crestline patch: menu rows 24px tall, like macOS's, instead of 29. Rows were sized to fit a 20px

@@ -34,7 +34,8 @@
   the default) and **Frosted** (soft, heavily blurred). Switch in the Crestline menu or with `crestline-glass`
 - Mac-style windows drawn by Klassy: red/yellow/green traffic lights on the left (symbols on hover, grey when
   the window is inactive), 14px rounded corners, a title bar that matches the app, soft deep shadows; Inter font;
-  titles name the document or place, not the app ("Home", not "Home — Dolphin")
+  titles name the document or place, not the app ("Home", not "Home — Dolphin"), and an app with nothing open
+  shows its plain name ("Document Viewer", not "Okular")
 - Files like Finder: an icon-only toolbar with no hamburger menu (the menus are in the menu bar), Places inset
   from the sidebar's edges, a full-width status bar with the item count and free space, and no outline around
   the "current" item (the selection shows where you are)
