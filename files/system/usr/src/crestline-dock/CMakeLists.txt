@@ -11,7 +11,7 @@ qt_standard_project_setup(REQUIRES 6.6)
 qt_add_executable(crestline-dock main.cpp)
 qt_add_qml_module(crestline-dock
     URI Crestline.Dock
-    QML_FILES Main.qml DockItem.qml
+    QML_FILES Main.qml DockItem.qml TrashAlert.qml
     SOURCES dockhelper.h dockhelper.cpp
 )
 

@@ -26,8 +26,8 @@ public:
     Q_INVOKABLE void setBlurRegion(QWindow *window, const QRectF &rect);
     // Starts `program` (e.g. crestline-launchpad) as an independent process.
     Q_INVOKABLE bool startDetached(const QString &program);
-    // Asks for confirmation, then permanently deletes everything in the Trash.
-    Q_INVOKABLE void emptyTrash();
+    // Permanently deletes everything in the Trash. TrashAlert.qml asks first.
+    Q_INVOKABLE void emptyTrashNow();
 
     bool trashFull() const;
     QString glassStyle() const;

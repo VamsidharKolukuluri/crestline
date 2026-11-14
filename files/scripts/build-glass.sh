@@ -41,15 +41,19 @@ path = sys.argv[1]
 src = open(path).read()
 # Not Launchpad, and not a surface covering exactly its screen.
 framed = ('(w->window()->resourceClass() != QLatin1String("crestline-launchpad") && '
+          '!(w->window()->resourceClass() == QLatin1String("crestline-dock") && !w->isDock()) && ' # the dock's own alert card
           'QRectF(effects->clientArea(FullScreenArea, w)) != QRectF(w->frameGeometry()))')
 patches = [  # (exact text, replacement)
     ("    if (w->isDesktop()) {\n        return false;\n    }\n",
      "    if (w->isDesktop()) {\n        return false;\n    }\n"
      "\n    if (w->isDock() && w->window()->resourceClass() == QLatin1String(\"plasmashell\")) {\n"
-     "        return false; // Crestline: the menu bar stays clear\n    }\n"),
+     "        return false; // Crestline: the menu bar stays clear\n    }\n"
+     "\n    if (w->window()->resourceClass() == QLatin1String(\"crestline-dock\") && !w->isDock()) {\n"
+     "        return false; // Crestline: the dock's own alert card draws itself\n    }\n"),
     ("        (m_settings.refraction.excludeDocks && w->isDock()) ||\n",
      "        (m_settings.refraction.excludeDocks && w->isDock()) ||\n"
-     "        w->window()->resourceClass() == QLatin1String(\"crestline-spotlight\") || // Crestline Search\n"),
+     "        w->window()->resourceClass() == QLatin1String(\"crestline-spotlight\") || // Crestline Search\n"
+     "        (w->window()->resourceClass() == QLatin1String(\"crestline-dock\") && !w->isDock()) || // the dock's alert card\n"),
     ("    const bool roundWindowCorners = !w->isFullScreen() &&\n",
      "    const bool roundWindowCorners = !w->isFullScreen() &&\n"
      "        " + framed + " && // Crestline: Launchpad, login screen\n"),

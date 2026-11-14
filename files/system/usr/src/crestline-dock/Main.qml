@@ -75,6 +75,21 @@ Window {
         }
     }
 
+    // After pinning, put the launcher `url` into the saved list at the slot matching row `wanted`:
+    // after however many pinned apps are shown before that row. (The row itself stays put until
+    // the dock restarts; the saved order is what the restart uses.)
+    function restorePinPosition(url, wanted) {
+        let before = 0;
+        for (let i = 0; i < wanted && i < tasksModel.count; i++) {
+            if (tasksModel.data(tasksModel.index(i, 0), TaskManager.AbstractTasksModel.HasLauncher) === true) {
+                before++;
+            }
+        }
+        const list = tasksModel.launcherList.filter(u => u !== url);
+        list.splice(Math.min(before, list.length), 0, url);
+        tasksModel.launcherList = list;
+    }
+
     function openTaskMenu(index, task, item) {
         taskMenu.taskIndex = index;
         taskMenu.pinned = task.HasLauncher === true;
@@ -132,8 +147,12 @@ Window {
         PlasmaExtras.MenuItem {
             text: qsTr("Empty Trash…")
             enabled: DockHelper.trashFull
-            onClicked: DockHelper.emptyTrash()
+            onClicked: trashAlert.visible = true
         }
+    }
+
+    TrashAlert {
+        id: trashAlert
     }
 
     // Right-click menu for an app. A QMenu, which KWin places correctly next to layer-shell surfaces.
@@ -160,7 +179,12 @@ Window {
                 if (taskMenu.pinned) {
                     tasksModel.requestRemoveLauncher(taskMenu.launcherUrl);
                 } else {
-                    tasksModel.requestAddLauncher(taskMenu.launcherUrl);
+                    // The new pin lands at the end of the pinned apps; put it back where the running
+                    // app was (it may have been dragged into place first).
+                    const url = taskMenu.launcherUrl;
+                    const wanted = taskMenu.taskIndex;
+                    tasksModel.requestAddLauncher(url);
+                    Qt.callLater(() => root.restorePinPosition(url, wanted));
                 }
             }
         }

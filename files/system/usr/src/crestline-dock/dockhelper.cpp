@@ -2,9 +2,7 @@
 
 #include <KWindowEffects>
 #include <QDir>
-#include <QMessageBox>
 #include <QProcess>
-#include <QPushButton>
 #include <QRegion>
 #include <QSettings>
 #include <QStandardPaths>
@@ -44,23 +42,9 @@ bool DockHelper::startDetached(const QString &program)
     return QProcess::startDetached(program, {});
 }
 
-void DockHelper::emptyTrash()
+void DockHelper::emptyTrashNow()
 {
-    QMessageBox box(QMessageBox::Warning,
-                    tr("Empty the Trash?"),
-                    tr("Items in the Trash will be deleted permanently. You can't undo this."));
-    QAbstractButton *empty = box.addButton(tr("Empty Trash"), QMessageBox::DestructiveRole);
-    QPushButton *cancel = box.addButton(QMessageBox::Cancel);
-    // Enter and Escape both mean Cancel; deleting needs a deliberate click on Empty Trash.
-    // Qt's own dialog: the platform's native one ignored the default button and made Enter delete.
-    box.setOption(QMessageBox::Option::DontUseNativeDialog);
-    box.setDefaultButton(cancel);
-    box.setEscapeButton(cancel);
-    cancel->setFocus();
-    box.exec();
-    if (box.clickedButton() == empty) {
-        QProcess::startDetached(QStringLiteral("ktrash6"), {QStringLiteral("--empty")});
-    }
+    QProcess::startDetached(QStringLiteral("ktrash6"), {QStringLiteral("--empty")});
 }
 
 QString DockHelper::glassStyle() const

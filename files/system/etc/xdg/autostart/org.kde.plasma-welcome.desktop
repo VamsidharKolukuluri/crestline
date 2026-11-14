@@ -1,0 +1,10 @@
+# Crestline: no KDE "Welcome Center" window on first login. Kinoite doesn't ship it today; this keeps
+# it from appearing if a base-image update brings it in. (Hidden=true disables an autostart entry.)
+[Desktop Entry]
+Name=Welcome Center
+Exec=plasma-welcome
+Icon=plasma-welcome
+Type=Application
+NoDisplay=true
+OnlyShowIn=KDE
+Hidden=true

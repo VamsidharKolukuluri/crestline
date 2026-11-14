@@ -29,7 +29,7 @@
 - "About This Computer" shows the Crestline name and logo
 - **Crestline Dock**: magnifying dock with running dots, launch bounce, tooltips, separator and Trash;
   right-click for New Window, Keep in Dock / Remove from Dock and Quit; drag icons to rearrange (saved);
-  right-click the Trash to open or empty it (with a confirmation that defaults to Cancel)
+  a pinned app keeps its place; right-click the Trash to open or empty it (a macOS-style alert that defaults to Cancel)
 - Liquid Glass on the dock, menus (including every app's right-click menus) and popups, in two looks: **Glossy** (clear, refractive, bright rims;
   the default) and **Frosted** (soft, heavily blurred). Switch in the Crestline menu or with `crestline-glass`
 - Mac-style windows drawn by Klassy: red/yellow/green traffic lights on the left (symbols on hover, grey when
@@ -153,8 +153,6 @@ An installable ISO comes later, generated with `bluebuild generate-iso`.
 
 ## Known gaps
 
-- Dock: a newly pinned app goes to the end (drag it back into place); while the Empty Trash dialog is open
-  the dock briefly shows itself as a running app.
 - The image builds for x86-64 only; ARM (Snapdragon laptops, Macs) is still to do.
 - Flatpak apps installed per user (`flatpak install --user`) don't get tiles yet; system-wide installs (Discover's default) do.
 - The login screen is still KDE's: its QML is compiled into Plasma Login Manager's greeter, unlike the lock screen's.
