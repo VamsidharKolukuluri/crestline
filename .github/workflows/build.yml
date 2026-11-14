@@ -6,6 +6,8 @@ on:
     paths-ignore:
       - "**.md"
       - "docs/**" # screenshots and design notes don't change the image
+      - "dev/**" # VM tooling and icon/wallpaper sources (their outputs live under files/)
+      - "scripts/**" # the try-on-Fedora script
   pull_request:
   workflow_dispatch:
 
