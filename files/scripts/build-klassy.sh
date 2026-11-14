@@ -94,6 +94,20 @@ new = """    // Crestline: Places sidebar rows inset like macOS sidebars' (setVi
 """
 if src.count(old) != 1:
     sys.exit("build-klassy.sh: side panel anchor not found once in breezestyle.cpp; update the patch for this KLASSY_REF")
+src = src.replace(old, new)
+
+# Crestline patch: the menu row under the pointer is solid blue with white text and icons, as on
+# macOS. Klassy drew a pale tint on hover and went solid only while the button was held.
+old = """    const bool sunken = enabled && (state & (State_Sunken));
+    const bool reverseLayout = option->direction == Qt::RightToLeft;
+    const bool useStrongFocus = StyleConfigData::menuItemDrawStrongFocus();
+"""
+new = """    const bool sunken = enabled && (state & (State_Sunken | State_Selected)); // Crestline: hover too
+    const bool reverseLayout = option->direction == Qt::RightToLeft;
+    const bool useStrongFocus = StyleConfigData::menuItemDrawStrongFocus();
+"""
+if src.count(old) != 1:
+    sys.exit("build-klassy.sh: menu highlight anchor not found once in breezestyle.cpp; update the patch for this KLASSY_REF")
 open(path, "w").write(src.replace(old, new))
 PY
 

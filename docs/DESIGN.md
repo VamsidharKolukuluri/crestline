@@ -28,7 +28,7 @@ corners concentric (a shape inset by *p* inside a corner of radius *R* gets radi
 | Gap between menu titles | 20px (10px padding each side) |
 | Menu bar status icons | 16px glyphs, 10–12px apart (tray, Search, Control Center and the clock alike) |
 | Popup padding (Control Center, calendar, banners, Cmd+Tab) | 12px around the content |
-| Menus (Crestline menu and app menus) | 24px rows; highlight 5px from the menu's edge, text 12px inside it; 5px above and below separators |
+| Menus (Crestline menu and app menus) | 24px rows; the row under the pointer is a blue pill with white text and icons, 5px from the menu's edge, text 12px inside it; 5px above and below separators |
 | Control Center | 8px between groups; platters with 10px padding; toggles 52px tall with a 28px round button |
 | Notification banners | 12px padding; 40px icon at the leading edge, 12px to the text; title, then body 2px below |
 | Traffic lights | 12px buttons, centres 20px apart, the first 20px from the window's left edge |

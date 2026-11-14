@@ -68,7 +68,7 @@ PlasmoidItem {
 
         Rectangle {
             anchors.fill: parent
-            radius: 6
+            radius: height / 2 // a pill, as app menus draw it
             color: Kirigami.Theme.highlightColor
             visible: entry.containsMouse
         }
