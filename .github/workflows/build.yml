@@ -5,6 +5,7 @@ on:
   push:
     paths-ignore:
       - "**.md"
+      - "docs/**" # screenshots and design notes don't change the image
   pull_request:
   workflow_dispatch:
 

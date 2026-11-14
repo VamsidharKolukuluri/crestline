@@ -6,12 +6,14 @@
 
 | | |
 |---|---|
-| ![Dark mode with the night wallpaper](docs/screenshots/dark-mode.jpg) | ![Crestline Search, opened with Cmd+Space](docs/screenshots/search.jpg) |
-| **Dark mode**: windows, menu bar, dock and wallpaper switch together | **Search** on Cmd+Space, backed by KRunner |
-| ![Launchpad with plain app names](docs/screenshots/launchpad.jpg) | ![A translucent glass right-click menu](docs/screenshots/glass-menu.jpg) |
-| **Launchpad** with plain app names and a Utilities folder | **Liquid Glass** menus, dock and popups |
-| ![Terminal in Crestline's light profile](docs/screenshots/terminal.jpg) | ![About This Computer window](docs/screenshots/about.jpg) |
-| **Terminal** like macOS Terminal | **About This Computer** |
+| ![Dark mode with the night wallpaper and a notification banner](docs/screenshots/dark-mode.jpg) | ![Crestline Search, opened with Cmd+Space](docs/screenshots/search.jpg) |
+| **Dark mode**: windows, menu bar, dock, wallpaper and banners switch together | **Search** on Cmd+Space, backed by KRunner |
+| ![Launchpad with plain app names](docs/screenshots/launchpad.jpg) | ![Control Center with Do Not Disturb, Dark Mode, Glass, Display and Sound](docs/screenshots/control-center.jpg) |
+| **Launchpad** with plain app names and a Utilities folder | **Control Center** from the menu bar |
+| ![A translucent glass right-click menu](docs/screenshots/glass-menu.jpg) | ![The Crestline menu: About This Computer, System Settings, Sleep, Restart, Shut Down](docs/screenshots/crestline-menu.jpg) |
+| **Liquid Glass** menus, dock and popups | **The Crestline menu** at the top left |
+| ![The Shut Down alert over a blurred desktop](docs/screenshots/alert.jpg) | ![About This Computer window](docs/screenshots/about.jpg) |
+| **Shut Down, Restart and Log Out** ask with a small alert | **About This Computer** |
 
 ![The five Crestline wallpapers: day, night, Dusk, Glacier and Graphite](docs/screenshots/wallpapers.jpg)
 
