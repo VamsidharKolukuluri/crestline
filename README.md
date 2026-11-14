@@ -125,6 +125,7 @@ Needs `brew install qemu`. The VM lives in `~/VMs/crestline-dev` (user `crest`, 
 | `dev/vm/screenshot.sh out.png` | Saves the VM's screen |
 | `dev/vm/launch.sh dolphin` | Starts an app in the VM's desktop |
 | `dev/vm/click.sh X Y [move]` | Moves the pointer (and clicks) at screen pixel X,Y |
+| `dev/vm/key.sh esc`, `dev/vm/key.sh --type "ls"` | Presses keys or types text in the VM (QEMU key names: `ret`, `meta_l-q`...) |
 | `dev/vm/stop.sh` | Shuts the VM down |
 
 `apply.sh` takes `SKIP_GLASS=1` / `SKIP_APPS=1` to skip recompiling the glass effect / dock and Launchpad, and `SKIP_SYSTEM=1` to only re-login.
