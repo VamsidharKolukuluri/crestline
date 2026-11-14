@@ -1,3 +1,14 @@
 # Spotlight-style search: opens in the middle of the screen instead of dropping from the top.
 [General]
 FreeFloating=true
+
+# Search finds what Spotlight finds: apps, files, settings, sums, conversions, the web... Off are the
+# KDE-specific searches that crowd those out, e.g. "fil" matching the "Switch Power Profile" shortcut:
+# global shortcuts, KWin commands, spell check, the desktop scripting console and killing processes.
+# (People can turn them back on in System Settings > Search > Plasma Search.)
+[Plugins]
+krunner_keysEnabled=false
+krunner_kwinEnabled=false
+krunner_spellcheckEnabled=false
+krunner_plasma-desktopEnabled=false
+krunner_killEnabled=false

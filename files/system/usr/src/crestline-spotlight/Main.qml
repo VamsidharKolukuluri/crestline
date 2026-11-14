@@ -66,6 +66,9 @@ Window {
     ResultsModel {
         id: results
         queryString: field.text
+        // Groups in Spotlight's order: apps first, then sums and conversions, then settings; the
+        // rest follow by relevance.
+        favoriteIds: ["krunner_services", "calculator", "unitconverter", "krunner_systemsettings"]
         // Some runners rewrite the query (e.g. completing a path); follow them.
         onQueryStringChangeRequested: (queryString, pos) => {
             field.text = queryString;
