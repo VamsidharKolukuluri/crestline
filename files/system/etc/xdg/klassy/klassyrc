@@ -37,8 +37,8 @@ ButtonOverrideColorsActiveMaximize={"BackgroundNormal":[40,200,64],"BackgroundHo
 
 [ButtonSizing]
 ButtonCustomCornerRadius=1
-ButtonSpacingLeft=8
-ButtonSpacingRight=8
+ButtonSpacingLeft=6
+ButtonSpacingRight=6
 FullHeightButtonSpacingRight=2
 FullHeightButtonWidthMarginLeft=6
 IntegratedRoundedRectangleBottomPadding=2
@@ -56,8 +56,8 @@ ShadowStrengthInactive=90
 [TitleBarSpacing]
 PercentMaximizedTopBottomMargins=100
 TitleBarBottomMargin=5
-TitleBarLeftMargin=10
-TitleBarRightMargin=10
+TitleBarLeftMargin=14
+TitleBarRightMargin=14
 TitleBarTopMargin=5
 
 [Windeco]
@@ -66,7 +66,7 @@ BoldTitle=false
 ButtonIconStyle=StyleKite
 ButtonShape=ShapeSmallCircle
 DrawTitleBarSeparator=false
-IconSize=IconSmall
+IconSize=IconVerySmall
 MatchTitleBarToApplicationColor=true
 SystemIconSize=SystemIcon18
 WindowCornerRadius=14

@@ -31,6 +31,8 @@ corners concentric (a shape inset by *p* inside a corner of radius *R* gets radi
 | Menus (Crestline menu and app menus) | 24px rows; highlight 5px from the menu's edge, text 12px inside it; 5px above and below separators |
 | Control Center | 8px between groups; platters with 10px padding; toggles 52px tall with a 28px round button |
 | Notification banners | 12px padding; 40px icon at the leading edge, 12px to the text; title, then body 2px below |
+| Traffic lights | 12px buttons, centres 20px apart, the first 20px from the window's left edge |
+| Sidebars (Files' Places) | rows inset 8px from the sidebar's edges |
 | Dock icon spacing | 6px |
 | Dock padding | 8px around the icons |
 

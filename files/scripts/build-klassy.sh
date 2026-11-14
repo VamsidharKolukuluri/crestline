@@ -75,6 +75,25 @@ new = """        size.setHeight(qMax(size.height(), 16)); // Crestline: 24px row
 """
 if src.count(old) != 1:
     sys.exit("build-klassy.sh: menu row anchor not found once in breezestyle.cpp; update the patch for this KLASSY_REF")
+src = src.replace(old, new)
+
+# Crestline patch: the Places sidebar (Files, file dialogs) insets its rows 8px from the edges, as
+# macOS sidebars do, instead of running them into the window's edge.
+old = """    // force side panels as flat, on option
+"""
+new = """    // Crestline: Places sidebar rows inset like macOS sidebars' (setViewportMargins is protected;
+    // contents margins don't reach this view's viewport)
+    if (scrollArea->inherits("KFilePlacesView")) {
+        struct ViewportMargins : QAbstractScrollArea {
+            using QAbstractScrollArea::setViewportMargins;
+        };
+        static_cast<ViewportMargins *>(scrollArea)->setViewportMargins(8, 4, 8, 4);
+    }
+
+    // force side panels as flat, on option
+"""
+if src.count(old) != 1:
+    sys.exit("build-klassy.sh: side panel anchor not found once in breezestyle.cpp; update the patch for this KLASSY_REF")
 open(path, "w").write(src.replace(old, new))
 PY
 
