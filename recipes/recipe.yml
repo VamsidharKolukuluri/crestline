@@ -30,6 +30,7 @@ modules:
       - build-notifications.sh # macOS-style notification banners (Plasma's applet, rebuilt)
       - install-themes.sh # Crestline Plasma styles (from WhiteSur's) and colours
       - install-session-screens.sh # Shut Down / Restart / Log Out alert and lock screen, macOS-style
+      - install-calendar.sh # today as a blue circle in the clock's calendar
       - rename-apps.sh # plain app names: Files, Terminal, App Store...
       - render-branding.sh # wallpapers, boot splash, app icon tiles
       - set-os-release.sh # "Crestline" in About This System

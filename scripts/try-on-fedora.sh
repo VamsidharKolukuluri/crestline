@@ -33,6 +33,7 @@ fi
 
 bash "$repo/files/scripts/install-themes.sh"
 bash "$repo/files/scripts/install-session-screens.sh"
+bash "$repo/files/scripts/install-calendar.sh"
 bash "$repo/files/scripts/rename-apps.sh"
 bash "$repo/files/scripts/render-branding.sh"
 
