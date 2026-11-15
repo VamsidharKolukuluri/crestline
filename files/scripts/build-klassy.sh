@@ -181,15 +181,25 @@ if src.count(old) != 1:
 open(path, "w").write(src.replace(old, new))
 PY
 
+# The settings module's moc reads two generated headers through breezestyleconfigmodule.h (the kcfg
+# data class and the uic form). Nothing made automoc wait for them, so a parallel build could moc a
+# half-written copy and fail with "Klassy::Klassy has not been declared". This makes it wait.
+cat >> "$workdir/source/kstyle/config/CMakeLists.txt" <<'CMAKE'
+
+# Crestline: automoc must wait for the generated headers breezestyleconfigmodule.h pulls in.
+set_property(TARGET klassystyleconfig APPEND PROPERTY AUTOGEN_TARGET_DEPENDS
+    "${CMAKE_CURRENT_BINARY_DIR}/breezestyleconfigdata.h"
+    "${CMAKE_CURRENT_BINARY_DIR}/ui_breezestyleconfig.h")
+CMAKE
+
 cmake -S "$workdir/source" -B "$workdir/build" \
   -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF \
   -DBUILD_QT5=OFF -DKDE_INSTALL_USE_QT_SYS_PATHS=ON
-# Klassy's style and its settings module each run kconfig_compiler on the same .kcfgc, and the
-# settings module's moc has been seen reading the generated header while it was still being
-# written (a build failed with "Klassy::Klassy has not been declared", the same source having
-# built minutes earlier). A second pass sees the finished header and re-runs moc on it.
+# Belt and braces for the race above: if the build still fails, throw away automoc's output (a bad
+# moc file is otherwise reused as up to date) and build once more.
 cmake --build "$workdir/build" -j"$(nproc)" || {
-  echo "==> Klassy build failed once; retrying (generated-header race)" >&2
+  echo "==> Klassy build failed once; clearing automoc output and retrying" >&2
+  find "$workdir/build" -type d -name '*_autogen' -prune -exec rm -rf {} +
   cmake --build "$workdir/build" -j"$(nproc)"
 }
 cmake --install "$workdir/build"
