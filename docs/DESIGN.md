@@ -33,7 +33,7 @@ corners concentric (a shape inset by *p* inside a corner of radius *R* gets radi
 | Notification banners | 12px padding; 40px icon at the leading edge, 12px to the text; title, then body 2px below |
 | Traffic lights | 12px buttons, centres 20px apart, the first 20px from the window's left edge |
 | Calendar (clock popup) | today a filled accent circle, 80% of the cell's short side, with a white number; the chosen or hovered day a grey circle at 14% / 8%; months and years a pill half the cell's height |
-| Alerts (Shut Down, Restart, Log Out) | 280px card, 20px padding, 16px corners; 64px icon, bold question 14px below, detail 6px below; 28px pill buttons 8px apart, the default one blue and last; screen dimmed 30% |
+| Alerts (Shut Down, Restart, Log Out, Empty Trash) | 280px card, 20px padding, 16px corners; 64px icon, bold question 14px below, detail 6px below; 28px pill buttons 8px apart, the default one blue and last; screen dimmed 30% |
 | Sidebars (Files' Places) | rows inset 8px from the sidebar's edges |
 | Files' views | no outline around the current item; the selection shows where you are. A full-width status bar, no hamburger button, Split as an icon |
 | Dock icon spacing | 6px |
