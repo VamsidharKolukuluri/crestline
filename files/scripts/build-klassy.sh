@@ -129,13 +129,19 @@ new = """    // Crestline: Places sidebar rows inset like macOS sidebars' (setVi
         static_cast<ViewportMargins *>(scrollArea)->setViewportMargins(10, 4, 10, 4);
         // Crestline: the chosen place sits on a quiet grey, not the accent, with its text unchanged,
         // as the macOS 27 kit draws a sidebar's selected row (black 11%, white 11% in dark).
+        // Opaque (the kit's 11% black over the sidebar's background): Klassy outlines a focused
+        // selection with the same colour at full alpha, which on a translucent colour is black.
+        // Mixed from the application palette, whose colours are opaque (the Places view's own
+        // Base is transparent, and a mix inherits that alpha).
+        const QPalette app = QApplication::palette();
+        QColor quiet = KColorUtils::mix(app.color(QPalette::Window), app.color(QPalette::WindowText), 0.11);
+        quiet.setAlphaF(1.0);
         QPalette places = scrollArea->palette();
-        const QColor quiet = _helper->alphaColor(places.color(QPalette::WindowText), 0.11);
         places.setColor(QPalette::Highlight, quiet);
 #if QT_VERSION >= QT_VERSION_CHECK(6, 6, 0)
         places.setColor(QPalette::Accent, quiet); // what Klassy fills item-view selections with
 #endif
-        places.setColor(QPalette::HighlightedText, places.color(QPalette::WindowText));
+        places.setColor(QPalette::HighlightedText, app.color(QPalette::WindowText));
         scrollArea->setPalette(places);
         scrollArea->viewport()->setPalette(places);
     }

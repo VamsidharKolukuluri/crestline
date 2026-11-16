@@ -14,10 +14,10 @@ The kit sets everything in SF Pro; Crestline uses Inter (open licence) at the sa
 
 | Role | Kit | Crestline | Status |
 |---|---|---|---|
-| Body, menus, buttons | 13pt Regular / Medium (buttons, menu items are Medium) | Inter 10pt (13.3px) Regular | next: Medium for menu items and buttons |
-| Menu bar titles | 13pt Semibold | Regular | next |
+| Body, menus, buttons | 13pt Regular / Medium (buttons, menu items are Medium) | Inter 10pt (13.3px); menu items and alert buttons Medium | done |
+| Menu bar titles | 13pt Semibold | Semibold | done |
 | Menu bar app name | 13pt Heavy | Bold | kept (Inter has no Heavy; Bold reads the same at 13px) |
-| Window title | 13pt Bold, `#363636`; inactive `#b2b2b2` | Semibold | next: Bold |
+| Window title | 13pt Bold, `#363636`; inactive `#b2b2b2` | Bold | done |
 | Alert title / body | 13pt Bold / 13pt Regular `#363636`, 16px line | Bold / Regular | done |
 | Notification title / body | 13pt Bold / Regular `#363636`; time 11pt `#737373` | Bold / Regular | done |
 | Sidebar rows / section header | 13pt Regular / 11pt Bold `#b2b2b2` | Regular / Bold | done |
@@ -42,19 +42,19 @@ The kit sets everything in SF Pro; Crestline uses Inter (open licence) at the sa
 |---|---|---|---|
 | Bar / item height | items 24 | 24 | done |
 | Logo item | 33 wide, from 10 | logo button | done |
-| App name | Heavy 13, 11px padding each side | Bold, 14 from the logo, 18 total padding | done |
-| Menu titles | Semibold 13, 9px padding each side (18 between titles) | Regular, 20 between | next: Semibold, 9px |
-| Open title | pill radius 13, 25 tall (1px taller than the item), `#000` 8% (dark `#fff` 20%), text unchanged | none | next |
-| Clock | Semibold 13.1 | Regular | next |
+| App name | Heavy 13, 11px padding each side (19 from the logo's glyph, 18 to the first title) | Bold, 19 and 18 (measured at 1:1) | done |
+| Menu titles | Semibold 13, 9px padding each side (18 between titles) | Semibold, 9px | done (the app-menu applet is rebuilt with the weight) |
+| Open title | pill radius 13, 25 tall (1px taller than the item), `#000` 8% (dark `#fff` 20%), text unchanged | 12px pill, 24 tall, same fills | done |
+| Clock | Semibold 13.1 | Semibold | done |
 
 ## Windows (kit: Windows, Titlebars and Toolbars)
 
 | | Kit | Crestline | Status |
 |---|---|---|---|
-| Corner radius | **16** | 14 | next |
-| Traffic lights | **14px**, centres 23 apart, first centre 16 from the edge, 10 from the top; inactive: `#6c7680` 5% | 12px, 20 apart, 20 in | next |
+| Corner radius | **16** | 16 | done |
+| Traffic lights | **14px**, centres 23 apart, first centre 16 from the edge, 10 from the top; inactive: `#6c7680` 5% | 14px, 23 apart, 16 in (measured at 1:1) | done |
 | Light colours | close `#fa9891`, minimise `#ffda66`, zoom `#ade392` (soft, with inner shading) | `#ff5f57` / `#febc2e` / `#28c840` | kept: the saturated set reads better on Linux's flat rendering; revisit with real shading |
-| Title bar, no toolbar | 33 tall, title Bold 13 centred | ~30, Semibold | next: 33, Bold |
+| Title bar, no toolbar | 33 tall, title Bold 13 centred | 33, Bold | done |
 | Title bar with toolbar | 52 tall (XL toolbar buttons 36, capsule) or 40 (medium, 24px buttons) | Klassy + app toolbar | kept: toolbars are each app's |
 | Window shadow | 0 36 100 at 40% + 1px edge at 80% (dark: `#1e1e1e`, 1px white 20% inside) | Klassy very large, 160 | done |
 | Sidebar pane | 256 wide, `#fafafa` 80% | KDE's | kept |
@@ -64,7 +64,7 @@ The kit sets everything in SF Pro; Crestline uses Inter (open licence) at the sa
 | | Kit | Crestline | Status |
 |---|---|---|---|
 | Row height | 32 (medium) | KDE's (~28) | kept |
-| Selection | radius 8, **10px from the sidebar's edge**, `#000` 11% at 50% (dark `#fff` 11% at 50%) | 8px in, Crestline blue | next: 10px; blue kept |
+| Selection | radius 8, **10px from the sidebar's edge**, `#000` 11% at 50% (dark `#fff` 11% at 50%) | 10px in, text colour at 11% over the background, text unchanged | done |
 | Icon / text from the edge | 28 / 52 | KDE's | kept |
 | Section header | Bold 11 `#b2b2b2`, 18 tall | KDE's | kept |
 
@@ -83,7 +83,7 @@ The kit sets everything in SF Pro; Crestline uses Inter (open licence) at the sa
 
 | | Kit | Crestline before | After |
 |---|---|---|---|
-| Corner radius | **20** | Plasma popup (11) | next (popup corners) |
+| Corner radius | **20** | 20 (the popup frame is generated) | done |
 | App icon | **32px**, 14 from the left, vertically centred | 40, 12 in | 32, 14 |
 | Text | from 58 (12 after the icon); title at 12 from the top, body right below (16px lines) | 12 after a 40px icon | 58 / 12 |
 | Time | 11pt `#737373`, right-aligned 14 in, top row | KDE's age text | done |
@@ -107,13 +107,13 @@ Proportions scaled to Crestline's 52px icons (×1.44).
 
 | Control | Kit | Crestline | Status |
 |---|---|---|---|
-| Push button | 24 tall, radius 6, `#000` 8% (default `#0088ff`), Medium 13 | Klassy, radius 10 | next: radius 8 (Klassy frames) |
+| Push button | 24 tall, radius 6, `#000` 8% (default `#0088ff`), Medium 13 | Klassy, radius 8 | done (8 is Klassy's one radius for buttons, fields and selections; the kit's 6 / 8 / capsule mix would need per-control patches) |
 | Toolbar button | 36 (XL) / 24 (medium), capsule, glass | app toolbars | kept |
 | Search field | 24 tall, capsule, white, 1px `#000` 5% outside; glyph at 8 | Klassy | kept |
 | Text field | 24 tall, radius 6, white, 1px `#000` 5% | Klassy | kept |
-| Segmented control | 24 tall, radius 6, `#000` 8%; selected segment `#0088ff` white, 10px side margins | pill, white selected | next: radius 6 |
-| Switch | 54×24 capsule `#0088ff`; knob 32×20 white, 2 in | 28px round button | next |
-| Popover | radius 20, `#fff` 70% + `#bfbfbf` 10%, shadow 0 18 46 at 25% | Plasma popup (11) | next: 20 |
+| Segmented control | 24 tall, radius 6, `#000` 8%; selected segment `#0088ff` white, 10px side margins | radius 6, 8% fill; the chosen segment lifted white (Control Center's own look) | done |
+| Switch | 54×24 capsule `#0088ff`; knob 32×20 white, 2 in | Control Center's 52px tiles with a round button, as macOS's Control Center modules | kept |
+| Popover | radius 20, `#fff` 70% + `#bfbfbf` 10%, shadow 0 18 46 at 25% | 20, `#f7f7f7` 72% (dark `#1e1e1e` 85%), WhiteSur's shadow | done |
 | Tooltip | 19 tall, Medium 11 `#4c4c4c`, `#e7e7e7` 85%, 6px side padding | Plasma's | kept |
 
 ## Colour (kit swatches)

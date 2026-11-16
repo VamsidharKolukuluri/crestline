@@ -97,26 +97,28 @@ Item {
         onTapped: (eventPoint, button) => item.tapped(button)
     }
 
-    // Name above the icon, styled like a macOS dock tooltip.
+    // Name above the icon, as the macOS 27 kit draws a tooltip: 19px tall, Medium 11pt text with
+    // 6px at the sides, square, `#e7e7e7` 85% (dark `#262626` 80% with a faint white edge).
     Rectangle {
         visible: hover.hovered && item.dock.hoverAmount > 0.5 && item.label.length > 0
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.bottom: icon.top
         anchors.bottomMargin: 8
-        width: label.implicitWidth + 20
-        height: label.implicitHeight + 8
-        radius: 7
-        color: item.dock.dark ? Qt.rgba(0.16, 0.17, 0.24, 0.92) : Qt.rgba(0.96, 0.96, 0.97, 0.94)
-        border.width: 1
-        border.color: item.dock.dark ? Qt.rgba(1, 1, 1, 0.16) : Qt.rgba(0, 0, 0, 0.14)
+        width: label.implicitWidth + 12
+        height: label.implicitHeight + 6
+        radius: 0
+        color: item.dock.dark ? Qt.rgba(0.15, 0.15, 0.15, 0.80) : Qt.rgba(0.906, 0.906, 0.906, 0.85)
+        border.width: item.dock.dark ? 1 : 0
+        border.color: Qt.rgba(1, 1, 1, 0.15)
 
         Text {
             id: label
             anchors.centerIn: parent
             text: item.label
             font.family: "Inter"
-            font.pixelSize: 13
-            color: item.dock.dark ? "#eef1ff" : "#1c1d22"
+            font.pixelSize: 11
+            font.weight: Font.Medium
+            color: item.dock.dark ? Qt.rgba(1, 1, 1, 0.96) : "#4c4c4c"
         }
     }
 }
