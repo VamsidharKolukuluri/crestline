@@ -45,7 +45,7 @@ corners concentric (a shape inset by *p* inside a corner of radius *R* gets radi
 
 | Element | Size | Corner radius |
 |---|---|---|
-| Menu bar | 24px tall, full width, clear: no fill, blur or line (solid while a window is maximised); first item 16px from the left edge; titles Semibold with 9px padding each side; the open title on a 12px-radius pill (black 8%, white 20% in dark) | — |
+| Menu bar | 24px tall, full width, clear: no fill, blur or line (solid while a window is maximised); first item 16px from the left edge; titles Semibold with 9px padding each side; the open title on a 12px-radius pill (black 8%, white 20% in dark). Status area: network and battery only, then Search, Control Center and the clock; under the tray's arrow only Notifications, Audio Volume, Brightness & Colour and Power Management (no Display Configuration, Clipboard or Disks & Devices: macOS has none in the bar) | — |
 | Dock | 52px icons at rest, 1.75× magnified | 22px |
 | Dock icon shadow | black 28% (dark mode 45%), 2px down, ~6px blur | — |
 | Dock running dot | 4–5px, 2px above the dock's bottom edge | round |
