@@ -220,7 +220,8 @@ PY
 # 16px, filled with the text colour at 10% when off and solid accent with a white mark when on, no
 # outline. Buttons and pop-ups are a flat 8% fill with 6px corners (16% pressed, the default button
 # solid accent with white text), no outline or shadow, and nothing on hover. Text fields sit under a
-# 6% hairline and get a 2px accent ring at 50% when focused. Sliders run on a 10% track with a
+# 6% hairline (search fields are capsules) and get a 2px accent ring at 50% when focused; group
+# boxes are a 3% platter with 12px corners. Sliders run on a 10% track with a
 # 20×16 white capsule knob, and progress bars in an 8% trough. Klassy drew outlines around all of
 # these and tinted them on hover.
 python3 - "$workdir/source/kstyle/breezehelper.cpp" "$workdir/source/kstyle/breezestyle.cpp" <<'PY'
@@ -588,7 +589,11 @@ src = replace_span(src, """    // make sure there is enough room to render frame
         painter->setRenderHint(QPainter::Antialiasing, true);
         painter->setPen(QPen(hairline, 1));
         painter->setBrush(background);
-        painter->drawRoundedRect(QRectF(rect).adjusted(1.5, 1.5, -1.5, -1.5), 5.5, 5.5);
+        // Search fields (KDE gives them a clear button) are capsules in the kit.
+        const auto lineEdit = qobject_cast<const QLineEdit *>(widget);
+        const bool capsule = lineEdit && lineEdit->isClearButtonEnabled();
+        const qreal radius = capsule ? rect.height() / 2.0 - 1.0 : 6.0;
+        painter->drawRoundedRect(QRectF(rect).adjusted(1.5, 1.5, -1.5, -1.5), radius - 0.5, radius - 0.5);
 
         const qreal ring = mode == AnimationFocus ? opacity : (hasFocus ? 1.0 : 0.0);
         if (ring > 0) {
@@ -596,7 +601,7 @@ src = replace_span(src, """    // make sure there is enough room to render frame
             ringColor.setAlphaF(0.5 * ring);
             painter->setBrush(Qt::NoBrush);
             painter->setPen(QPen(ringColor, 2));
-            painter->drawRoundedRect(QRectF(rect).adjusted(1, 1, -1, -1), 6, 6);
+            painter->drawRoundedRect(QRectF(rect).adjusted(1, 1, -1, -1), radius, radius);
         }
     }
 
@@ -610,6 +615,31 @@ src = replace_once(src, """    const auto color(_helper->alphaColor(palette.colo
 """, """    const auto color(_helper->alphaColor(palette.color(QPalette::WindowText), 0.08)); // Crestline: the kit's trough
     _helper->renderProgressBarGroove(painter, option->rect, color, palette.color(QPalette::Window));
 """, "progress bar trough colour")
+
+# Group boxes: the kit's quiet platter, the text colour at 3% with 12px corners and no outline.
+src = replace_once(src, """    // normal frame
+    const auto &palette(option->palette);
+    const auto background(_helper->frameBackgroundColor(palette));
+    const auto outline(_helper->frameOutlineColor(palette));
+
+    /*
+     * need to reset painter's clip region in order to paint behind textbox label
+     * (was taken out in QCommonStyle)
+     */
+
+    painter->setClipRegion(option->rect);
+    _helper->renderFrame(painter, option->rect, background, outline);
+""", """    // normal frame (Crestline: the kit's group box, the text colour at 3% with 12px corners, no outline)
+    const auto &palette(option->palette);
+    QColor background = palette.color(QPalette::WindowText);
+    background.setAlphaF(0.03);
+
+    painter->setClipRegion(option->rect);
+    painter->setRenderHint(QPainter::Antialiasing, true);
+    painter->setPen(Qt::NoPen);
+    painter->setBrush(background);
+    painter->drawRoundedRect(QRectF(option->rect), 12, 12);
+""", "group box frame")
 
 # Slider: the kit's track is the text colour at 10%, and its knob 20×16, a capsule across the track.
 src = replace_once(src, """    // groove

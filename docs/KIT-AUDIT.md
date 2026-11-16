@@ -109,7 +109,8 @@ Proportions scaled to Crestline's 52px icons (×1.44).
 |---|---|---|---|
 | Push button | 24 tall, radius 6, `#000` 8% (dark `#fff` 7%), clicked 16%, disabled 4%; default `#0088ff` white Medium; toggle on `#0088ff` 6% with accent text; no icon, no outline, no hover state | flat 8% (16% pressed, 5% disabled), radius 6, no outline or shadow, nothing on hover; default solid accent, white text; toggle on accent 6%, accent text; icons off | done |
 | Toolbar button | 36 (XL) / 24 (medium), capsule, glass | app toolbars | kept |
-| Search field | 24 tall, capsule, white, 1px `#000` 5% outside; glyph at 8 | Klassy | kept |
+| Search field | 24 tall, capsule, white, 1px `#000` 5% outside; glyph at 8 | capsule (a field with a clear button, which KDE's search lines have), hairline and focus ring as the text field | done |
+| Group box | `#000` 3% fill, radius 12, no outline | text colour at 3%, radius 12, no outline | done |
 | Text field | 24 tall, radius 6, white (dark `#1e1e1e`), 1px `#000` 5% outside; focused: `#0088ff` ring 3.5px outside at 50% | Base fill, 6% hairline, radius 6, nothing on hover; focused: 2px accent ring at 50% (inside the widget, Qt gives no room outside) | done |
 | Segmented control | 24 tall, radius 6, `#000` 8%; selected segment `#0088ff` white, 10px side margins | radius 6, 8% fill; the chosen segment lifted white (Control Center's own look) | done |
 | Checkbox | 16px, radius 5.5; off `#000` 10% (dark `#fff` 10%), on `#0088ff` with a 9px white check; label Medium 5px after; no outline, no hover state | 16px, 5.5, text colour 10% (16% pressed) / accent with white check; no outline, nothing on hover | done |
