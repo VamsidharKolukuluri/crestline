@@ -26,7 +26,6 @@
   lacks is hidden)
 - **Crestline menu** behind the logo, like the Apple menu: About This Computer, System Settings, App Store,
   Force Quit, Sleep, Restart, Shut Down, Lock Screen, Log Out
-- "About This Computer" shows the Crestline name and logo
 - **Crestline Dock**: magnifying dock with running dots, launch bounce, tooltips, separator and Trash;
   right-click for New Window, Keep in Dock / Remove from Dock and Quit; drag icons to rearrange (saved);
   a pinned app keeps its place; right-click the Trash to open or empty it (a macOS-style alert that defaults to Cancel)
@@ -50,7 +49,9 @@
 - **Crestline Search** on Cmd+Space, like Spotlight: a glass bar with large type; results (apps, files, settings,
   sums, unit conversions...) come from KRunner's plugins. It stays running in the background, so it opens
   instantly; Cmd+Space again, Escape or a click outside hides it. The magnifier in the menu bar opens it too
-- Mission Control on Meta+W (top-left hot corner configured, untested on hardware)
+- Mission Control on Meta+W (top-left hot corner configured, untested on hardware); windows are captioned
+  by title alone there too
+- The clock's calendar marks today with a filled blue circle, like macOS's
 - Cmd+Tab app switcher like macOS's: one large icon per app in a row on glass, with the window's title
 - Mac-style shortcuts (Cmd = the Meta/Windows key): Cmd+Q quit, Cmd+M minimise, Cmd+Tab switch,
   Cmd+Shift+3 / 4 / 5 screenshots
