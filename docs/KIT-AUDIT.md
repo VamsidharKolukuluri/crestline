@@ -1,0 +1,131 @@
+# Crestline against the macOS 27 UI kit
+
+Measured from the "Apple macOS 27 UI Kit" Sketch document (version 196, 4,683 symbols) on
+16 November 2026, symbol by symbol, in points at 1× (the kit's example screens are 1512×982, a 13"
+MacBook Air). The kit itself is Apple's and is not in this repository; only the measurements are.
+Where Crestline differs, the kit's number wins. Icons and artwork are Crestline's own throughout.
+
+Status: **done** = shipped and checked in the VM · **next** = being changed · **kept** = a deliberate
+difference, with the reason.
+
+## Type
+
+The kit sets everything in SF Pro; Crestline uses Inter (open licence) at the same sizes.
+
+| Role | Kit | Crestline | Status |
+|---|---|---|---|
+| Body, menus, buttons | 13pt Regular / Medium (buttons, menu items are Medium) | Inter 10pt (13.3px) Regular | next: Medium for menu items and buttons |
+| Menu bar titles | 13pt Semibold | Regular | next |
+| Menu bar app name | 13pt Heavy | Bold | kept (Inter has no Heavy; Bold reads the same at 13px) |
+| Window title | 13pt Bold, `#363636`; inactive `#b2b2b2` | Semibold | next: Bold |
+| Alert title / body | 13pt Bold / 13pt Regular `#363636`, 16px line | Bold / Regular | done |
+| Notification title / body | 13pt Bold / Regular `#363636`; time 11pt `#737373` | Bold / Regular | done |
+| Sidebar rows / section header | 13pt Regular / 11pt Bold `#b2b2b2` | Regular / Bold | done |
+| Menu header, disabled item | 13pt Bold `#737373` / `#b2b2b2` | 70% text | done |
+
+## Menus (kit: Menus/Light & Dark/Regular)
+
+| | Kit | Crestline before | After |
+|---|---|---|---|
+| Row height | 24 | 24 | 24 |
+| Highlight | fills the row, **radius 8**, 5px from the menu's edge, `#0069f9` with white text | pill (radius 12), 5px from the edge, Crestline blue | radius 8, Crestline blue |
+| Text from the highlight's edge | 30 (an 11px check column at 5, 8px gap, text at 30) | 12 | 30 |
+| Shortcut from the right edge of the highlight | 11 | — | 11 |
+| Top / bottom padding | 6 / 5 | 5 / 5 | 6 / 5 |
+| Separator | 11px tall, 1px line centred, `#000` 7% (dark: `#fff` 8%), spanning from 16px in to 16px in | 1px at 12%, aligned with the text | as the kit |
+| Menu corner radius | 12 | 12 | 12 |
+| Menu fill | `#e6e6e6` 55% over blur (dark `#5a5a5a` 50%); shadow 0 4 24 at 30%; ½px edge at 20% | glass 82% | kept: glass is Crestline's |
+
+## Menu bar (kit: Menu Bar/Item)
+
+| | Kit | Crestline | Status |
+|---|---|---|---|
+| Bar / item height | items 24 | 24 | done |
+| Logo item | 33 wide, from 10 | logo button | done |
+| App name | Heavy 13, 11px padding each side | Bold, 14 from the logo, 18 total padding | done |
+| Menu titles | Semibold 13, 9px padding each side (18 between titles) | Regular, 20 between | next: Semibold, 9px |
+| Open title | pill radius 13, 25 tall (1px taller than the item), `#000` 8% (dark `#fff` 20%), text unchanged | none | next |
+| Clock | Semibold 13.1 | Regular | next |
+
+## Windows (kit: Windows, Titlebars and Toolbars)
+
+| | Kit | Crestline | Status |
+|---|---|---|---|
+| Corner radius | **16** | 14 | next |
+| Traffic lights | **14px**, centres 23 apart, first centre 16 from the edge, 10 from the top; inactive: `#6c7680` 5% | 12px, 20 apart, 20 in | next |
+| Light colours | close `#fa9891`, minimise `#ffda66`, zoom `#ade392` (soft, with inner shading) | `#ff5f57` / `#febc2e` / `#28c840` | kept: the saturated set reads better on Linux's flat rendering; revisit with real shading |
+| Title bar, no toolbar | 33 tall, title Bold 13 centred | ~30, Semibold | next: 33, Bold |
+| Title bar with toolbar | 52 tall (XL toolbar buttons 36, capsule) or 40 (medium, 24px buttons) | Klassy + app toolbar | kept: toolbars are each app's |
+| Window shadow | 0 36 100 at 40% + 1px edge at 80% (dark: `#1e1e1e`, 1px white 20% inside) | Klassy very large, 160 | done |
+| Sidebar pane | 256 wide, `#fafafa` 80% | KDE's | kept |
+
+## Sidebars (kit: Sidebars/Light/Medium)
+
+| | Kit | Crestline | Status |
+|---|---|---|---|
+| Row height | 32 (medium) | KDE's (~28) | kept |
+| Selection | radius 8, **10px from the sidebar's edge**, `#000` 11% at 50% (dark `#fff` 11% at 50%) | 8px in, Crestline blue | next: 10px; blue kept |
+| Icon / text from the edge | 28 / 52 | KDE's | kept |
+| Section header | Bold 11 `#b2b2b2`, 18 tall | KDE's | kept |
+
+## Alerts (kit: Alerts/Light/Stacked)
+
+| | Kit | Crestline before | After |
+|---|---|---|---|
+| Width | **260** | 280 | 260 |
+| Corner radius | **26** | 16 | 26 |
+| Padding | 16; text inset 22 | 20 | 16 / 22 |
+| Buttons | 228×28 capsule, **6 apart**, **preferred first (top)**, Cancel last; preferred `#0088ff` white Medium 13, others `#000` 7% | 28 capsule, 8 apart, primary last | 6 apart, primary first |
+| Fill | `#fff` 70% + `#bfbfbf` 10% over blur; shadow 0 18 46 at 25% (dark `#1a1a1a`) | window colour 96% | kept |
+| Icon | 72px when shown (hidden in the kit's examples) | 64 | 64 kept |
+
+## Notifications (kit: Notifications/Light/Single, 344×78)
+
+| | Kit | Crestline before | After |
+|---|---|---|---|
+| Corner radius | **20** | Plasma popup (11) | next (popup corners) |
+| App icon | **32px**, 14 from the left, vertically centred | 40, 12 in | 32, 14 |
+| Text | from 58 (12 after the icon); title at 12 from the top, body right below (16px lines) | 12 after a 40px icon | 58 / 12 |
+| Time | 11pt `#737373`, right-aligned 14 in, top row | KDE's age text | done |
+| Shadow | 0 4 16 at 10% | Plasma's | kept |
+
+## Dock (kit: Dock/Light Dock, 1107×58 at 36px icons)
+
+Proportions scaled to Crestline's 52px icons (×1.44).
+
+| | Kit (36px icons) | Scaled | Crestline before | After |
+|---|---|---|---|---|
+| Gap between icons | 9 | 13 | 6 | 13 |
+| Side padding / top-bottom | 8 / 11 | 12 / 16 | 8 / 8 | 12 / 16 |
+| Corner radius | 15 | 22 | 20 | 22 |
+| Running dot | 4px `#707070`, 3 below the icon | 6px, 4 below | 5px | 6 / 4 |
+| Separator | 1px `#404040`, taller than the icon (41 on 36) | 1px, 60 on 52 | 1px | as scaled |
+| Gap to the screen's bottom | 4 | 4 | 8 | 4 |
+| Fill | `#4d4d4d` 30% + `#1a1a1a` 10% + `#fff` 8%, ½px edge at 25% (dark `#454545` 50%) | | glass | kept |
+
+## Controls (kit, regular size)
+
+| Control | Kit | Crestline | Status |
+|---|---|---|---|
+| Push button | 24 tall, radius 6, `#000` 8% (default `#0088ff`), Medium 13 | Klassy, radius 10 | next: radius 8 (Klassy frames) |
+| Toolbar button | 36 (XL) / 24 (medium), capsule, glass | app toolbars | kept |
+| Search field | 24 tall, capsule, white, 1px `#000` 5% outside; glyph at 8 | Klassy | kept |
+| Text field | 24 tall, radius 6, white, 1px `#000` 5% | Klassy | kept |
+| Segmented control | 24 tall, radius 6, `#000` 8%; selected segment `#0088ff` white, 10px side margins | pill, white selected | next: radius 6 |
+| Switch | 54×24 capsule `#0088ff`; knob 32×20 white, 2 in | 28px round button | next |
+| Popover | radius 20, `#fff` 70% + `#bfbfbf` 10%, shadow 0 18 46 at 25% | Plasma popup (11) | next: 20 |
+| Tooltip | 19 tall, Medium 11 `#4c4c4c`, `#e7e7e7` 85%, 6px side padding | Plasma's | kept |
+
+## Colour (kit swatches)
+
+| | Light | Dark |
+|---|---|---|
+| System blue | `#0088ff` | `#0091ff` |
+| Primary label | `#000` 85% | `#fff` |
+| Secondary label | `#000` 50% | `#fff` 55% |
+| Separator | `#3c3c43` 29% | — |
+| Fills, primary → quinary | `#000` 10 / 8 / 5 / 3 / 2% | `#fff` 10 / 8 / 5 / 3 / 2% |
+| Window background | `#fff` | `#1e1e1e` |
+
+Crestline keeps its own accent (`#5B8CFF`, selection `#3468EB`) and night colour: those are the brand,
+and the kit's blue is Apple's.

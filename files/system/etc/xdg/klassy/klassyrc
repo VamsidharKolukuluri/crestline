@@ -37,8 +37,8 @@ ButtonOverrideColorsActiveMaximize={"BackgroundNormal":[40,200,64],"BackgroundHo
 
 [ButtonSizing]
 ButtonCustomCornerRadius=1
-ButtonSpacingLeft=6
-ButtonSpacingRight=6
+ButtonSpacingLeft=7
+ButtonSpacingRight=7
 FullHeightButtonSpacingRight=2
 FullHeightButtonWidthMarginLeft=6
 IntegratedRoundedRectangleBottomPadding=2
@@ -55,21 +55,21 @@ ShadowStrengthInactive=90
 
 [TitleBarSpacing]
 PercentMaximizedTopBottomMargins=100
-TitleBarBottomMargin=5
-TitleBarLeftMargin=14
-TitleBarRightMargin=14
-TitleBarTopMargin=5
+TitleBarBottomMargin=7
+TitleBarLeftMargin=8
+TitleBarRightMargin=8
+TitleBarTopMargin=7
 
 [Windeco]
 BoldButtonIcons=BoldIconsFine
-BoldTitle=false
+BoldTitle=true
 ButtonIconStyle=StyleKite
 ButtonShape=ShapeSmallCircle
 DrawTitleBarSeparator=false
-IconSize=IconVerySmall
+IconSize=IconSmall
 MatchTitleBarToApplicationColor=true
 SystemIconSize=SystemIcon18
-WindowCornerRadius=14
+WindowCornerRadius=16
 
 [WindowOutlineStyle]
 LockWindowOutlineStyleActiveInactive=true
@@ -81,5 +81,5 @@ WindowOutlineStyleInactive=WindowOutlineShadowColor
 # slightly see-through, so KWin's glass effect blurs what's behind them.
 [Style]
 FrameCornerRadius=FCR_Custom
-FrameCustomCornerRadius=10
+FrameCustomCornerRadius=8
 MenuOpacity=82

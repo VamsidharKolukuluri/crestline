@@ -52,17 +52,17 @@ Item {
         }
     }
 
-    // Running indicator.
+    // Running indicator: the kit's 4px dot 3 below a 36px icon, scaled.
     Rectangle {
         visible: item.running
-        width: 5
-        height: 5
-        radius: 2.5
+        width: 6
+        height: 6
+        radius: 3
         color: item.dock.dark ? "#e6ecff" : "#1d2340"
         opacity: 0.8
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.bottom: parent.bottom
-        anchors.bottomMargin: item.dock.bottomGap + 2
+        anchors.bottomMargin: item.dock.bottomGap + item.dock.verticalPadding - 4 - height
     }
 
     // Bounce while the app is starting.

@@ -1,7 +1,9 @@
 # Crestline design spec
 
-The numbers every Crestline surface is checked against. They follow macOS (Tahoe) proportions in
-logical pixels at 100% scale. When a surface disagrees with this file, the surface is wrong.
+The numbers every Crestline surface is checked against, in logical pixels at 100% scale. Since
+16 November 2026 they come from the macOS 27 UI kit, measured symbol by symbol in `KIT-AUDIT.md`
+(which also lists what Crestline keeps different, and why). When a surface disagrees with this
+file, the surface is wrong.
 
 ## Type
 
@@ -28,28 +30,28 @@ corners concentric (a shape inset by *p* inside a corner of radius *R* gets radi
 | Gap between menu titles | 20px (10px padding each side), and from the logo to the app name |
 | Menu bar status icons | 16px glyphs, 10–12px apart (tray, Search, Control Center and the clock alike) |
 | Popup padding (Control Center, calendar, banners, Cmd+Tab) | 12px around the content |
-| Menus (Crestline menu and app menus) | 24px rows; the row under the pointer is a blue pill with white text and icons, 5px from the menu's edge, text 12px inside it; 5px above and below separators |
+| Menus (Crestline menu and app menus) | 24px rows; the row under the pointer is a blue 8px-radius highlight with white text and icons, 5px from the menu's edge, text 30px inside it (macOS reserves a check-mark column); 6px above the first row, 5px below the last; separators 11px tall with a 7% hairline centred, from 16px in to 16px in |
 | Control Center | 8px between groups; platters with 10px padding; toggles 52px tall with a 28px round button |
-| Notification banners | 12px padding; 40px icon at the leading edge, 12px to the text; title, then body 2px below |
-| Traffic lights | 12px buttons, centres 20px apart, the first 20px from the window's left edge |
+| Notification banners | 12px padding; 32px icon 14px from the leading edge, centred on the text, 12px to the text; title, then body 2px below |
+| Traffic lights | 14px buttons, centres 23px apart, the first 16px from the window's left edge; title bar 33px tall with a bold title |
 | Calendar (clock popup) | today a filled accent circle, 80% of the cell's short side, with a white number; the chosen or hovered day a grey circle at 14% / 8%; months and years a pill half the cell's height |
-| Alerts (Shut Down, Restart, Log Out, Empty Trash) | 280px card, 20px padding, 16px corners; 64px icon, bold question 14px below, detail 6px below; 28px pill buttons 8px apart, the default one blue and last; screen dimmed 30% |
-| Sidebars (Files' Places) | rows inset 8px from the sidebar's edges |
+| Alerts (Shut Down, Restart, Log Out, Empty Trash) | 260px card, 16px padding (text inset a further 6), 26px corners; 64px icon, bold question 14px below, detail 6px below; 28px pill buttons 6px apart, the preferred one blue and first, Cancel last; screen dimmed 30% |
+| Sidebars (Files' Places) | rows inset 10px from the sidebar's edges |
 | Files' views | no outline around the current item; the selection shows where you are. A full-width status bar, no hamburger button, Split as an icon |
-| Dock icon spacing | 6px |
-| Dock padding | 8px around the icons |
+| Dock icon spacing | 13px |
+| Dock padding | 12px at the sides, 16px above and below; 4px to the screen's edge |
 
 ## Sizes and radii
 
 | Element | Size | Corner radius |
 |---|---|---|
-| Menu bar | 24px tall, full width, clear: no fill, blur or line (solid while a window is maximised); first item 16px from the left edge | — |
-| Dock | 52px icons at rest, 1.75× magnified | 20px |
+| Menu bar | 24px tall, full width, clear: no fill, blur or line (solid while a window is maximised); first item 16px from the left edge; titles Semibold with 9px padding each side; the open title on a 12px-radius pill (black 8%, white 20% in dark) | — |
+| Dock | 52px icons at rest, 1.75× magnified | 22px |
 | Dock icon shadow | black 28% (dark mode 45%), 2px down, ~6px blur | — |
 | Dock running dot | 4–5px, 2px above the dock's bottom edge | round |
-| Windows | — | 14px (10px when maximised: square) |
-| Menus, popups, tooltips | — | 12px (Plasma popups), 10px (app menus); app menus 82% opaque glass |
-| Buttons, fields, list selections | — | 10px |
+| Windows | — | 16px (10px when maximised: square) |
+| Menus, popups, tooltips | — | 12px (Plasma popups and app menus); app menus 82% opaque glass |
+| Buttons, fields, list selections | — | 8px |
 | Control Center platters and toggles | toggles 52px tall | 10px |
 | Control Center sliders, segmented controls | 24px tall | pill |
 | App icons | rounded square, 56/64 of the canvas | ~23% of the side (13/56) |

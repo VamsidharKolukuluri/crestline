@@ -126,7 +126,18 @@ new = """    // Crestline: Places sidebar rows inset like macOS sidebars' (setVi
         struct ViewportMargins : QAbstractScrollArea {
             using QAbstractScrollArea::setViewportMargins;
         };
-        static_cast<ViewportMargins *>(scrollArea)->setViewportMargins(8, 4, 8, 4);
+        static_cast<ViewportMargins *>(scrollArea)->setViewportMargins(10, 4, 10, 4);
+        // Crestline: the chosen place sits on a quiet grey, not the accent, with its text unchanged,
+        // as the macOS 27 kit draws a sidebar's selected row (black 11%, white 11% in dark).
+        QPalette places = scrollArea->palette();
+        const QColor quiet = _helper->alphaColor(places.color(QPalette::WindowText), 0.11);
+        places.setColor(QPalette::Highlight, quiet);
+#if QT_VERSION >= QT_VERSION_CHECK(6, 6, 0)
+        places.setColor(QPalette::Accent, quiet); // what Klassy fills item-view selections with
+#endif
+        places.setColor(QPalette::HighlightedText, places.color(QPalette::WindowText));
+        scrollArea->setPalette(places);
+        scrollArea->viewport()->setPalette(places);
     }
 
     // force side panels as flat, on option

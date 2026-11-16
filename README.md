@@ -89,6 +89,7 @@ Brand sources (SVG) are in `files/system/usr/share/crestline/branding/`. PNGs ar
 | Path | Purpose |
 |---|---|
 | `recipes/recipe.yml` | What goes into the image |
+| `docs/DESIGN.md`, `docs/KIT-AUDIT.md` | The spacing, size and colour spec every surface is checked against, and the audit against the macOS 27 UI kit it comes from (the kit itself is Apple's and isn't in the repo) |
 | `files/system/` | Copied onto `/` in the image: KDE defaults, global theme, wallpapers, boot splash, icons, dock source |
 | `files/system/usr/src/crestline-dock/` | Crestline Dock source (Qt Quick + LayerShellQt + KDE's task manager) |
 | `files/system/usr/src/crestline-launchpad/` | Crestline Launchpad source (Qt Quick + LayerShellQt + KService/KIO) |

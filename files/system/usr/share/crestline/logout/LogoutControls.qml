@@ -63,7 +63,8 @@ Item {
         }
     }
 
-    // A capsule button; the default one is filled blue, the rest are quiet.
+    // A capsule button; the default one is filled blue, the rest are quiet (the kit's alert buttons:
+    // 28px capsules, Medium text, 7% fill).
     component AlertButton: Rectangle {
         id: button
         property string text
@@ -74,7 +75,7 @@ Item {
         implicitHeight: 28
         radius: height / 2
         color: primary ? Kirigami.Theme.highlightColor
-                       : Qt.alpha(Kirigami.Theme.textColor, mouse.containsMouse ? 0.14 : 0.08)
+                       : Qt.alpha(Kirigami.Theme.textColor, mouse.containsMouse ? 0.12 : 0.07)
         opacity: mouse.pressed ? 0.8 : 1
         activeFocusOnTab: true
 
@@ -92,7 +93,7 @@ Item {
         PlasmaComponents.Label {
             anchors.centerIn: parent
             text: button.text
-            font.weight: button.primary ? Font.DemiBold : Font.Normal
+            font.weight: Font.Medium
             color: button.primary ? Kirigami.Theme.highlightedTextColor : Kirigami.Theme.textColor
         }
         MouseArea {
@@ -110,12 +111,13 @@ Item {
         }
     }
 
+    // The kit's stacked alert: 260 wide, 26px corners, 16px padding, text inset a further 6.
     Kirigami.ShadowedRectangle {
         id: card
         anchors.centerIn: parent
-        width: 280
-        height: column.implicitHeight + 2 * 20
-        radius: 16
+        width: 260
+        height: column.implicitHeight + 2 * 16
+        radius: 26
         color: Qt.alpha(Kirigami.Theme.backgroundColor, 0.96)
         border.width: 1
         border.color: Qt.alpha(darkMode ? "white" : "black", darkMode ? 0.16 : 0.08)
@@ -131,11 +133,12 @@ Item {
         ColumnLayout {
             id: column
             anchors.fill: parent
-            anchors.margins: 20
+            anchors.margins: 16
             spacing: 0
 
             Image {
                 Layout.alignment: Qt.AlignHCenter
+                Layout.topMargin: 4
                 Layout.preferredWidth: 64
                 Layout.preferredHeight: 64
                 source: "file:///usr/share/pixmaps/crestline-logo.svg"
@@ -145,6 +148,8 @@ Item {
 
             PlasmaComponents.Label {
                 Layout.topMargin: 14
+                Layout.leftMargin: 6
+                Layout.rightMargin: 6
                 Layout.fillWidth: true
                 horizontalAlignment: Text.AlignHCenter
                 wrapMode: Text.WordWrap
@@ -171,6 +176,8 @@ Item {
             // What happens if you do nothing; disappears once a key stops the countdown.
             PlasmaComponents.Label {
                 Layout.topMargin: 6
+                Layout.leftMargin: 6
+                Layout.rightMargin: 6
                 Layout.fillWidth: true
                 horizontalAlignment: Text.AlignHCenter
                 wrapMode: Text.WordWrap
@@ -217,6 +224,8 @@ Item {
                 delegate: PlasmaComponents.Label {
                     required property var modelData
                     Layout.topMargin: 6
+                    Layout.leftMargin: 6
+                    Layout.rightMargin: 6
                     Layout.fillWidth: true
                     horizontalAlignment: Text.AlignHCenter
                     wrapMode: Text.WordWrap
@@ -228,39 +237,13 @@ Item {
                 }
             }
 
-            // Buttons stacked full width, as in macOS's compact alerts; the default one last.
+            // Buttons stacked full width, as in the kit's stacked alert: the preferred one first,
+            // the others below it, Cancel last, 6px apart.
             ColumnLayout {
-                Layout.topMargin: 18
+                Layout.topMargin: 14
                 Layout.fillWidth: true
-                spacing: 8
+                spacing: 6
 
-                AlertButton {
-                    text: i18nd("plasma_shell_org.kde.plasma.desktop", "Sleep")
-                    visible: controls.showAllOptions && spdMethods.SuspendState
-                    onClicked: controls.hostRoot.sleepRequested()
-                }
-                AlertButton {
-                    text: i18nd("plasma_shell_org.kde.plasma.desktop", "Restart")
-                    visible: controls.showAllOptions && maysd
-                    onClicked: controls.hostRoot.rebootRequested()
-                }
-                AlertButton {
-                    text: i18nd("plasma_shell_org.kde.plasma.desktop", "Log Out")
-                    visible: controls.showAllOptions && canLogout
-                    onClicked: controls.hostRoot.logoutRequested()
-                }
-                // With updates waiting, the plain action stays available beside "Install Updates and …".
-                AlertButton {
-                    text: controls.isReboot ? i18nd("plasma_shell_org.kde.plasma.desktop", "Restart Without Updates")
-                                            : i18nd("plasma_shell_org.kde.plasma.desktop", "Shut Down Without Updates")
-                    visible: softwareUpdatePending && !controls.showAllOptions && !controls.isLogout
-                    onClicked: controls.isReboot ? controls.hostRoot.rebootRequested() : controls.hostRoot.haltRequested()
-                }
-                AlertButton {
-                    id: cancelButton
-                    text: i18nd("plasma_shell_org.kde.plasma.desktop", "Cancel")
-                    onClicked: controls.hostRoot.cancelRequested()
-                }
                 AlertButton {
                     id: primaryButton
                     primary: true
@@ -281,6 +264,33 @@ Item {
                                                      : i18nd("plasma_shell_org.kde.plasma.desktop", "Shut Down");
                     }
                     onClicked: controls.primaryAction()
+                }
+                AlertButton {
+                    text: i18nd("plasma_shell_org.kde.plasma.desktop", "Restart")
+                    visible: controls.showAllOptions && maysd
+                    onClicked: controls.hostRoot.rebootRequested()
+                }
+                AlertButton {
+                    text: i18nd("plasma_shell_org.kde.plasma.desktop", "Sleep")
+                    visible: controls.showAllOptions && spdMethods.SuspendState
+                    onClicked: controls.hostRoot.sleepRequested()
+                }
+                AlertButton {
+                    text: i18nd("plasma_shell_org.kde.plasma.desktop", "Log Out")
+                    visible: controls.showAllOptions && canLogout
+                    onClicked: controls.hostRoot.logoutRequested()
+                }
+                // With updates waiting, the plain action stays available beside "Install Updates and …".
+                AlertButton {
+                    text: controls.isReboot ? i18nd("plasma_shell_org.kde.plasma.desktop", "Restart Without Updates")
+                                            : i18nd("plasma_shell_org.kde.plasma.desktop", "Shut Down Without Updates")
+                    visible: softwareUpdatePending && !controls.showAllOptions && !controls.isLogout
+                    onClicked: controls.isReboot ? controls.hostRoot.rebootRequested() : controls.hostRoot.haltRequested()
+                }
+                AlertButton {
+                    id: cancelButton
+                    text: i18nd("plasma_shell_org.kde.plasma.desktop", "Cancel")
+                    onClicked: controls.hostRoot.cancelRequested()
                 }
             }
         }

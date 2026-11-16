@@ -59,7 +59,7 @@ RimSpecularBottomRight=true
 # Bright edges on the dock only; on full-screen surfaces (Launchpad) they draw a frame around the screen.
 EdgeLighting=false
 EdgeLightingDock=true
-TopCornerRadius=14
-BottomCornerRadius=14
+TopCornerRadius=16
+BottomCornerRadius=16
 MenuCornerRadius=12
-DockCornerRadius=20
+DockCornerRadius=22

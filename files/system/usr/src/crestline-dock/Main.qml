@@ -12,14 +12,17 @@ Window {
     color: "transparent"
     title: "Crestline Dock"
 
+    // The macOS 27 kit's dock (58 tall at 36px icons: 9 between icons, 8 at the sides, 11 above and
+    // below, 15px corners, 4 from the screen's edge) scaled to 52px icons. See docs/KIT-AUDIT.md.
     readonly property int iconSize: 52
-    readonly property int spacing: 6
-    readonly property int padding: 8
-    readonly property int bottomGap: 8
-    readonly property int radius: 20 // keep equal to DockCornerRadius in kwinrc
+    readonly property int spacing: 13
+    readonly property int padding: 12 // at the sides
+    readonly property int verticalPadding: 16
+    readonly property int bottomGap: 4
+    readonly property int radius: 22 // keep equal to DockCornerRadius in kwinrc
     readonly property real maxZoom: 1.75
     readonly property int tooltipRoom: 40
-    readonly property int exclusiveZone: iconSize + padding * 2 + bottomGap
+    readonly property int exclusiveZone: iconSize + verticalPadding * 2 + bottomGap
     readonly property bool dark: Qt.styleHints.colorScheme === Qt.ColorScheme.Dark
     // Glossy: clear glass with a bright edge, so KWin's refraction shows through. Frosted: milky slab.
     readonly property bool glossy: DockHelper.glassStyle !== "frosted"
@@ -35,7 +38,7 @@ Window {
     }
 
     width: Math.ceil(restRowWidth + iconSize * 3 + padding * 2)
-    height: Math.ceil(iconSize * maxZoom) + padding + bottomGap + tooltipRoom
+    height: Math.ceil(iconSize * maxZoom) + verticalPadding + bottomGap + tooltipRoom
 
     // Magnification for an icon whose resting centre is `centre` (in window coordinates).
     function zoomAt(centre) {
@@ -214,7 +217,7 @@ Window {
             anchors.bottom: parent.bottom
             anchors.bottomMargin: root.bottomGap
             width: row.width + root.padding * 2
-            height: root.iconSize + root.padding * 2
+            height: root.iconSize + root.verticalPadding * 2
             radius: root.radius
             color: root.glossy
                 ? (root.dark ? Qt.rgba(0.08, 0.09, 0.16, 0.16) : Qt.rgba(1, 1, 1, 0.10))
@@ -272,11 +275,12 @@ Window {
                 }
             }
 
+            // The kit's separator stands a little taller than the icons (41 on 36).
             Rectangle {
                 width: root.separatorWidth
-                height: root.iconSize * 0.75
+                height: root.iconSize + 8
                 anchors.bottom: parent.bottom
-                anchors.bottomMargin: root.bottomGap + root.padding + root.iconSize * 0.125
+                anchors.bottomMargin: root.bottomGap + root.verticalPadding - 4
                 color: root.dark ? Qt.rgba(1, 1, 1, 0.22) : Qt.rgba(0, 0, 0, 0.16)
             }
 

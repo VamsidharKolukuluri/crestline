@@ -40,7 +40,7 @@ Window {
         implicitHeight: 28
         radius: height / 2
         color: primary ? Kirigami.Theme.highlightColor
-                       : Qt.alpha(Kirigami.Theme.textColor, mouse.containsMouse ? 0.14 : 0.08)
+                       : Qt.alpha(Kirigami.Theme.textColor, mouse.containsMouse ? 0.12 : 0.07)
         opacity: mouse.pressed ? 0.8 : 1
 
         Text {
@@ -48,7 +48,7 @@ Window {
             text: button.text
             font.family: Kirigami.Theme.defaultFont.family
             font.pointSize: Kirigami.Theme.defaultFont.pointSize
-            font.weight: button.primary ? Font.DemiBold : Font.Normal
+            font.weight: Font.Medium
             color: button.primary ? Kirigami.Theme.highlightedTextColor : Kirigami.Theme.textColor
         }
         MouseArea {
@@ -72,12 +72,13 @@ Window {
         Keys.onReturnPressed: alert.cancel()
         Keys.onEnterPressed: alert.cancel()
 
+        // The kit's stacked alert: 260 wide, 26px corners, 16px padding, text inset a further 6.
         Kirigami.ShadowedRectangle {
             id: card
             anchors.centerIn: parent
-            width: 280
-            height: column.implicitHeight + 2 * 20
-            radius: 16
+            width: 260
+            height: column.implicitHeight + 2 * 16
+            radius: 26
             color: Qt.alpha(Kirigami.Theme.backgroundColor, 0.96)
             border.width: 1
             border.color: Qt.alpha(focusScope.darkMode ? "white" : "black", focusScope.darkMode ? 0.16 : 0.08)
@@ -88,11 +89,12 @@ Window {
             ColumnLayout {
                 id: column
                 anchors.fill: parent
-                anchors.margins: 20
+                anchors.margins: 16
                 spacing: 0
 
                 Kirigami.Icon {
                     Layout.alignment: Qt.AlignHCenter
+                    Layout.topMargin: 4
                     Layout.preferredWidth: 64
                     Layout.preferredHeight: 64
                     source: "user-trash-full"
@@ -100,6 +102,8 @@ Window {
 
                 Text {
                     Layout.topMargin: 14
+                    Layout.leftMargin: 6
+                    Layout.rightMargin: 6
                     Layout.fillWidth: true
                     horizontalAlignment: Text.AlignHCenter
                     wrapMode: Text.WordWrap
@@ -112,6 +116,8 @@ Window {
 
                 Text {
                     Layout.topMargin: 6
+                    Layout.leftMargin: 6
+                    Layout.rightMargin: 6
                     Layout.fillWidth: true
                     horizontalAlignment: Text.AlignHCenter
                     wrapMode: Text.WordWrap
@@ -122,10 +128,11 @@ Window {
                     text: qsTr("You can't undo this action.")
                 }
 
+                // The destructive action above, Cancel (the default) last, 6px apart, as in the kit.
                 ColumnLayout {
-                    Layout.topMargin: 18
+                    Layout.topMargin: 14
                     Layout.fillWidth: true
-                    spacing: 8
+                    spacing: 6
 
                     AlertButton {
                         text: qsTr("Empty Trash")

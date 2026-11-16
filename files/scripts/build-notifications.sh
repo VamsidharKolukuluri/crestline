@@ -19,8 +19,38 @@ if [[ -z "${PLASMA_SOURCE:-}" ]] && ! curl -fsSL --retry 3 --connect-timeout 30 
   rm -rf /usr/share/crestline/notifications
   exit 0
 fi
-tar -xJf "$source_tarball" -C "$workdir" "plasma-workspace-$version/applets/notifications"
+tar -xJf "$source_tarball" -C "$workdir" "plasma-workspace-$version/applets/notifications" \
+  "plasma-workspace-$version/applets/appmenu" "plasma-workspace-$version/libdbusmenuqt"
 applet="$workdir/plasma-workspace-$version/applets/notifications"
+appmenu="$workdir/plasma-workspace-$version/applets/appmenu"
+
+# The menu bar's menu titles are Semibold in the macOS 27 kit (the app name is bolder still, which
+# Crestline's own app-name widget draws). Plasma's app-menu applet sets them in the plain font, and
+# its QML is compiled into the plugin, so it's rebuilt here with the weight changed. Padding and the
+# open-title pill come from the Crestline Plasma style's widgets/menubaritem.svg (install-themes.sh).
+appmenu_sha256=b908642ed13fae5b7f23b05f7e23d5d22d9551f84cf1a948eb6f8f378b79693c # qml/MenuDelegate.qml, 6.8.2
+build_appmenu=1
+if ! echo "$appmenu_sha256  $appmenu/qml/MenuDelegate.qml" | sha256sum --check --status; then
+  echo "WARNING: plasma-workspace $version changed appmenu/qml/MenuDelegate.qml; keeping KDE's menu-bar titles." \
+    "Update the patch and appmenu_sha256 in build-notifications.sh." >&2
+  build_appmenu=0
+else
+  python3 - "$appmenu/qml/MenuDelegate.qml" <<'PY2'
+import sys
+path = sys.argv[1]
+src = open(path).read()
+old = """    contentItem: PC3.Label {
+        text: controlRoot.Kirigami.MnemonicData.richTextLabel
+"""
+new = """    contentItem: PC3.Label {
+        font.weight: Font.DemiBold // Crestline: menu titles are Semibold, as in the macOS 27 kit
+        text: controlRoot.Kirigami.MnemonicData.richTextLabel
+"""
+if src.count(old) != 1:
+    sys.exit("build-notifications.sh: appmenu label anchor not found once")
+open(path, "w").write(src.replace(old, new))
+PY2
+fi
 
 # Crestline's banner layout (files/system/usr/share/crestline/notifications/DelegatePopup.qml)
 # replaces the popup delegate. It was written against this exact upstream file. When a Plasma update
@@ -60,7 +90,8 @@ include(KDECompilerSettings NO_POLICY_SCOPE)
 include(ECMQmlModule)
 include(ECMQtDeclareLoggingCategory)
 find_package(Qt6 REQUIRED COMPONENTS Quick Widgets DBus WaylandClient)
-find_package(KF6 REQUIRED COMPONENTS ConfigWidgets CoreAddons GlobalAccel I18n KIO Notifications Service)
+find_package(KF6 REQUIRED COMPONENTS ConfigWidgets CoreAddons GlobalAccel I18n KIO Notifications Service WindowSystem)
+find_package(LibTaskManager REQUIRED) # the menu-bar titles applet
 find_package(Plasma REQUIRED)
 find_package(PlasmaQuick REQUIRED)
 find_package(LibNotificationManager REQUIRED)
@@ -69,8 +100,22 @@ find_package(Wayland REQUIRED COMPONENTS Client)
 add_definitions(-DQT_NO_URL_CAST_FROM_STRING)
 set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin) # plasma_add_applet builds under it
 add_subdirectory(notifications)
+if(EXISTS ${CMAKE_SOURCE_DIR}/appmenu)
+    # The applet's private D-Bus menu library, as plasma-workspace builds it (static, no tests).
+    include_directories(${CMAKE_SOURCE_DIR}/libdbusmenuqt ${CMAKE_BINARY_DIR}/libdbusmenuqt)
+    add_subdirectory(libdbusmenuqt)
+    add_subdirectory(appmenu)
+endif()
 CMAKE
 mv "$applet" "$workdir/notifications"
+if [[ "$build_appmenu" == 1 ]]; then
+  mv "$appmenu" "$workdir/appmenu"
+  mv "$workdir/plasma-workspace-$version/libdbusmenuqt" "$workdir/libdbusmenuqt"
+  # plasma-workspace's own build gets <ranges> through a precompiled header this wrapper lacks.
+  sed -i '0,/^#include <algorithm>$/s//#include <algorithm>\n#include <ranges>/' "$workdir/appmenu/appmenumodel.cpp"
+  sed -i '/^add_subdirectory(test)$/d' "$workdir/libdbusmenuqt/CMakeLists.txt"
+  sed -i '/^add_test(/,/^)$/d; /^set_tests_properties(/,/^)$/d' "$workdir/appmenu/CMakeLists.txt"
+fi
 
 cmake -S "$workdir" -B "$workdir/build" -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release \
   -DKDE_INSTALL_USE_QT_SYS_PATHS=ON -DBUILD_TESTING=OFF
@@ -78,6 +123,12 @@ cmake --build "$workdir/build" -j"$(nproc)"
 plugin="$(find "$workdir/build" -name 'org.kde.plasma.notifications.so' -print -quit)"
 target="$(rpm -ql plasma-workspace-libs | grep '/plasma/applets/org.kde.plasma.notifications.so$')"
 install -m 755 -s "$plugin" "$target"
+if [[ "$build_appmenu" == 1 ]]; then
+  plugin="$(find "$workdir/build" -name 'org.kde.plasma.appmenu.so' -print -quit)"
+  target="$(rpm -ql plasma-workspace-libs | grep '/plasma/applets/org.kde.plasma.appmenu.so$')"
+  install -m 755 -s "$plugin" "$target"
+  echo "==> Menu-bar titles applet installed"
+fi
 
 if [[ "${KEEP_BUILD_DEPS:-0}" != 1 ]]; then
   # Remove exactly the packages this script added, nothing else.

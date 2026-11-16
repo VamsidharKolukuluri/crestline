@@ -48,12 +48,15 @@ PlasmoidItem {
         }
     }
 
-    // Laid out like a macOS menu: the popup pads its content by 12px, so rows reach back out to sit
-    // 5px from the menu's edge; 24px rows with a rounded highlight, text 12px inside it, and
-    // separators that line up with the text.
+    // Laid out as the macOS 27 UI kit draws a regular menu (docs/KIT-AUDIT.md): the popup pads its
+    // content by 12px, so rows reach back out to sit 5px from the menu's edge; 24px rows with an
+    // 8px-radius highlight; text 30px inside the highlight (macOS reserves a check-mark column there
+    // even when nothing is checkable); 6px above the first row, 5px below the last; separators 11px
+    // tall with a hairline centred in them, running from 16px in to 16px in.
     readonly property int edgeInset: 5
     readonly property int popupPadding: 12
-    readonly property int textInset: 12
+    readonly property int textInset: 30
+    readonly property int contentInset: 16 // separators and trailing controls, from the menu's edge
 
     component Entry: MouseArea {
         id: entry
@@ -68,7 +71,7 @@ PlasmoidItem {
 
         Rectangle {
             anchors.fill: parent
-            radius: height / 2 // a pill, as app menus draw it
+            radius: 8
             color: Kirigami.Theme.highlightColor
             visible: entry.containsMouse
         }
@@ -77,18 +80,23 @@ PlasmoidItem {
             anchors.leftMargin: root.textInset
             anchors.verticalCenter: parent.verticalCenter
             text: entry.text
+            font.weight: Font.Medium
             color: entry.containsMouse ? Kirigami.Theme.highlightedTextColor : Kirigami.Theme.textColor
         }
     }
 
-    component Divider: Rectangle {
+    component Divider: Item {
         Layout.fillWidth: true
-        Layout.leftMargin: root.edgeInset + root.textInset - root.popupPadding
-        Layout.rightMargin: root.edgeInset + root.textInset - root.popupPadding
-        Layout.topMargin: 5
-        Layout.bottomMargin: 5
-        implicitHeight: 1
-        color: Qt.alpha(Kirigami.Theme.textColor, 0.12)
+        Layout.leftMargin: root.contentInset - root.popupPadding
+        Layout.rightMargin: root.contentInset - root.popupPadding
+        implicitHeight: 11
+        Rectangle {
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.verticalCenter: parent.verticalCenter
+            height: 1
+            color: Qt.alpha(Kirigami.Theme.textColor, root.darkMode ? 0.08 : 0.07)
+        }
     }
 
     // Two-way segmented control (Glossy / Frosted), as in Control Center.
@@ -99,9 +107,9 @@ PlasmoidItem {
         signal picked(string value)
 
         implicitWidth: row.implicitWidth + 4
-        implicitHeight: 22
-        radius: height / 2
-        color: Qt.alpha(Kirigami.Theme.textColor, 0.10)
+        implicitHeight: 24
+        radius: 6 // the kit's regular segmented control
+        color: Qt.alpha(Kirigami.Theme.textColor, 0.08)
 
         Row {
             id: row
@@ -114,7 +122,7 @@ PlasmoidItem {
                     readonly property bool selected: modelData.value === segmented.current
                     width: label.implicitWidth + 20
                     height: segmented.height - 4
-                    radius: height / 2
+                    radius: 4 // concentric with the control's 6
                     // The chosen segment is lifted: white in light mode, a lighter grey in dark.
                     color: selected ? (root.darkMode ? Qt.alpha("white", 0.22) : "white") : "transparent"
 
@@ -122,7 +130,8 @@ PlasmoidItem {
                         id: label
                         anchors.centerIn: parent
                         text: parent.modelData.text
-                        font: Kirigami.Theme.smallFont
+                        font.pointSize: Kirigami.Theme.smallFont.pointSize
+                        font.weight: Font.Medium
                     }
                     MouseArea {
                         anchors.fill: parent
@@ -142,7 +151,7 @@ PlasmoidItem {
         Layout.maximumHeight: implicitHeight
 
         Entry {
-            Layout.topMargin: root.edgeInset - root.popupPadding
+            Layout.topMargin: 6 - root.popupPadding
             text: i18n("About This Computer")
             command: "crestline-about"
         }
@@ -160,12 +169,13 @@ PlasmoidItem {
         RowLayout {
             Layout.fillWidth: true
             Layout.leftMargin: root.edgeInset + root.textInset - root.popupPadding
-            Layout.rightMargin: root.edgeInset + 2 - root.popupPadding
+            Layout.rightMargin: root.contentInset - root.popupPadding
             implicitHeight: 28
             spacing: 8
 
             PlasmaComponents.Label {
                 text: i18n("Glass")
+                font.weight: Font.Medium
                 Layout.fillWidth: true
             }
             Segmented {

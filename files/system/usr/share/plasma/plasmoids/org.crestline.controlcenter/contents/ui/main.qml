@@ -250,10 +250,11 @@ PlasmoidItem {
         property string current
         signal picked(string value)
 
+        // The kit's regular segmented control: 24px tall, 6px corners, black 8%.
         implicitWidth: row.implicitWidth + 4
         implicitHeight: 24
-        radius: height / 2
-        color: Qt.alpha(Kirigami.Theme.textColor, 0.10)
+        radius: 6
+        color: Qt.alpha(Kirigami.Theme.textColor, 0.08)
 
         Row {
             id: row
@@ -267,7 +268,7 @@ PlasmoidItem {
                     readonly property bool selected: modelData.value === segmented.current
                     width: label.implicitWidth + 24
                     height: segmented.height - 4
-                    radius: height / 2
+                    radius: 4 // concentric with the control's 6
                     // The chosen segment is lifted: white in light mode, a lighter grey in dark.
                     color: selected ? (root.darkMode ? Qt.alpha("white", 0.22) : "white") : "transparent"
 
@@ -275,7 +276,8 @@ PlasmoidItem {
                         id: label
                         anchors.centerIn: parent
                         text: parent.modelData.text
-                        font: Kirigami.Theme.smallFont
+                        font.pointSize: Kirigami.Theme.smallFont.pointSize
+                        font.weight: Font.Medium
                     }
                     MouseArea {
                         anchors.fill: parent

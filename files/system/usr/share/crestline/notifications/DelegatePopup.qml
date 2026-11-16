@@ -44,18 +44,19 @@ BaseDelegate {
             ? delegateRoot.modelInterface.popupTopPadding : 0
     }
 
-    // The notification's own icon, else its app's.
+    // The notification's own icon, else its app's: 32px, 14 from the banner's edge (the popup pads
+    // 12) and centred on the text, as in the kit's notification.
     Components.Icon {
         id: icon
         Layout.row: 0
         Layout.column: 0
         Layout.rowSpan: 3
-        Layout.alignment: Qt.AlignTop
-        Layout.preferredWidth: 40
-        Layout.preferredHeight: 40
-        implicitWidth: 40
-        implicitHeight: 40
-        roundToIconSize: false // Kirigami would draw it at 32
+        Layout.alignment: Qt.AlignVCenter
+        Layout.leftMargin: 2
+        Layout.preferredWidth: 32
+        Layout.preferredHeight: 32
+        implicitWidth: 32
+        implicitHeight: 32
         modelInterface: delegateRoot.modelInterface
         source: delegateRoot.modelInterface.icon || delegateRoot.modelInterface.applicationIconSource
     }
