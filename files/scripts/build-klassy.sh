@@ -214,4 +214,11 @@ if [[ "${KEEP_BUILD_DEPS:-0}" != 1 ]]; then
   fi
 fi
 
+# Klassy's standalone settings app showed up in Launchpad as "Klassy Settings" on a blank tile. macOS
+# has no such app; its options are still under System Settings > Window Decorations (Configure) and
+# Application Style, and `klassy-settings` still runs from a terminal.
+if [[ -f /usr/share/applications/klassy-settings.desktop ]] && ! grep -q '^NoDisplay=' /usr/share/applications/klassy-settings.desktop; then
+  echo "NoDisplay=true" >> /usr/share/applications/klassy-settings.desktop
+fi
+
 echo "==> Klassy installed"
