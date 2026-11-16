@@ -46,21 +46,102 @@ make_style() { # make_style <WhiteSur variant> <Crestline id>
   local heading="$dst/widgets/plasmoidheading.svgz"
   zcat "$heading" | sed -E 's/(fill:#(000000|ffffff);opacity:)0\.15?"/\10"/' | gzip -9n > "$heading.new"
   mv "$heading.new" "$heading"
-  # Popups (Control Center, calendar, notification banners, the app switcher) get 12px of padding
-  # instead of WhiteSur's 8, like macOS popovers. Each hint's height is its margin (left and right
-  # are rotated). The Crestline menu pulls its rows back out to sit like a macOS menu's.
-  python3 - "$dst/dialogs/background.svgz" <<'PY'
+  # Popups (Control Center, calendar, notification banners, the app switcher) are drawn from
+  # scratch to the macOS 27 kit's popover: 20px corners, 12px of padding, a near-white fill over the
+  # glass (dark: near-black), a hairline edge, and a soft shadow that falls mostly downward
+  # (the kit's 0 18 46 at 25%). WhiteSur's 11px-cornered frame is replaced.
+  python3 - "$dst/dialogs/background.svg" "$2" "$dst/dialogs/background.svgz" <<'PY2'
 import gzip, re, sys
-path = sys.argv[1]
-svg = gzip.open(path, "rt").read()
-for side in ("top", "bottom", "left", "right"):
-    tag = re.search(r'<rect[^>]*id="hint-%s-margin"[^>]*>' % side, svg)
-    if not tag:
-        sys.exit("install-themes.sh: hint-%s-margin not found in %s" % (side, path))
-    svg = svg.replace(tag.group(0), re.sub(r'height="[0-9.]+"', 'height="12"', tag.group(0)))
-with gzip.open(path, "wt") as out:
-    out.write(svg)
-PY
+path, theme, original = sys.argv[1:4]
+dark = theme.endswith("Dark")
+R = 20                 # corner radius
+PAD = 12               # padding hint
+fill, fill_op = ("#1e1e1e", "0.85") if dark else ("#f7f7f7", "0.72")
+edge, edge_op = ("#ffffff", "0.18") if dark else ("#000000", "0.10")
+parts, defs = [], []
+
+def corner_path(name, x, y):
+    # A quarter circle of radius R filling an R×R cell, curved on the outside.
+    return {
+        "topleft":     f"M{x+R},{y} A{R},{R} 0 0 0 {x},{y+R} L{x+R},{y+R} Z",
+        "topright":    f"M{x},{y} A{R},{R} 0 0 1 {x+R},{y+R} L{x},{y+R} Z",
+        "bottomleft":  f"M{x},{y} A{R},{R} 0 0 0 {x+R},{y+R} L{x+R},{y} Z",
+        "bottomright": f"M{x+R},{y} A{R},{R} 0 0 1 {x},{y+R} L{x},{y} Z",
+    }[name]
+
+def corner_edge(name, x, y):
+    # The hairline along the curved side only.
+    return {
+        "topleft":     f"M{x+R},{y+0.5} A{R-0.5},{R-0.5} 0 0 0 {x+0.5},{y+R}",
+        "topright":    f"M{x},{y+0.5} A{R-0.5},{R-0.5} 0 0 1 {x+R-0.5},{y+R}",
+        "bottomleft":  f"M{x+0.5},{y} A{R-0.5},{R-0.5} 0 0 0 {x+R},{y+R-0.5}",
+        "bottomright": f"M{x+R-0.5},{y} A{R-0.5},{R-0.5} 0 0 1 {x},{y+R-0.5}",
+    }[name]
+
+def nine(prefix, ox, oy, painter):
+    cells = {"topleft": (0, 0, R, R), "top": (R, 0, 1, R), "topright": (R + 1, 0, R, R),
+             "left": (0, R, R, 1), "center": (R, R, 1, 1), "right": (R + 1, R, R, 1),
+             "bottomleft": (0, R + 1, R, R), "bottom": (R, R + 1, 1, R), "bottomright": (R + 1, R + 1, R, R)}
+    for name, (cx, cy, w, h) in cells.items():
+        painter(prefix, name, ox + cx, oy + cy, w, h)
+
+def frame_painter(prefix, name, x, y, w, h):
+    pid = f"{prefix}{name}"
+    if name in ("topleft", "topright", "bottomleft", "bottomright"):
+        parts.append(f'<path id="{pid}" d="{corner_path(name, x, y)}" fill="{fill}" fill-opacity="{fill_op}"/>')
+        parts.append(f'<path d="{corner_edge(name, x, y)}" fill="none" stroke="{edge}" stroke-opacity="{edge_op}" stroke-width="1"/>')
+    else:
+        parts.append(f'<rect id="{pid}" x="{x}" y="{y}" width="{w}" height="{h}" fill="{fill}" fill-opacity="{fill_op}"/>')
+        line = {"top": (x, y + 0.5, x + w, y + 0.5), "bottom": (x, y + h - 0.5, x + w, y + h - 0.5),
+                "left": (x + 0.5, y, x + 0.5, y + h), "right": (x + w - 0.5, y, x + w - 0.5, y + h)}.get(name)
+        if line:
+            parts.append(f'<line x1="{line[0]}" y1="{line[1]}" x2="{line[2]}" y2="{line[3]}" stroke="{edge}" stroke-opacity="{edge_op}" stroke-width="1"/>')
+
+def mask_painter(prefix, name, x, y, w, h):
+    pid = f"{prefix}{name}"
+    if name in ("topleft", "topright", "bottomleft", "bottomright"):
+        parts.append(f'<path id="{pid}" d="{corner_path(name, x, y)}" fill="#000"/>')
+    else:
+        parts.append(f'<rect id="{pid}" x="{x}" y="{y}" width="{w}" height="{h}" fill="#000"/>')
+
+# Frame and mask share the corner radius; the mask is what KWin blurs behind.
+nine("", 0, 0, frame_painter)
+nine("mask-", 2 * R + 1 + 10, 0, mask_painter)
+
+# Shadow: WhiteSur's own shadow elements and gradient definitions, which Plasma renders as
+# intended (gradients written here came out as flat bands), stripped of editor attributes. They
+# keep their far-off Inkscape coordinates; only the element ids matter.
+src = gzip.open(original, "rt").read()
+src = re.sub(r'\s(inkscape|sodipodi):[a-zA-Z-]+="[^"]*"', "", src)
+defs_block = re.search(r"<defs\b[^>]*>(.*?)</defs>", src, re.S)
+if not defs_block:
+    sys.exit("install-themes.sh: no <defs> in WhiteSur's dialog background")
+defs.append(defs_block.group(1))
+shadow_parts = re.findall(r'<g\s+id="shadow-(?:top|bottom|left|right|topleft|topright|bottomleft|bottomright)"[^>]*>.*?</g>', src, re.S)
+shadow_parts += re.findall(r'<rect[^>]*id="shadow-center"[^>]*/>', src)
+if len(shadow_parts) != 9:
+    sys.exit("install-themes.sh: expected 9 shadow elements in WhiteSur's dialog background, found %d" % len(shadow_parts))
+sh_hints = re.findall(r'<rect[^>]*id="shadow-hint-[a-z]+-(?:margin|inset)"[^>]*/>', src)
+if len(sh_hints) != 8:
+    sys.exit("install-themes.sh: expected 8 shadow hints in WhiteSur's dialog background, found %d" % len(sh_hints))
+parts.extend(shadow_parts)
+parts.extend(sh_hints)
+
+# Padding and inset hints. Plasma reads a top/bottom hint's height and a left/right hint's width.
+hy = 2 * R + 1 + 10
+def hint(name, x, side, size, colour):
+    w, h = (size, 4) if side in ("left", "right") else (4, size)
+    parts.append(f'<rect id="{name}" x="{x}" y="{hy}" width="{w}" height="{h}" fill="{colour}"/>')
+for i, side in enumerate(("top", "bottom", "left", "right")):
+    hint(f"hint-{side}-margin", i * 50, side, PAD, "#f0f")
+    hint(f"hint-{side}-inset", 200 + i * 10, side, 0.2, "#0ff")
+parts.append(f'<rect id="hint-tile-center" x="300" y="{hy}" width="5" height="5" fill="#f60"/>')
+height = hy + PAD + 10
+svg = (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="520" height="{height}" viewBox="0 0 520 {height}">\n<defs>\n'
+       + "\n".join(defs) + "\n</defs>\n" + "\n".join(parts) + "\n</svg>\n")
+open(path, "w").write(svg)
+PY2
+  rm -f "$dst/dialogs/background.svgz"
   # Every frame element is present (Plasma needs them for sizing) but nothing is painted, and
   # build-glass.sh keeps glass off Plasma's panels. The thick-hint margins set the bar's padding
   # (Panel.qml adds 4px to them).
