@@ -114,7 +114,8 @@ Proportions scaled to Crestline's 52px icons (×1.44).
 | Segmented control | 24 tall, radius 6, `#000` 8%; selected segment `#0088ff` white, 10px side margins | radius 6, 8% fill; the chosen segment lifted white (Control Center's own look) | done |
 | Switch | 54×24 capsule `#0088ff`; knob 32×20 white, 2 in | Control Center's 52px tiles with a round button, as macOS's Control Center modules | kept |
 | Popover | radius 20, `#fff` 70% + `#bfbfbf` 10%, shadow 0 18 46 at 25% | 20, `#f7f7f7` 72% (dark `#1e1e1e` 85%), WhiteSur's shadow | done |
-| Tooltip | 19 tall, Medium 11 `#4c4c4c`, `#e7e7e7` 85%, 6px side padding | Plasma's | kept |
+| Tooltip | 19 tall, Medium 11 `#4c4c4c`, `#e7e7e7` 85% (dark `#262626` 80%, white 15% edge), 6px side padding, square | dock tooltips as the kit; Plasma's elsewhere | done (dock) |
+| Scrollbar | 6px capsule, 3px in, `#000` 50% (dark `#fff` 55%), no arrows | 6px capsule, 3px in, text colour 50% (70% hovered), no arrows | done; Files' own view still tints its slider with the accent (Dolphin, not the style) |
 
 ## Colour (kit swatches)
 

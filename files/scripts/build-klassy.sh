@@ -180,6 +180,24 @@ if src.count(old) != 1:
     sys.exit("build-klassy.sh: delayed menu anchor not found once in breezestyle.cpp; update the patch for this KLASSY_REF")
 src = src.replace(old, new)
 
+# Crestline patch: no tint under the pointer in lists and icon views. macOS (and the kit) highlight
+# nothing on hover there; Klassy drew the accent at 30% with an outline on every row the pointer
+# crossed.
+old = """    const bool mouseOver((state & State_MouseOver) && (!abstractItemView || abstractItemView->selectionMode() != QAbstractItemView::NoSelection));
+    const bool selected(state & State_Selected);
+    const bool enabled(state & State_Enabled);
+    const bool active(state & State_Active);
+"""
+new = """    const bool mouseOver(false); // Crestline: nothing on hover in views, as on macOS
+    Q_UNUSED(abstractItemView)
+    const bool selected(state & State_Selected);
+    const bool enabled(state & State_Enabled);
+    const bool active(state & State_Active);
+"""
+if src.count(old) != 1:
+    sys.exit("build-klassy.sh: item view hover anchor not found once in breezestyle.cpp; update the patch for this KLASSY_REF")
+src = src.replace(old, new)
+
 # Crestline patch: no outline around the current item in Files' views. Finder draws none; the
 # selection shows where you are, and the outline sat on the first folder in every fresh window.
 old = """    // Dolphin uses these

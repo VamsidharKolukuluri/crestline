@@ -83,3 +83,11 @@ WindowOutlineStyleInactive=WindowOutlineShadowColor
 FrameCornerRadius=FCR_Custom
 FrameCustomCornerRadius=8
 MenuOpacity=82
+# Scrollbars as the macOS 27 kit draws them: a 6px capsule with 3px around it, no arrow buttons,
+# black 50% (dark: white 55%), the same thickness whether or not the pointer is over it.
+ScrollBarAddLineButtons=0
+ScrollBarSubLineButtons=0
+ScrollBarSliderThicknessMouseOver=6
+ScrollBarSliderThicknessMouseNotOverPercent=100
+ScrollBarSliderPadding=3
+ScrollBarTopBottomMargins=3

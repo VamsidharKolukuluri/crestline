@@ -37,7 +37,7 @@ corners concentric (a shape inset by *p* inside a corner of radius *R* gets radi
 | Calendar (clock popup) | today a filled accent circle, 80% of the cell's short side, with a white number; the chosen or hovered day a grey circle at 14% / 8%; months and years a pill half the cell's height |
 | Alerts (Shut Down, Restart, Log Out, Empty Trash) | 260px card, 16px padding (text inset a further 6), 26px corners; 64px icon, bold question 14px below, detail 6px below; 28px pill buttons 6px apart, the preferred one blue and first, Cancel last; screen dimmed 30% |
 | Sidebars (Files' Places) | rows inset 10px from the sidebar's edges |
-| Files' views | no outline around the current item; the selection shows where you are. A full-width status bar, no hamburger button, Split as an icon |
+| Files' views | no outline around the current item and nothing under the pointer; the selection shows where you are. A full-width status bar, no hamburger button, Split as an icon |
 | Dock icon spacing | 13px |
 | Dock padding | 12px at the sides, 16px above and below; 4px to the screen's edge |
 
@@ -52,6 +52,7 @@ corners concentric (a shape inset by *p* inside a corner of radius *R* gets radi
 | Windows | — | 16px (10px when maximised: square) |
 | Menus, popups, tooltips | — | 12px (Plasma popups and app menus); app menus 82% opaque glass |
 | Buttons, fields, list selections | — | 8px |
+| Scrollbars | 6px capsule, 3px from the edge, no arrows; text colour at 50% (70% under the pointer) | pill |
 | Control Center platters and toggles | toggles 52px tall | 10px |
 | Control Center sliders, segmented controls | 24px tall | pill |
 | App icons | rounded square, 56/64 of the canvas | ~23% of the side (13/56) |
