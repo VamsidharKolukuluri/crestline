@@ -222,8 +222,9 @@ PY
 # solid accent with white text), no outline or shadow, and nothing on hover. Text fields sit under a
 # 6% hairline (search fields are capsules) and get a 2px accent ring at 50% when focused; group
 # boxes are a 3% platter with 12px corners. Sliders run on a 10% track with a
-# 20×16 white capsule knob, and progress bars in an 8% trough. Klassy drew outlines around all of
-# these and tinted them on hover.
+# 20×16 white capsule knob, and progress bars in an 8% trough. A dialog's tab bar is the kit's
+# segmented control over a 3% platter. Klassy drew outlines around all of these and tinted them on
+# hover.
 python3 - "$workdir/source/kstyle/breezehelper.cpp" "$workdir/source/kstyle/breezestyle.cpp" <<'PY'
 import sys
 helper_path, style_path = sys.argv[1], sys.argv[2]
@@ -674,6 +675,105 @@ bool Style::drawDialComplexControl""", """        const auto shadow(_helper->sha
 //______________________________________________________________
 bool Style::drawDialComplexControl""", "slider handle rect")
 
+# Dialog tab bars (neither closable nor movable, unlike Files' and Terminal's document tabs, which
+# KDE also puts in document mode) as the kit's segmented control: the text colour at 8% with
+# 6px outer corners, the chosen segment solid accent with white text, 1px separators at 10%
+# between the rest, nothing on hover. The tab view below it sits on the kit's 3% platter.
+src = replace_once(src, "#include <QLineEdit>\n", "#include <QLineEdit>\n#include <QTabBar>\n#include <QTabWidget>\n", "tab includes")
+src = replace_once(src, """    // store rect
+    auto rect(option->rect);
+
+    // update mouse over animation state
+    _animations->tabBarEngine().updateState(widget, rect.topLeft(), AnimationHover, hovered && !selected && enabled);
+""", """    // store rect
+    auto rect(option->rect);
+
+    // Crestline: a dialog's tab bar (not closable or movable, as document tabs are) is the macOS 27
+    // kit's segmented control.
+    if (const auto tabBar = qobject_cast<const QTabBar *>(widget); tabBar && !tabBar->tabsClosable() && !tabBar->isMovable() && (north || south)) {
+        const bool single = tabOption->position == QStyleOptionTab::OnlyOneTab;
+        const bool rtl = option->direction == Qt::RightToLeft;
+        const bool first = single || tabOption->position == (rtl ? QStyleOptionTab::End : QStyleOptionTab::Beginning);
+        const bool last = single || tabOption->position == (rtl ? QStyleOptionTab::Beginning : QStyleOptionTab::End);
+        QRectF segment(rect);
+        segment.adjust(0, north ? 0 : Metrics::TabBar_BaseOverlap, 0, north ? -Metrics::TabBar_BaseOverlap : 0);
+
+        painter->setRenderHint(QPainter::Antialiasing, true);
+        painter->setPen(Qt::NoPen);
+        QColor fill = option->palette.color(QPalette::WindowText);
+        fill.setAlphaF(down && !selected ? 0.16 : 0.08);
+        painter->setBrush(fill);
+        painter->drawRoundedRect(segment, 6, 6);
+        // Only the bar's outer ends are rounded: square off the corners between segments.
+        if (!first) {
+            painter->drawRect(QRectF(segment.left(), segment.top(), 6, segment.height()));
+        }
+        if (!last) {
+            painter->drawRect(QRectF(segment.right() - 6, segment.top(), 6, segment.height()));
+        }
+
+        if (selected) {
+            QColor accent = option->palette.color(enabled ? QPalette::Active : QPalette::Disabled, QPalette::Highlight);
+            painter->setBrush(accent);
+            painter->drawRoundedRect(segment, 6, 6);
+        } else if (!first && tabOption->selectedPosition != QStyleOptionTab::PreviousIsSelected) {
+            // A 1px separator on this segment's leading edge (segments paint in order, so the
+            // following one would cover a separator on the trailing edge), on whole pixels.
+            QColor separator = option->palette.color(QPalette::WindowText);
+            separator.setAlphaF(0.10);
+            painter->setRenderHint(QPainter::Antialiasing, false);
+            const int x = rtl ? int(segment.right()) - 1 : int(segment.left());
+            painter->fillRect(QRect(x, int(segment.center().y()) - 7, 1, 14), separator);
+        }
+        return true;
+    }
+
+    // update mouse over animation state
+    _animations->tabBarEngine().updateState(widget, rect.topLeft(), AnimationHover, hovered && !selected && enabled);
+""", "segmented tab shape")
+
+src = replace_once(src, """    auto old = option->state;
+    // clear the State_HasFocus bit
+    const_cast<QStyleOption *>(option)->state &= ~State_HasFocus;
+    ParentStyleClass::drawControl(CE_TabBarTabLabel, option, painter, widget);
+    const_cast<QStyleOption *>(option)->state = old;
+""", """    auto old = option->state;
+    // clear the State_HasFocus bit
+    const_cast<QStyleOption *>(option)->state &= ~State_HasFocus;
+    // Crestline: white text on the chosen segment of a dialog's tab bar
+    const auto segmentedBar = qobject_cast<const QTabBar *>(widget);
+    const auto segmentOption = qstyleoption_cast<const QStyleOptionTab *>(option);
+    if (segmentOption && segmentedBar && !segmentedBar->tabsClosable() && !segmentedBar->isMovable() && (option->state & State_Selected) && (option->state & State_Enabled)) {
+        QStyleOptionTab copy(*segmentOption);
+        copy.palette.setColor(QPalette::WindowText, option->palette.color(QPalette::HighlightedText));
+        ParentStyleClass::drawControl(CE_TabBarTabLabel, &copy, painter, widget);
+    } else {
+        ParentStyleClass::drawControl(CE_TabBarTabLabel, option, painter, widget);
+    }
+    const_cast<QStyleOption *>(option)->state = old;
+""", "segmented tab label")
+
+src = replace_once(src, """    _helper->renderTabWidgetFrame(painter, rect, background, outline, corners);
+
+    return true;
+}
+""", """    // Crestline: a dialog's tab view sits on the kit's 3% platter with 12px corners, under the
+    // segmented control, instead of a frame the chosen tab merges into.
+    if (const auto tabWidget = qobject_cast<const QTabWidget *>(widget); tabWidget && !tabWidget->tabsClosable() && !tabWidget->isMovable()) {
+        QColor platter = palette.color(QPalette::WindowText);
+        platter.setAlphaF(0.03);
+        painter->setRenderHint(QPainter::Antialiasing, true);
+        painter->setPen(Qt::NoPen);
+        painter->setBrush(platter);
+        painter->drawRoundedRect(QRectF(rect), 12, 12);
+        return true;
+    }
+    _helper->renderTabWidgetFrame(painter, rect, background, outline, corners);
+
+    return true;
+}
+""", "tab view platter")
+
 open(style_path, "w").write(src)
 PY
 
@@ -695,7 +795,8 @@ cmake -S "$workdir/source" -B "$workdir/build" \
 # moc file is otherwise reused as up to date) and build once more.
 cmake --build "$workdir/build" -j"$(nproc)" || {
   echo "==> Klassy build failed once; clearing automoc output and retrying" >&2
-  find "$workdir/build" -type d -name '*_autogen' -prune -exec rm -rf {} +
+  # Only automoc's own output directories: the object directories under CMakeFiles share the name.
+  find "$workdir/build" -type d \( -name CMakeFiles -prune \) -o \( -type d -name '*_autogen' -prune -exec rm -rf {} + \)
   cmake --build "$workdir/build" -j"$(nproc)"
 }
 cmake --install "$workdir/build"
