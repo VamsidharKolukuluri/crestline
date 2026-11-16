@@ -60,13 +60,13 @@ fill, fill_op = ("#1e1e1e", "0.85") if dark else ("#f7f7f7", "0.72")
 edge, edge_op = ("#ffffff", "0.18") if dark else ("#000000", "0.10")
 parts, defs = [], []
 
-def corner_path(name, x, y):
-    # A quarter circle of radius R filling an R×R cell, curved on the outside.
+def corner_path(name, x, y, r=R):
+    # A quarter circle of radius r filling an r×r cell, curved on the outside.
     return {
-        "topleft":     f"M{x+R},{y} A{R},{R} 0 0 0 {x},{y+R} L{x+R},{y+R} Z",
-        "topright":    f"M{x},{y} A{R},{R} 0 0 1 {x+R},{y+R} L{x},{y+R} Z",
-        "bottomleft":  f"M{x},{y} A{R},{R} 0 0 0 {x+R},{y+R} L{x+R},{y} Z",
-        "bottomright": f"M{x+R},{y} A{R},{R} 0 0 1 {x},{y+R} L{x},{y} Z",
+        "topleft":     f"M{x+r},{y} A{r},{r} 0 0 0 {x},{y+r} L{x+r},{y+r} Z",
+        "topright":    f"M{x},{y} A{r},{r} 0 0 1 {x+r},{y+r} L{x},{y+r} Z",
+        "bottomleft":  f"M{x},{y} A{r},{r} 0 0 0 {x+r},{y+r} L{x+r},{y} Z",
+        "bottomright": f"M{x+r},{y} A{r},{r} 0 0 1 {x},{y+r} L{x},{y} Z",
     }[name]
 
 def corner_edge(name, x, y):
@@ -98,10 +98,24 @@ def frame_painter(prefix, name, x, y, w, h):
             parts.append(f'<line x1="{line[0]}" y1="{line[1]}" x2="{line[2]}" y2="{line[3]}" stroke="{edge}" stroke-opacity="{edge_op}" stroke-width="1"/>')
 
 def mask_painter(prefix, name, x, y, w, h):
+    # The mask (what KWin blurs and brightens behind) sits 1px inside the frame on every outer
+    # side: the frame's antialiased rim is then over nothing, not over the lightened backdrop,
+    # which showed as a bright crescent at each corner of a dark popup.
     pid = f"{prefix}{name}"
+    inset = 1
     if name in ("topleft", "topright", "bottomleft", "bottomright"):
-        parts.append(f'<path id="{pid}" d="{corner_path(name, x, y)}" fill="#000"/>')
+        ox = x + inset if name in ("topleft", "bottomleft") else x
+        oy = y + inset if name in ("topleft", "topright") else y
+        parts.append(f'<path id="{pid}" d="{corner_path(name, ox, oy, R - inset)}" fill="#000"/>')
     else:
+        if name == "top":
+            y, h = y + inset, h - inset
+        elif name == "bottom":
+            h = h - inset
+        elif name == "left":
+            x, w = x + inset, w - inset
+        elif name == "right":
+            w = w - inset
         parts.append(f'<rect id="{pid}" x="{x}" y="{y}" width="{w}" height="{h}" fill="#000"/>')
 
 # Frame and mask share the corner radius; the mask is what KWin blurs behind.
