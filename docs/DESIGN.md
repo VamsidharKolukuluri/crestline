@@ -36,8 +36,8 @@ corners concentric (a shape inset by *p* inside a corner of radius *R* gets radi
 | Traffic lights | 14px buttons, centres 23px apart, the first 16px from the window's left edge; title bar 33px tall with a bold title |
 | Calendar (clock popup) | today a filled accent circle, 80% of the cell's short side, with a white number; the chosen or hovered day a grey circle at 14% / 8%; months and years a pill half the cell's height |
 | Alerts (Shut Down, Restart, Log Out, Empty Trash) | 260px card, 16px padding (text inset a further 6), 26px corners; 64px icon, bold question 14px below, detail 6px below; 28px pill buttons 6px apart, the preferred one blue and first, Cancel last; screen dimmed 30% |
-| Sidebars (Files' Places) | rows inset 10px from the sidebar's edges |
-| Files' views | no outline around the current item and nothing under the pointer; the selection shows where you are. A full-width status bar, no hamburger button, Split as an icon |
+| Sidebars (Files' Places) | rows inset 10px from the sidebar's edges; Devices in the same blue as the folders (Crestline's own drive, disc and removable icons at every size) |
+| Files' views | no outline around the current item and nothing under the pointer; the selection shows where you are. A full-width status bar with the count and free space as text only (no disk bar, no zoom slider), no hamburger button, Split as an icon |
 | Dock icon spacing | 13px |
 | Dock padding | 12px at the sides, 16px above and below; 4px to the screen's edge |
 
@@ -50,7 +50,7 @@ corners concentric (a shape inset by *p* inside a corner of radius *R* gets radi
 | Dock icon shadow | black 28% (dark mode 45%), 2px down, ~6px blur | — |
 | Dock running dot | 4–5px, 2px above the dock's bottom edge | round |
 | Windows | — | 16px (10px when maximised: square) |
-| Menus, popups | — | 12px (Plasma popups and app menus); app menus 82% opaque glass |
+| Menus, popups | no icons in items; shortcuts at least 32px clear of the label | 12px (Plasma popups and app menus); app menus 82% opaque glass |
 | Tooltips | 19px tall, Medium 11px, 6px side padding; `#e7e7e7` with `#4c4c4c` text (dark `#262626`, white) | square |
 | Buttons, pop-ups | flat fill of the text colour at 8% (16% pressed, 5% disabled), no outline or shadow, nothing on hover; the default button solid accent with white text; a toggle that's on, accent 6% with accent text | 6px |
 | Text fields | Base fill under a 6% hairline; a 2px accent ring at 50% while focused | 6px |
@@ -66,7 +66,7 @@ corners concentric (a shape inset by *p* inside a corner of radius *R* gets radi
 | Launchpad icons | 80px | as app icons |
 | Launchpad search field | 260×32px, white 16% fill (22% focused), white 30% edge | pill |
 | Search panel | 680px wide, 52px field, 40px result rows, 22% down the screen | 20px (as the dock); result rows 12px (concentric: 20 − 8px inset) |
-| Cmd+Tab switcher | 96px icons in 120px cells | highlight 20px |
+| Cmd+Tab switcher | 96px icons in 120px cells; the panel hugs the icons; the label is the app's name (Files, Terminal), from the window class | highlight 20px |
 
 ## Colour
 

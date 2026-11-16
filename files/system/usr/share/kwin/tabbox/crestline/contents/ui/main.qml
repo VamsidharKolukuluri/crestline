@@ -11,6 +11,7 @@ import org.kde.plasma.core as PlasmaCore
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.components as PlasmaComponents3
 import org.kde.kwin as KWin
+import "appnames.js" as AppNames
 
 KWin.TabBoxSwitcher {
     id: tabBox
@@ -23,12 +24,29 @@ KWin.TabBoxSwitcher {
         delegate: SwitcherDialog { }
     }
 
-    // The title without a trailing " — <app name>", as the title bars show it.
-    function shownCaption(caption) {
+    // The app's name, as macOS labels the switcher (Files, Terminal), from the window's class and
+    // the map rename-apps.sh generates; failing that, the title without a trailing " — <app name>",
+    // as the title bars show it.
+    function shownCaption(windowId, caption) {
+        // The window's class, through KWin's scripting API (the switcher's model has no such role).
+        let cls = "";
+        try {
+            const id = String(windowId);
+            const window = KWin.Workspace.windowList().find(w => String(w.internalId) === id);
+            if (window) {
+                cls = String(window.resourceClass ?? "").toLowerCase();
+            }
+        } catch (e) {
+            cls = "";
+        }
+        if (cls && AppNames.names[cls]) {
+            return AppNames.names[cls];
+        }
         const separator = " — ";
         const index = caption.lastIndexOf(separator);
         if (index > 0 && caption.length - index - separator.length <= 40) {
-            return caption.substring(0, index);
+            const app = caption.substring(index + separator.length);
+            return AppNames.names[app.toLowerCase()] ?? app;
         }
         return caption;
     }
@@ -46,7 +64,9 @@ KWin.TabBoxSwitcher {
             spacing: 6
 
             readonly property int maxWidth: tabBox.screenGeometry.width * 0.9
-            width: Math.min(Math.max(icons.contentWidth, 3 * icons.cellWidth), maxWidth)
+            // Hugs the icons, as macOS's does; it used to be at least three cells wide, which left
+            // an empty cell beside two apps.
+            width: Math.min(Math.max(icons.contentWidth, icons.cellWidth), maxWidth)
 
             ListView {
                 id: icons
@@ -72,7 +92,7 @@ KWin.TabBoxSwitcher {
                 delegate: Item {
                     required property int index
                     required property var model
-                    readonly property string caption: tabBox.shownCaption(model.caption)
+                    readonly property string caption: tabBox.shownCaption(model.windowId, model.caption)
 
                     width: icons.cellWidth
                     height: icons.cellWidth

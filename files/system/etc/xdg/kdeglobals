@@ -1,7 +1,8 @@
 [KDE]
 LookAndFeelPackage=org.crestline.desktop
-# macOS buttons carry no icons (the macOS 27 kit's are text only).
+# macOS buttons and menus carry no icons (the macOS 27 kit's are text only).
 ShowIconsOnPushButtons=false
+ShowIconsInMenuItems=false
 # Light/dark pair for Plasma's automatic appearance switching (System Settings > Global Theme).
 DefaultLightLookAndFeel=org.crestline.desktop
 DefaultDarkLookAndFeel=org.crestline.dark.desktop
@@ -11,6 +12,12 @@ DefaultDarkLookAndFeel=org.crestline.dark.desktop
 # The Crestline colour scheme sets the blues itself.
 font=Inter,10
 menuFont=Inter,10,-1,5,500,0,0,0,0,0,0,0,0,0,0,1,Medium
+
+# Window titles in Inter too (the kit's title is Bold 13; Klassy's BoldTitle adds the weight).
+# Without this, title bars fell back to Noto Sans while everything else was Inter.
+[WM]
+activeFont=Inter,10,-1,5,700,0,0,0,0,0,0,0,0,0,0,1,Bold
+inactiveFont=Inter,10,-1,5,700,0,0,0,0,0,0,0,0,0,0,1,Bold
 toolBarFont=Inter,9
 smallestReadableFont=Inter,8
 fixed=JetBrains Mono,10

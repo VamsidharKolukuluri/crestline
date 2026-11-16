@@ -17,7 +17,7 @@ The kit sets everything in SF Pro; Crestline uses Inter (open licence) at the sa
 | Body, menus, buttons | 13pt Regular / Medium (buttons, menu items are Medium) | Inter 10pt (13.3px); menu items and alert buttons Medium | done |
 | Menu bar titles | 13pt Semibold | Semibold | done |
 | Menu bar app name | 13pt Heavy | Bold | kept (Inter has no Heavy; Bold reads the same at 13px) |
-| Window title | 13pt Bold, `#363636`; inactive `#b2b2b2` | Bold | done |
+| Window title | 13pt Bold, `#363636`; inactive `#b2b2b2` | Inter Bold (set for the window manager; it had fallen back to Noto Sans) | done |
 | Alert title / body | 13pt Bold / 13pt Regular `#363636`, 16px line | Bold / Regular | done |
 | Notification title / body | 13pt Bold / Regular `#363636`; time 11pt `#737373` | Bold / Regular | done |
 | Sidebar rows / section header | 13pt Regular / 11pt Bold `#b2b2b2` | Regular / Bold | done |
@@ -29,10 +29,12 @@ The kit sets everything in SF Pro; Crestline uses Inter (open licence) at the sa
 |---|---|---|---|
 | Row height | 24 | 24 | 24 |
 | Highlight | fills the row, **radius 8**, 5px from the menu's edge, `#0069f9` with white text | pill (radius 12), 5px from the edge, Crestline blue | radius 8, Crestline blue |
-| Text from the highlight's edge | 30 (an 11px check column at 5, 8px gap, text at 30) | 12 | 30 |
-| Shortcut from the right edge of the highlight | 11 | — | 11 |
+| Text from the highlight's edge | 30 (an 11px check column at 5, 8px gap, text at 30) | 12 | 30; a bare check mark (no box) in the column when an item is checked |
+| Shortcut from the right edge of the highlight | 11 | 27 (an arrow column in every row) | 11 (the arrow column only on submenu rows) |
 | Top / bottom padding | 6 / 5 | 5 / 5 | 6 / 5 |
 | Separator | 11px tall, 1px line centred, `#000` 7% (dark: `#fff` 8%), spanning from 16px in to 16px in | 1px at 12%, aligned with the text | as the kit |
+| Icons in items | none | none (menus and buttons carry no icons) | done |
+| Label to shortcut | shortcut right-aligned, well clear of the label | at least 32px between them (Klassy: 16) | done |
 | Menu corner radius | 12 | 12 | 12 |
 | Menu fill | `#e6e6e6` 55% over blur (dark `#5a5a5a` 50%); shadow 0 4 24 at 30%; ½px edge at 20% | glass 82% | kept: glass is Crestline's |
 
@@ -121,7 +123,7 @@ Proportions scaled to Crestline's 52px icons (×1.44).
 | Progress bar | 10 tall capsule, `#000` 6% + ½px 7% edge; bar `#0088ff` | 6 tall (Klassy's), 8% trough, accent bar, no outline | done (height kept) |
 | Stepper | 20×24, two 20×12 halves at 8%, 1px `#d9d9d9` between | Klassy's arrows inside the field | kept |
 | Popover | radius 20, `#fff` 70% + `#bfbfbf` 10%, shadow 0 18 46 at 25% | 20, `#f7f7f7` 72% (dark `#1e1e1e` 85%), WhiteSur's shadow | done |
-| Tooltip | 19 tall, Medium 11 `#4c4c4c`, `#e7e7e7` 85% (dark `#262626` 80%, white 15% edge), 6px side padding, square | dock tooltips as the kit; app tooltips `#e7e7e7` with `#4c4c4c` text (dark `#262626`, white) through the colour schemes, Klassy's rounded corners | done |
+| Tooltip | 19 tall, Medium 11 `#4c4c4c`, `#e7e7e7` 85% (dark `#262626` 80%, white 15% edge), 6px side padding, square | dock tooltips as the kit (seen on screen once a dock click gave the VM pointer hover); app tooltips `#e7e7e7` with `#4c4c4c` text (dark `#262626`, white) through the colour schemes, Klassy's rounded corners | done |
 | Scrollbar | 6px capsule, 3px in, `#000` 50% (dark `#fff` 55%), no arrows | 6px capsule, 3px in, text colour 50% (70% hovered), no arrows | done; Files' own view still tints its slider with the accent (Dolphin, not the style) |
 
 ## Colour (kit swatches)

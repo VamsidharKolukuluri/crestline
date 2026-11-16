@@ -216,6 +216,17 @@ if src.count(old) != 1:
 open(path, "w").write(src.replace(old, new))
 PY
 
+# Crestline patch: at least 32px between a menu item's label and its shortcut (Klassy: 16), so
+# shortcuts sit clear of the text as in macOS menus.
+grep -q "MenuItem_AcceleratorSpace = 16;" "$workdir/source/kstyle/breezemetrics.h" \
+  || { echo "build-klassy.sh: MenuItem_AcceleratorSpace anchor not found; update the patch for this KLASSY_REF" >&2; exit 1; }
+sed -i 's/MenuItem_AcceleratorSpace = 16;/MenuItem_AcceleratorSpace = 32; \/\/ Crestline: shortcuts clear of the label, as in macOS/' "$workdir/source/kstyle/breezemetrics.h"
+# Crestline patch: menu text starts 30px inside the row's highlight (the kit reserves the check
+# column in every row), instead of 12.
+grep -q "MenuItem_ExtraLeftMargin = 4;" "$workdir/source/kstyle/breezemetrics.h" \
+  || { echo "build-klassy.sh: MenuItem_ExtraLeftMargin anchor not found; update the patch for this KLASSY_REF" >&2; exit 1; }
+sed -i 's/MenuItem_ExtraLeftMargin = 4;/MenuItem_ExtraLeftMargin = 22; \/\/ Crestline: text 30px inside the highlight, as in the kit/' "$workdir/source/kstyle/breezemetrics.h"
+
 # Crestline patch: form controls as the macOS 27 kit draws them. Checkboxes and radio buttons are
 # 16px, filled with the text colour at 10% when off and solid accent with a white mark when on, no
 # outline. Buttons and pop-ups are a flat 8% fill with 6px corners (16% pressed, the default button
@@ -773,6 +784,59 @@ src = replace_once(src, """    _helper->renderTabWidgetFrame(painter, rect, back
     return true;
 }
 """, "tab view platter")
+
+# App menus laid out as the kit's: text 30px inside the highlight (the check column's width, so
+# every row aligns whether or not the menu has checkable items), shortcuts 11px inside its right
+# edge unless the row opens a submenu, separators 16px in from the menu's edges, and a bare check
+# mark instead of a boxed checkbox.
+src = replace_once(src, """        // add icon width
+        if (iconWidth > 0) {
+            leftColumnWidth += iconWidth + Metrics::MenuItem_ItemSpacing;
+        }
+""", """        // add icon width
+        if (iconWidth > 0) {
+            leftColumnWidth += iconWidth + Metrics::MenuItem_ItemSpacing;
+        } else {
+            leftColumnWidth += Metrics::MenuItem_ExtraLeftMargin; // Crestline: the drawing adds it; the size must too
+        }
+""", "menu left column size")
+src = replace_once(src, """        const int rightColumnWidth = Metrics::MenuButton_IndicatorWidth + Metrics::MenuItem_ItemSpacing;
+""", """        // Crestline: only a submenu row needs the arrow column; the rest end 11px inside the highlight
+        const int rightColumnWidth = menuItemOption->menuItemType == QStyleOptionMenuItem::SubMenu ? Metrics::MenuButton_IndicatorWidth + Metrics::MenuItem_ItemSpacing : 11;
+""", "menu right column size")
+src = replace_once(src, """    contentsRect.setRight(arrowRect.left() - Metrics::MenuItem_ItemSpacing - 1);
+""", """    if (menuItemOption->menuItemType == QStyleOptionMenuItem::SubMenu) {
+        contentsRect.setRight(arrowRect.left() - Metrics::MenuItem_ItemSpacing - 1);
+    } else {
+        contentsRect.setRight(contentsRect.right() - 11); // Crestline: the kit's shortcut ends 11px inside the highlight
+    }
+""", "menu shortcut edge")
+src = replace_once(src, """    // deal with separators
+    if (menuItemOption->menuItemType == QStyleOptionMenuItem::Separator) {
+        auto contentsRect = rect.adjusted(Metrics::MenuItem_MarginWidth, 0, -Metrics::MenuItem_MarginWidth, 0);
+""", """    // deal with separators
+    if (menuItemOption->menuItemType == QStyleOptionMenuItem::Separator) {
+        auto contentsRect = rect.adjusted(12, 0, -12, 0); // Crestline: the kit's separator runs from 16px in (the menu's own margin is 4)
+""", "menu separator inset")
+src = replace_once(src, """        CheckBoxState state(menuItemOption->checked ? CheckOn : CheckOff);
+        _helper->renderCheckBoxBackground(painter, checkBoxRect, palette, state, false, sunken);
+        _helper->renderCheckBox(painter, checkBoxRect, palette, selected, state, state, false, sunken);
+""", """        CheckBoxState state(menuItemOption->checked ? CheckOn : CheckOff);
+        // Crestline: a bare check mark in the text colour (white on the highlighted row), as in
+        // macOS menus; no box behind it.
+        QPalette mark(palette);
+        mark.setColor(QPalette::HighlightedText, palette.color(selected ? QPalette::HighlightedText : QPalette::WindowText));
+        _helper->renderCheckBox(painter, checkBoxRect, mark, selected, state, state, false, sunken);
+""", "menu check mark")
+src = replace_once(src, """        const bool active(menuItemOption->checked);
+        _helper->renderRadioButtonBackground(painter, checkBoxRect, palette, active ? RadioOn : RadioOff, false, sunken);
+        _helper->renderRadioButton(painter, checkBoxRect, palette, selected, active ? RadioOn : RadioOff, false, sunken);
+""", """        const bool active(menuItemOption->checked);
+        // Crestline: a bare dot in the text colour, as above; no circle behind it.
+        QPalette mark(palette);
+        mark.setColor(QPalette::HighlightedText, palette.color(selected ? QPalette::HighlightedText : QPalette::WindowText));
+        _helper->renderRadioButton(painter, checkBoxRect, mark, selected, active ? RadioOn : RadioOff, false, sunken);
+""", "menu radio mark")
 
 open(style_path, "w").write(src)
 PY

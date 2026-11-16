@@ -6,7 +6,7 @@ Example=crestline-files
 # Lets Plasma recolour symbolic icons (tray, menus) to the colour scheme, including inherited ones.
 FollowsColorScheme=true
 KDE-Extensions=.svg
-Directories=apps/scalable,places/scalable
+Directories=apps/scalable,places/scalable,devices/scalable
 
 # Hand-made icons, plus app tiles generated at build time (files/scripts/generate-app-tiles.py).
 [apps/scalable]
@@ -23,3 +23,12 @@ MinSize=32
 MaxSize=512
 Type=Scalable
 Context=Places
+
+# Drives, removable media and discs at every size, in the folders' blue, so the Files sidebar's
+# Devices match its Places (Breeze's small device icons are monochrome line drawings).
+[devices/scalable]
+Size=64
+MinSize=16
+MaxSize=512
+Type=Scalable
+Context=Devices

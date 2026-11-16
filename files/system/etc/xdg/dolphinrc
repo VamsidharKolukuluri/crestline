@@ -1,7 +1,8 @@
 # Files (Dolphin) defaults for Crestline. Users' ~/.config/dolphinrc overrides these.
 # A full-width status bar like Finder's ("10 folders" and the free space along the bottom) instead
-# of Dolphin's small floating box in the corner, and no zoom slider in it. No little selection-toggle
-# square over the icon under the pointer either; Finder has none, and clicking selects anyway.
+# of Dolphin's small floating box in the corner, and no zoom slider in it (the free-space gauge has no
+# setting in this Dolphin). No little selection-toggle square over the icon under the pointer either;
+# Finder has none, and clicking selects anyway.
 [General]
 ShowStatusBar=FullWidth
 ShowZoomSlider=false
