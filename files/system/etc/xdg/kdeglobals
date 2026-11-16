@@ -1,5 +1,7 @@
 [KDE]
 LookAndFeelPackage=org.crestline.desktop
+# macOS buttons carry no icons (the macOS 27 kit's are text only).
+ShowIconsOnPushButtons=false
 # Light/dark pair for Plasma's automatic appearance switching (System Settings > Global Theme).
 DefaultLightLookAndFeel=org.crestline.desktop
 DefaultDarkLookAndFeel=org.crestline.dark.desktop

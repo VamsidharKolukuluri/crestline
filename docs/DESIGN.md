@@ -50,8 +50,14 @@ corners concentric (a shape inset by *p* inside a corner of radius *R* gets radi
 | Dock icon shadow | black 28% (dark mode 45%), 2px down, ~6px blur | — |
 | Dock running dot | 4–5px, 2px above the dock's bottom edge | round |
 | Windows | — | 16px (10px when maximised: square) |
-| Menus, popups, tooltips | — | 12px (Plasma popups and app menus); app menus 82% opaque glass |
-| Buttons, fields, list selections | — | 8px |
+| Menus, popups | — | 12px (Plasma popups and app menus); app menus 82% opaque glass |
+| Tooltips | 19px tall, Medium 11px, 6px side padding; `#e7e7e7` with `#4c4c4c` text (dark `#262626`, white) | square |
+| Buttons, pop-ups | flat fill of the text colour at 8% (16% pressed, 5% disabled), no outline or shadow, nothing on hover; the default button solid accent with white text; a toggle that's on, accent 6% with accent text | 6px |
+| Text fields | Base fill under a 6% hairline; a 2px accent ring at 50% while focused | 6px |
+| Checkboxes, radio buttons | 16px; text colour at 10% when off (16% pressed), solid accent with a white mark when on; no outline, nothing on hover | 5.5px / round |
+| Sliders | 6px track at 10% (accent for the filled part); 20×16 white capsule knob (`#dedede` in dark) with a soft shadow, no outline | pill |
+| Progress bars | 6px, 8% trough, accent bar | pill |
+| List selections | — | 8px |
 | Scrollbars | 6px capsule, 3px from the edge, no arrows; text colour at 50% (70% under the pointer) | pill |
 | Control Center platters and toggles | toggles 52px tall | 10px |
 | Control Center sliders, segmented controls | 24px tall | pill |

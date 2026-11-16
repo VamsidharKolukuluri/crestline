@@ -216,6 +216,437 @@ if src.count(old) != 1:
 open(path, "w").write(src.replace(old, new))
 PY
 
+# Crestline patch: form controls as the macOS 27 kit draws them. Checkboxes and radio buttons are
+# 16px, filled with the text colour at 10% when off and solid accent with a white mark when on, no
+# outline. Buttons and pop-ups are a flat 8% fill with 6px corners (16% pressed, the default button
+# solid accent with white text), no outline or shadow, and nothing on hover. Text fields sit under a
+# 6% hairline and get a 2px accent ring at 50% when focused. Sliders run on a 10% track with a
+# 20×16 white capsule knob, and progress bars in an 8% trough. Klassy drew outlines around all of
+# these and tinted them on hover.
+python3 - "$workdir/source/kstyle/breezehelper.cpp" "$workdir/source/kstyle/breezestyle.cpp" <<'PY'
+import sys
+helper_path, style_path = sys.argv[1], sys.argv[2]
+
+
+def replace_once(src, old, new, what):
+    if src.count(old) != 1:
+        sys.exit(f"build-klassy.sh: {what} anchor not found once; update the patch for this KLASSY_REF")
+    return src.replace(old, new)
+
+
+def replace_span(src, start, end, new, what):
+    # Replaces from the (unique) start marker through the first end marker after it.
+    if src.count(start) != 1:
+        sys.exit(f"build-klassy.sh: {what} start anchor not found once; update the patch for this KLASSY_REF")
+    i = src.index(start)
+    j = src.find(end, i)
+    if j < 0:
+        sys.exit(f"build-klassy.sh: {what} end anchor not found; update the patch for this KLASSY_REF")
+    return src[:i] + new + src[j + len(end):]
+
+
+# ---------------------------------------------------------------- breezehelper.cpp
+src = open(helper_path).read()
+
+# Checkbox: the kit's 16px square with 5.5px corners, the text colour at 10% when off (16% while
+# pressed), solid accent when on, no outline and nothing on hover.
+src = replace_span(src, """    // copy rect
+    QRectF frameRect(rect);
+    frameRect.adjust(2, 2, -2, -2);
+    frameRect = strokedRect(frameRect);
+
+    auto transparent = neutalHighlight ? neutralText(palette) : palette.highlight().color();
+""", """    painter->drawRoundedRect(frameRect, radius, radius);
+}
+""", """    // Crestline: the macOS 27 kit's checkbox, a 16px square with 5.5px corners filled with the
+    // text colour at 10% when off (16% while pressed) and solid accent when on; no outline.
+    QRectF frameRect(rect);
+    frameRect.adjust(2, 2, -2, -2);
+    const qreal radius = 5.5;
+
+    QColor off = palette.text().color();
+    off.setAlphaF(sunken ? 0.16 : 0.10);
+    QColor on = neutalHighlight ? neutralText(palette) : palette.highlight().color();
+    if (sunken) {
+        on = on.darker(radioCheckSunkenDarkeningFactor);
+    }
+
+    painter->setPen(Qt::NoPen);
+    painter->setBrush(off);
+    painter->drawRoundedRect(frameRect, radius, radius);
+
+    if (state == CheckOff) {
+        return;
+    }
+
+    painter->setBrush(on);
+    if (state == CheckAnimated) {
+        painter->setOpacity(animation);
+    }
+    painter->drawRoundedRect(frameRect, radius, radius);
+}
+""", "checkbox background")
+
+src = replace_once(src, """    if (mouseOver) {
+        painter->save();
+
+        if (hoverAnimation != AnimationData::OpacityInvalid) {
+            painter->setOpacity(hoverAnimation);
+        }
+
+        painter->setPen(QPen(neutalHighlight ? neutralText(palette).lighter() : focusColor(palette), PenWidth::Frame));
+        painter->setBrush(Qt::NoBrush);
+
+        painter->drawRoundedRect(frameRect.adjusted(0.5, 0.5, -0.5, -0.5), Metrics::CheckBox_Radius, Metrics::CheckBox_Radius);
+
+        painter->restore();
+    }
+""", """    // Crestline: no ring on hover; the kit's checkbox has no hover state.
+    Q_UNUSED(mouseOver)
+    Q_UNUSED(hoverAnimation)
+    Q_UNUSED(neutalHighlight)
+""", "checkbox hover")
+# A taller check, nearer the kit's 9×9 mark, on the smaller square.
+src = replace_once(src, "    leftPoint.setX(frameRect.left() + 4);\n", "    leftPoint.setX(frameRect.left() + 3.5); // Crestline: the kit's 9px check\n", "check left")
+src = replace_once(src, "    bottomPoint.setY(frameRect.bottom() - 5);\n", "    bottomPoint.setY(frameRect.bottom() - 4.5);\n", "check bottom")
+src = replace_once(src, "    rightPoint.setY(frameRect.top() + 5.5);\n", "    rightPoint.setY(frameRect.top() + 4.5);\n", "check right")
+src = replace_once(src, "    auto checkPen = QPen(palette.text(), PenWidth::Frame * 2);\n",
+                   "    auto checkPen = QPen(palette.highlightedText(), PenWidth::Frame * 2); // Crestline: white on the accent\n",
+                   "check mark colour")
+src = replace_once(src, """    case CheckPartial:
+        painter->setBrush(palette.text());
+        painter->drawRect(leftDot);
+""", """    case CheckPartial:
+        painter->setBrush(palette.highlightedText()); // Crestline: white on the accent
+        painter->drawRect(leftDot);
+""", "check partial colour")
+
+# Radio button: the same fills on a 16px circle, with the kit's 5px white dot when on.
+src = replace_span(src, """    // copy rect
+    QRectF frameRect(rect);
+    frameRect.adjust(2, 2, -2, -2);
+    frameRect.adjust(0.5, 0.5, -0.5, -0.5);
+
+    auto transparent = neutalHighlight ? neutralText(palette) : palette.highlight().color();
+""", """    painter->drawEllipse(frameRect);
+}
+""", """    // Crestline: the macOS 27 kit's radio button, a 16px circle filled with the text colour at 10%
+    // when off (16% while pressed) and solid accent when on; no outline.
+    QRectF frameRect(rect);
+    frameRect.adjust(2, 2, -2, -2);
+
+    QColor off = palette.text().color();
+    off.setAlphaF(sunken ? 0.16 : 0.10);
+    QColor on = neutalHighlight ? neutralText(palette) : palette.highlight().color();
+    if (sunken) {
+        on = on.darker(radioCheckSunkenDarkeningFactor);
+    }
+
+    painter->setPen(Qt::NoPen);
+    painter->setBrush(off);
+    painter->drawEllipse(frameRect);
+
+    if (state == RadioOff) {
+        return;
+    }
+
+    painter->setBrush(on);
+    if (state == RadioAnimated) {
+        painter->setOpacity(animation);
+    }
+    painter->drawEllipse(frameRect);
+}
+""", "radio background")
+
+src = replace_once(src, """    if (mouseOver) {
+        painter->save();
+
+        if (animationHover != AnimationData::OpacityInvalid) {
+            painter->setOpacity(animationHover);
+        }
+
+        painter->setPen(QPen(neutralHighlight ? neutralText(palette).lighter() : focusColor(palette), PenWidth::Frame));
+        painter->setBrush(Qt::NoBrush);
+
+        const QRectF contentRect(frameRect.adjusted(1, 1, -1, -1).adjusted(0.5, 0.5, -0.5, -0.5));
+        painter->drawEllipse(contentRect);
+
+        painter->restore();
+    }
+
+    painter->setBrush(palette.text());
+    painter->setPen(Qt::NoPen);
+
+    const int radius = (std::min(frameRect.width(), frameRect.height()) - 12) / 2;
+""", """    // Crestline: no ring on hover, and the kit's 5px white dot when on.
+    Q_UNUSED(mouseOver)
+    Q_UNUSED(animationHover)
+    Q_UNUSED(neutralHighlight)
+    painter->setRenderHint(QPainter::Antialiasing, true);
+    painter->setBrush(palette.highlightedText());
+    painter->setPen(Qt::NoPen);
+
+    const qreal radius = 2.5;
+""", "radio mark")
+
+# Slider track: a flat capsule, no outline (the caller passes the kit's 10% for the unfilled part
+# and the accent for the filled part).
+src = replace_once(src, """        radius = 0.5 * Metrics::Slider_GrooveThickness;
+    }
+
+    // content
+    // content
+    if (fg.isValid()) {
+        painter->setPen(QPen(transparentize(fg, frameIntensityBias()), PenWidth::Frame));
+        painter->setBrush(KColorUtils::overlayColors(bg, alphaColor(fg, 0.7)));
+        painter->drawRoundedRect(baseRect, radius, radius);
+    }
+""", """        radius = 0.5 * Metrics::Slider_GrooveThickness;
+    }
+
+    // content (Crestline: the kit's track is a flat capsule with no outline)
+    Q_UNUSED(bg)
+    if (fg.isValid()) {
+        painter->setPen(Qt::NoPen);
+        painter->setBrush(fg);
+        painter->drawRoundedRect(baseRect, radius, radius);
+    }
+""", "slider groove")
+
+# Progress bar: a flat capsule too (the caller passes the kit's 8% for the trough, accent for the bar).
+src = replace_once(src, """        radius = 0.5 * Metrics::ProgressBar_Thickness;
+    }
+
+    // content
+    if (fg.isValid()) {
+        painter->setPen(QPen(transparentize(fg, frameIntensityBias()), PenWidth::Frame));
+        painter->setBrush(KColorUtils::overlayColors(bg, alphaColor(fg, 0.7)));
+        painter->drawRoundedRect(baseRect, radius, radius);
+    }
+""", """        radius = 0.5 * Metrics::ProgressBar_Thickness;
+    }
+
+    // content (Crestline: the kit's bar is a flat capsule with no outline)
+    Q_UNUSED(bg)
+    if (fg.isValid()) {
+        painter->setPen(Qt::NoPen);
+        painter->setBrush(fg);
+        painter->drawRoundedRect(baseRect, radius, radius);
+    }
+""", "progress bar groove")
+
+# Slider knob: the kit's white capsule (light grey in dark) with a soft shadow and no outline.
+src = replace_span(src, """    // copy rect
+    QRectF frameRect(rect);
+    if (Metrics::Frame_FrameRadius >= 0.4) {
+        frameRect.adjust(1, 1, -1, -1);
+    }
+    // shadow
+    if (!sunken) {
+        renderEllipseShadow(painter, frameRect, shadow);
+    }
+""", """    // render
+    painter->drawEllipse(frameRect);
+}
+""", """    // Crestline: the macOS 27 kit's knob, a white capsule (#dedede in dark) under a soft shadow,
+    // with no outline. The caller trims the 20px control square to 20×16 across the track.
+    Q_UNUSED(outline)
+    Q_UNUSED(sunken)
+    const QRectF frameRect(rect);
+    const qreal radius = std::min(frameRect.width(), frameRect.height()) / 2;
+    const QColor knob = color.lightnessF() < 0.5 ? QColor(0xde, 0xde, 0xde) : QColor(Qt::white);
+
+    renderRoundedRectShadow(painter, frameRect, shadow, radius);
+    painter->setPen(Qt::NoPen);
+    painter->setBrush(knob);
+    painter->drawRoundedRect(frameRect.adjusted(0.5, 0.5, -0.5, -0.5), radius - 0.5, radius - 0.5);
+}
+""", "slider handle")
+
+# Push buttons, pop-ups and tool buttons: a flat fill of the text colour at 8% (16% while pressed,
+# 5% disabled), no outline and no shadow, 6px corners; the default button solid accent; a toggle
+# that's on, accent at 6%. Nothing changes on hover, as in the kit; keyboard focus draws a ring.
+src = replace_span(src, """    QRectF shadowedRect = this->shadowedRect(rect);
+    QRectF frameRect = strokedRect(shadowedRect);
+    // setting color group to work around KColorScheme feature
+""", """    const qreal radius = roundButton ? roundRadius : frameRadius(PenWidth::Frame);
+    painter->drawRoundedRect(frameRect, radius, radius);
+}
+""", """    // Crestline: the macOS 27 kit's buttons. A flat fill of the text colour at 8% (16% while
+    // pressed, 5% disabled), no outline and no shadow, 6px corners. The default button is solid
+    // accent (its label turns white), a toggle that's on is accent at 6% (its label turns accent).
+    // Nothing changes on hover, as in the kit; keyboard focus draws an accent ring.
+    Q_UNUSED(penAnimation)
+    const QRectF frameRect = this->shadowedRect(rect);
+    const QColor highlightColor = palette.color(!enabled ? QPalette::Disabled : QPalette::Active, QPalette::Highlight);
+    const QColor accent = hasNeutralHighlight ? neutralText(palette) : highlightColor;
+    const QColor ink = palette.color(flat ? QPalette::WindowText : QPalette::ButtonText);
+    const auto tint = [](QColor c, qreal alpha) {
+        c.setAlphaF(alpha);
+        return c;
+    };
+
+    QColor bg;
+    if (flat) {
+        if (down && enabled) {
+            bg = tint(ink, 0.16);
+        } else if (checked) {
+            bg = tint(ink, 0.12);
+        } else if (hovered && enabled) {
+            bg = tint(ink, 0.08);
+        } else {
+            bg = Qt::transparent;
+        }
+    } else if (isActiveWindow && defaultButton && enabled && !checked) {
+        bg = down ? accent.darker(110) : accent;
+    } else if (checked) {
+        bg = tint(accent, down && enabled ? 0.12 : 0.06);
+    } else if (!enabled) {
+        bg = tint(ink, 0.05);
+    } else {
+        bg = tint(ink, down ? 0.16 : 0.08);
+    }
+    if (bgAnimation != AnimationData::OpacityInvalid && enabled && !(flat || checked || defaultButton)) {
+        bg = KColorUtils::mix(tint(ink, 0.08), tint(ink, 0.16), bgAnimation);
+    }
+
+    const qreal roundRadius = std::max(rect.width(), rect.height()) / 2;
+    const qreal radius = roundButton ? roundRadius : std::min<qreal>(frameRadius(PenWidth::NoPen), 6.0);
+    painter->setRenderHint(QPainter::Antialiasing, true);
+    painter->setPen(Qt::NoPen);
+    painter->setBrush(bg);
+    painter->drawRoundedRect(frameRect, radius, radius);
+
+    if (visualFocus && enabled) {
+        painter->setBrush(Qt::NoBrush);
+        painter->setPen(QPen(tint(accent, 0.5), 2));
+        painter->drawRoundedRect(frameRect.adjusted(1, 1, -1, -1), std::max(radius - 1, 0.0), std::max(radius - 1, 0.0));
+    }
+}
+""", "button frame")
+
+open(helper_path, "w").write(src)
+
+# ---------------------------------------------------------------- breezestyle.cpp
+src = open(style_path).read()
+
+# The default button's label is white on the accent; a toggle that's on has accent text.
+src = replace_once(src, """    } else if (hasFocus) {
+        textRole = QPalette::ButtonText;
+    } else {
+        textRole = QPalette::ButtonText;
+    }
+
+    // menu arrow
+    if (buttonOption->features & QStyleOptionButton::HasMenu) {
+""", """    } else if (state & State_On) {
+        textRole = QPalette::Highlight; // Crestline: accent text on a toggle that's on, as in the kit
+    } else if ((buttonOption->features & QStyleOptionButton::DefaultButton) && enabled && (widget ? widget->isActiveWindow() : true)) {
+        textRole = QPalette::HighlightedText; // Crestline: white on the solid-accent default button
+    } else {
+        textRole = QPalette::ButtonText;
+    }
+
+    // menu arrow
+    if (buttonOption->features & QStyleOptionButton::HasMenu) {
+""", "button label")
+
+# Text fields (also spin boxes and editable pop-ups): Base under a hairline of the text colour at
+# 6%, 6px corners, nothing on hover, and a 2px accent ring at 50% while focused.
+src = replace_span(src, """    // make sure there is enough room to render frame
+    if (rect.height() < 2 * Metrics::LineEdit_FrameWidth + option->fontMetrics.height()) {
+""", """        _helper->renderFrame(painter, rect, background, outline);
+    }
+
+    return true;
+}
+""", """    // make sure there is enough room to render frame
+    if (rect.height() < 2 * Metrics::LineEdit_FrameWidth + option->fontMetrics.height()) {
+        const auto &background = palette.color(QPalette::Base);
+
+        painter->setPen(Qt::NoPen);
+        painter->setBrush(background);
+        painter->drawRect(rect);
+        return true;
+
+    } else {
+        // Crestline: the macOS 27 kit's text field. Base under a hairline of the text colour at 6%,
+        // 6px corners, nothing on hover, and a 2px accent ring at 50% while focused.
+        const State &state(option->state);
+        const bool enabled(state & State_Enabled);
+        const bool hasFocus(enabled && (state & State_HasFocus));
+
+        _animations->inputWidgetEngine().updateState(widget, AnimationFocus, hasFocus);
+        const AnimationMode mode(_animations->inputWidgetEngine().frameAnimationMode(widget));
+        const qreal opacity(_animations->inputWidgetEngine().frameOpacity(widget));
+
+        const auto &background = palette.color(QPalette::Base);
+        const QColor accent = hasHighlightNeutral(widget, option, false, hasFocus) ? _helper->neutralText(palette) : palette.color(QPalette::Highlight);
+        QColor hairline = palette.color(QPalette::Text);
+        hairline.setAlphaF(0.06);
+
+        painter->setRenderHint(QPainter::Antialiasing, true);
+        painter->setPen(QPen(hairline, 1));
+        painter->setBrush(background);
+        painter->drawRoundedRect(QRectF(rect).adjusted(1.5, 1.5, -1.5, -1.5), 5.5, 5.5);
+
+        const qreal ring = mode == AnimationFocus ? opacity : (hasFocus ? 1.0 : 0.0);
+        if (ring > 0) {
+            QColor ringColor = accent;
+            ringColor.setAlphaF(0.5 * ring);
+            painter->setBrush(Qt::NoBrush);
+            painter->setPen(QPen(ringColor, 2));
+            painter->drawRoundedRect(QRectF(rect).adjusted(1, 1, -1, -1), 6, 6);
+        }
+    }
+
+    return true;
+}
+""", "line edit frame")
+
+# Progress bar trough: the kit's 6% fill under a 7% hairline, as one 8% tint.
+src = replace_once(src, """    const auto color(_helper->alphaColor(palette.color(QPalette::WindowText), 0.2));
+    _helper->renderProgressBarGroove(painter, option->rect, color, palette.color(QPalette::Window));
+""", """    const auto color(_helper->alphaColor(palette.color(QPalette::WindowText), 0.08)); // Crestline: the kit's trough
+    _helper->renderProgressBarGroove(painter, option->rect, color, palette.color(QPalette::Window));
+""", "progress bar trough colour")
+
+# Slider: the kit's track is the text colour at 10%, and its knob 20×16, a capsule across the track.
+src = replace_once(src, """    // groove
+    if (sliderOption->subControls & SC_SliderGroove) {
+        // base color
+        const auto grooveColor(_helper->alphaColor(palette.color(QPalette::WindowText), 0.2));
+""", """    // groove
+    if (sliderOption->subControls & SC_SliderGroove) {
+        // base color (Crestline: the kit's 10%)
+        const auto grooveColor(_helper->alphaColor(palette.color(QPalette::WindowText), 0.1));
+""", "slider groove colour")
+src = replace_once(src, """        const auto shadow(_helper->shadowColor(palette));
+
+        // render
+        _helper->renderSliderHandle(painter, handleRect, background, outline, shadow, sunken);
+    }
+
+    return true;
+}
+
+//______________________________________________________________
+bool Style::drawDialComplexControl""", """        const auto shadow(_helper->shadowColor(palette));
+
+        // render (Crestline: the kit's knob is 20×16, a capsule across the track)
+        const QRectF knobRect = horizontal ? QRectF(handleRect).adjusted(0, 2, 0, -2) : QRectF(handleRect).adjusted(2, 0, -2, 0);
+        _helper->renderSliderHandle(painter, knobRect, background, outline, shadow, sunken);
+    }
+
+    return true;
+}
+
+//______________________________________________________________
+bool Style::drawDialComplexControl""", "slider handle rect")
+
+open(style_path, "w").write(src)
+PY
+
 # The settings module's moc reads two generated headers through breezestyleconfigmodule.h (the kcfg
 # data class and the uic form). Nothing made automoc wait for them, so a parallel build could moc a
 # half-written copy and fail with "Klassy::Klassy has not been declared". This makes it wait.

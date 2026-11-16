@@ -215,8 +215,12 @@ make_style WhiteSur-dark CrestlineDark
 # Crestline's light colours: WhiteSur Liquid, but selected rows and text are a deeper Crestline
 # blue with white text, as on macOS, instead of pale periwinkle with black text (4.9:1 contrast).
 awk '
-  /^\[/ { sel = ($0 == "[Colors:Selection]") }
+  /^\[/ { sel = ($0 == "[Colors:Selection]"); tip = ($0 == "[Colors:Tooltip]") }
   /^Name=/ { print "Name=Crestline"; next }
+  tip && /^BackgroundNormal=/ { print "BackgroundNormal=231,231,231"; next }
+  tip && /^BackgroundAlternate=/ { print "BackgroundAlternate=220,220,220"; next }
+  tip && /^ForegroundNormal=/ { print "ForegroundNormal=76,76,76"; next }
+  tip && /^ForegroundInactive=/ { print "ForegroundInactive=128,128,128"; next }
   sel && /^BackgroundNormal=/ { print "BackgroundNormal=52,104,235"; next }
   sel && /^BackgroundAlternate=/ { print "BackgroundAlternate=91,140,255"; next }
   sel && /^Foreground(Normal|Active)=/ { sub(/=.*/, "=255,255,255"); print; next }
@@ -226,6 +230,18 @@ awk '
   sel && /^Decoration(Focus|Hover)=/ { sub(/=.*/, "=52,104,235"); print; next }
   { print }
 ' /usr/share/color-schemes/WhiteSurLiquid.colors > /usr/share/color-schemes/Crestline.colors
+
+# Tooltips as the macOS 27 kit's: light grey with dark grey text (above), and in the dark scheme
+# `#262626` with white text, instead of WhiteSur's near-black in both.
+awk '
+  /^\[/ { tip = ($0 == "[Colors:Tooltip]") }
+  tip && /^BackgroundNormal=/ { print "BackgroundNormal=38,38,38"; next }
+  tip && /^BackgroundAlternate=/ { print "BackgroundAlternate=56,56,56"; next }
+  tip && /^ForegroundNormal=/ { print "ForegroundNormal=255,255,255"; next }
+  tip && /^ForegroundInactive=/ { print "ForegroundInactive=170,170,170"; next }
+  { print }
+' /usr/share/color-schemes/WhiteSurDark.colors > /usr/share/color-schemes/WhiteSurDark.colors.tmp
+mv /usr/share/color-schemes/WhiteSurDark.colors.tmp /usr/share/color-schemes/WhiteSurDark.colors
 
 # Fail loudly if the installers put things somewhere other than /usr/share
 # (e.g. into root's home), since the defaults in look-and-feel depend on these names.

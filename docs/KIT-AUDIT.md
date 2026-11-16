@@ -107,14 +107,19 @@ Proportions scaled to Crestline's 52px icons (×1.44).
 
 | Control | Kit | Crestline | Status |
 |---|---|---|---|
-| Push button | 24 tall, radius 6, `#000` 8% (default `#0088ff`), Medium 13 | Klassy, radius 8 | done (8 is Klassy's one radius for buttons, fields and selections; the kit's 6 / 8 / capsule mix would need per-control patches) |
+| Push button | 24 tall, radius 6, `#000` 8% (dark `#fff` 7%), clicked 16%, disabled 4%; default `#0088ff` white Medium; toggle on `#0088ff` 6% with accent text; no icon, no outline, no hover state | flat 8% (16% pressed, 5% disabled), radius 6, no outline or shadow, nothing on hover; default solid accent, white text; toggle on accent 6%, accent text; icons off | done |
 | Toolbar button | 36 (XL) / 24 (medium), capsule, glass | app toolbars | kept |
 | Search field | 24 tall, capsule, white, 1px `#000` 5% outside; glyph at 8 | Klassy | kept |
-| Text field | 24 tall, radius 6, white, 1px `#000` 5% | Klassy | kept |
+| Text field | 24 tall, radius 6, white (dark `#1e1e1e`), 1px `#000` 5% outside; focused: `#0088ff` ring 3.5px outside at 50% | Base fill, 6% hairline, radius 6, nothing on hover; focused: 2px accent ring at 50% (inside the widget, Qt gives no room outside) | done |
 | Segmented control | 24 tall, radius 6, `#000` 8%; selected segment `#0088ff` white, 10px side margins | radius 6, 8% fill; the chosen segment lifted white (Control Center's own look) | done |
+| Checkbox | 16px, radius 5.5; off `#000` 10% (dark `#fff` 10%), on `#0088ff` with a 9px white check; label Medium 5px after; no outline, no hover state | 16px, 5.5, text colour 10% (16% pressed) / accent with white check; no outline, nothing on hover | done |
+| Radio button | 16px circle, same fills; on: 5px white dot | as the checkbox, 5px white dot | done |
 | Switch | 54×24 capsule `#0088ff`; knob 32×20 white, 2 in | Control Center's 52px tiles with a round button, as macOS's Control Center modules | kept |
+| Slider | track 6px capsule `#000` 10%, filled part `#0088ff`; knob 20×16 white capsule (dark `#dedede`), shadow 0 0.5 6 at 12%, no outline | track 6px at 10% / accent; knob 20×16 white (`#dedede` dark) capsule with Klassy's soft shadow, no outline | done |
+| Progress bar | 10 tall capsule, `#000` 6% + ½px 7% edge; bar `#0088ff` | 6 tall (Klassy's), 8% trough, accent bar, no outline | done (height kept) |
+| Stepper | 20×24, two 20×12 halves at 8%, 1px `#d9d9d9` between | Klassy's arrows inside the field | kept |
 | Popover | radius 20, `#fff` 70% + `#bfbfbf` 10%, shadow 0 18 46 at 25% | 20, `#f7f7f7` 72% (dark `#1e1e1e` 85%), WhiteSur's shadow | done |
-| Tooltip | 19 tall, Medium 11 `#4c4c4c`, `#e7e7e7` 85% (dark `#262626` 80%, white 15% edge), 6px side padding, square | dock tooltips as the kit; Plasma's elsewhere | done (dock) |
+| Tooltip | 19 tall, Medium 11 `#4c4c4c`, `#e7e7e7` 85% (dark `#262626` 80%, white 15% edge), 6px side padding, square | dock tooltips as the kit; app tooltips `#e7e7e7` with `#4c4c4c` text (dark `#262626`, white) through the colour schemes, Klassy's rounded corners | done |
 | Scrollbar | 6px capsule, 3px in, `#000` 50% (dark `#fff` 55%), no arrows | 6px capsule, 3px in, text colour 50% (70% hovered), no arrows | done; Files' own view still tints its slider with the accent (Dolphin, not the style) |
 
 ## Colour (kit swatches)
