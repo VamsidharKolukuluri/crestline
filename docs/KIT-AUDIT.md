@@ -24,7 +24,7 @@ Title 26 (Regular / Bold); all `#000` 85%, line heights 13–32.
 | Body, menus, buttons | 13pt Regular / Medium (buttons, menu items are Medium) | Inter 10pt (13.3px); menu items Regular, alert buttons Medium | done |
 | Menu bar titles | 13pt Semibold | Medium | done |
 | Menu bar app name | 13pt Heavy | Bold | kept (Inter has no Heavy; Bold reads the same at 13px) |
-| Window title | 13pt Bold, `#363636`; inactive `#b2b2b2` | Inter Semibold (set for the window manager; it had fallen back to Noto Sans) | done |
+| Window title | 13pt Bold, `#363636`; inactive `#b2b2b2` | Inter Semibold `#363636` (set for the window manager; it had fallen back to Noto Sans); inactive stays `#363636`: Klassy draws the inactive caption in the active colour even with `#b2b2b2` in the scheme's inactive header colours | done / kept |
 | Alert title / body | 13pt Bold / 13pt Regular `#363636`, 16px line | Semibold / Regular | done |
 | Notification title / body | 13pt Bold / Regular `#363636`; time 11pt `#737373` | Semibold / Regular | done |
 | Sidebar rows / section header | 13pt Regular / 11pt Bold `#b2b2b2` | Regular / Bold | done |
