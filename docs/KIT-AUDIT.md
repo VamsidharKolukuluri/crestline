@@ -53,7 +53,7 @@ Title 26 (Regular / Bold); all `#000` 85%, line heights 13–32.
 | Logo item | 33 wide, from 10 | logo button | done |
 | App name | Heavy 13, 11px padding each side (19 from the logo's glyph, 18 to the first title) | Bold, 19 and 18 (measured at 1:1) | done |
 | Menu titles | Semibold 13, 9px padding each side (18 between titles) | Semibold, 9px | done (the app-menu applet is rebuilt with the weight) |
-| Open title | pill radius 13, 25 tall (1px taller than the item), `#000` 8% (dark `#fff` 20%), text unchanged | 12px pill, 24 tall, same fills | done |
+| Open title | pill radius 13, 25 tall (1px taller than the item), `#000` 8% (dark `#fff` 20%), text unchanged; on a real macOS 26 screen the pill reaches 9px past the title on each side | 12px pill, 24 tall, same fills, 9px past the title on each side | done |
 | Clock | Semibold 13.1 | Semibold | done |
 
 ## Windows (kit: Windows, Titlebars and Toolbars)

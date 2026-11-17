@@ -56,6 +56,19 @@ new = """    contentItem: PC3.Label {
 """
 if src.count(old) != 1:
     sys.exit("build-notifications.sh: appmenu label anchor not found once")
+src = src.replace(old, new)
+# The open title's pill reaches 9px past the title on each side, as macOS 26's does (measured
+# from a real menu bar: the pill is the title plus 18px, while titles sit 18px apart).
+old = """        imagePath: "widgets/menubaritem"
+"""
+new = """        imagePath: "widgets/menubaritem"
+        // Crestline: the open title's pill reaches 9px past the title on each side, as macOS 26's
+        anchors.fill: parent
+        anchors.leftMargin: controlRoot.menuState === MenuDelegate.State.Rest ? 0 : -9
+        anchors.rightMargin: controlRoot.menuState === MenuDelegate.State.Rest ? 0 : -9
+"""
+if src.count(old) != 1:
+    sys.exit("build-notifications.sh: appmenu background anchor not found once")
 open(path, "w").write(src.replace(old, new))
 PY2
 fi
