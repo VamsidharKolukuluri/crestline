@@ -62,7 +62,7 @@ TitleBarTopMargin=7
 
 [Windeco]
 BoldButtonIcons=BoldIconsFine
-BoldTitle=true
+BoldTitle=false
 ButtonIconStyle=StyleKite
 ButtonShape=ShapeSmallCircle
 DrawTitleBarSeparator=false
@@ -82,7 +82,7 @@ WindowOutlineStyleInactive=WindowOutlineShadowColor
 [Style]
 FrameCornerRadius=FCR_Custom
 FrameCustomCornerRadius=8
-MenuOpacity=82
+MenuOpacity=65
 # Scrollbars as the macOS 27 kit draws them: a 6px capsule with 3px around it, no arrow buttons,
 # black 50% (dark: white 55%), the same thickness whether or not the pointer is over it.
 ScrollBarAddLineButtons=0

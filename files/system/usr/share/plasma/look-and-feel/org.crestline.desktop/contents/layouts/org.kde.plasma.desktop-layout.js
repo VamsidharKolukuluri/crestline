@@ -55,7 +55,7 @@ clock.writeConfig("dateDisplayFormat", "BesideTime");
 // Semibold, as the kit sets the menu bar's clock (the titles are Semibold too).
 clock.writeConfig("autoFontAndSize", false);
 clock.writeConfig("fontFamily", "Inter");
-clock.writeConfig("fontWeight", 600);
+clock.writeConfig("fontWeight", 500);
 clock.writeConfig("fontSize", 10);
 
 // ---- Dock ----

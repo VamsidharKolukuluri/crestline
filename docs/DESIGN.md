@@ -11,7 +11,10 @@ file, the surface is wrong.
 |---|---|---|---|
 | UI text, menus, labels | Inter | 13px (10pt) | Regular 400 |
 | Menu bar app name | Inter | 13px | Bold 700 |
-| Window titles | Inter | 13px | Semibold 600 |
+| Menu bar titles, clock | Inter | 13px | Medium 500 |
+| Window titles, alert and banner titles | Inter | 13px | Semibold 600 |
+
+Inter renders about one weight heavier than SF Pro at the same nominal weight (checked on screen against a real macOS 26 menu), so each role is set one step lighter than the kit's SF Pro weight: Regular for Medium, Medium for Semibold, Semibold for Bold, Bold for Heavy.
 | Secondary text, captions | Inter | 11px (8pt) | Regular, 70% opacity |
 | Spotlight field | Inter | 22px | Regular |
 | Launchpad labels | Inter | 13px | Regular, white with soft shadow |

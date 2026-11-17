@@ -10,15 +10,22 @@ difference, with the reason.
 
 ## Type
 
-The kit sets everything in SF Pro; Crestline uses Inter (open licence) at the same sizes.
+The kit sets everything in SF Pro; Crestline uses Inter (open licence) at the same sizes. Inter renders
+about one weight heavier than SF Pro at the same nominal weight (compared on screen against a real
+macOS 26 menu on 17 November), so every weight below is applied one step lighter than the kit's:
+Regular for the kit's Medium, Medium for Semibold, Semibold for Bold, Bold for Heavy.
+
+The kit's text styles (document.json): Body 13 Regular / Emphasized Semibold, Headline 13 Bold /
+Heavy, Callout 12, Subheadline 11, Footnote and Captions 10, Title3 15, Title2 17, Title1 22, Large
+Title 26 (Regular / Bold); all `#000` 85%, line heights 13–32.
 
 | Role | Kit | Crestline | Status |
 |---|---|---|---|
-| Body, menus, buttons | 13pt Regular / Medium (buttons, menu items are Medium) | Inter 10pt (13.3px); menu items and alert buttons Medium | done |
-| Menu bar titles | 13pt Semibold | Semibold | done |
+| Body, menus, buttons | 13pt Regular / Medium (buttons, menu items are Medium) | Inter 10pt (13.3px); menu items Regular, alert buttons Medium | done |
+| Menu bar titles | 13pt Semibold | Medium | done |
 | Menu bar app name | 13pt Heavy | Bold | kept (Inter has no Heavy; Bold reads the same at 13px) |
-| Window title | 13pt Bold, `#363636`; inactive `#b2b2b2` | Inter Bold (set for the window manager; it had fallen back to Noto Sans) | done |
-| Alert title / body | 13pt Bold / 13pt Regular `#363636`, 16px line | Bold / Regular | done |
+| Window title | 13pt Bold, `#363636`; inactive `#b2b2b2` | Inter Semibold (set for the window manager; it had fallen back to Noto Sans) | done |
+| Alert title / body | 13pt Bold / 13pt Regular `#363636`, 16px line | Semibold / Regular | done |
 | Notification title / body | 13pt Bold / Regular `#363636`; time 11pt `#737373` | Bold / Regular | done |
 | Sidebar rows / section header | 13pt Regular / 11pt Bold `#b2b2b2` | Regular / Bold | done |
 | Menu header, disabled item | 13pt Bold `#737373` / `#b2b2b2` | 70% text | done |
@@ -33,10 +40,10 @@ The kit sets everything in SF Pro; Crestline uses Inter (open licence) at the sa
 | Shortcut from the right edge of the highlight | 11 | 27 (an arrow column in every row) | 11 (the arrow column only on submenu rows) |
 | Top / bottom padding | 6 / 5 | 5 / 5 | 6 / 5 |
 | Separator | 11px tall, 1px line centred, `#000` 7% (dark: `#fff` 8%), spanning from 16px in to 16px in | 1px at 12%, aligned with the text | as the kit |
-| Icons in items | none | none (menus and buttons carry no icons) | done |
+| Icons in items | none in the kit's symbols; macOS 26 shows monochrome glyphs 14px in | monochrome Breeze glyphs 16px in, text at 35 (buttons carry none) | done |
 | Label to shortcut | shortcut right-aligned, well clear of the label | at least 32px between them (Klassy: 16) | done |
 | Menu corner radius | 12 | 12 | 12 |
-| Menu fill | `#e6e6e6` 55% over blur (dark `#5a5a5a` 50%); shadow 0 4 24 at 30%; ½px edge at 20% | glass 82% | kept: glass is Crestline's |
+| Menu fill | `#e6e6e6` 55% over blur (dark `#5a5a5a` 50%); shadow 0 4 24 at 30%; ½px edge at 20% | Klassy at 65% over KWin's blur (the kit's Regular material is 63%; it was 82%) | done |
 
 ## Menu bar (kit: Menu Bar/Item)
 
@@ -65,7 +72,7 @@ The kit sets everything in SF Pro; Crestline uses Inter (open licence) at the sa
 
 | | Kit | Crestline | Status |
 |---|---|---|---|
-| Row height | 32 (medium) | KDE's (~28) | kept |
+| Row height | 32 (medium) | 32 (24px place icons; 22 gave 28) | done |
 | Selection | radius 8, **10px from the sidebar's edge**, `#000` 11% at 50% (dark `#fff` 11% at 50%) | 10px in, text colour at 11% over the background, text unchanged | done |
 | Icon / text from the edge | 28 / 52 | KDE's | kept |
 | Section header | Bold 11 `#b2b2b2`, 18 tall | KDE's | kept |
@@ -125,6 +132,16 @@ Proportions scaled to Crestline's 52px icons (×1.44).
 | Popover | radius 20, `#fff` 70% + `#bfbfbf` 10%, shadow 0 18 46 at 25% | 20, `#f7f7f7` 72% (dark `#1e1e1e` 85%), WhiteSur's shadow | done |
 | Tooltip | 19 tall, Medium 11 `#4c4c4c`, `#e7e7e7` 85% (dark `#262626` 80%, white 15% edge), 6px side padding, square | dock tooltips as the kit (seen on screen once a dock click gave the VM pointer hover); app tooltips `#e7e7e7` with `#4c4c4c` text (dark `#262626`, white) through the colour schemes, Klassy's rounded corners | done |
 | Scrollbar | 6px capsule, 3px in, `#000` 50% (dark `#fff` 55%), no arrows | 6px capsule, 3px in, text colour 50% (70% hovered), no arrows | done; Files' own view still tints its slider with the accent (Dolphin, not the style) |
+
+## Materials (kit: Materials page)
+
+| Material | Light | Dark | Crestline |
+|---|---|---|---|
+| Ultra thin / thin | `#ececec` 38% / 50% | `#292929` 40% / 49% | — |
+| Regular (menus) | `#ececec` 63% | `#2c2c2c` 61% | app menus: Klassy at 65% over KWin's blur (was 82%) |
+| Thick / ultra thick | `#ececec` 76% / 88% | `#2c2c2c` 71% / 82% | popovers `#f7f7f7` 72% (dark `#1e1e1e` 85%) |
+| Liquid Glass, large UI | `#fff` 70% + `#bfbfbf` 10%; shadow 0 18 48 at 25%, 1px rim | `#1a1a1a` 50% + 50%; shadow 0 18 48 at 45% | Crestline's glass effect (dock, Launchpad) |
+| Liquid Glass, small UI (toolbar buttons) | `#000` 25% + `#fff` 25% + `#444` 60% + `#f8f8f8` 20%, rim shadows | `#999` 17% | toolbars as each app draws them |
 
 ## Colour (kit swatches)
 

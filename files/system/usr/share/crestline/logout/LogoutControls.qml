@@ -153,7 +153,7 @@ Item {
                 Layout.fillWidth: true
                 horizontalAlignment: Text.AlignHCenter
                 wrapMode: Text.WordWrap
-                font.weight: Font.Bold
+                font.weight: Font.DemiBold
                 textFormat: Text.PlainText
                 text: {
                     if (controls.showAllOptions) {

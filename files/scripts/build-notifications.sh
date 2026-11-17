@@ -43,7 +43,7 @@ old = """    contentItem: PC3.Label {
         text: controlRoot.Kirigami.MnemonicData.richTextLabel
 """
 new = """    contentItem: PC3.Label {
-        font.weight: Font.DemiBold // Crestline: menu titles are Semibold, as in the macOS 27 kit
+        font.weight: Font.Medium // Crestline: menu titles one step lighter than the kit's Semibold (Inter renders heavier than SF Pro)
         text: controlRoot.Kirigami.MnemonicData.richTextLabel
 """
 if src.count(old) != 1:

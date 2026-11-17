@@ -108,7 +108,7 @@ old = """        size.setHeight(qMax(size.height(), int(Metrics::MenuButton_Indi
         size.setHeight(size.height() + 1); // Make sure to add one pixel here to follow QQC2 style more closely
         return expandSize(size, Metrics::MenuItem_MarginWidth, Metrics::MenuItem_MarginHeight);
 """
-new = """        size.setHeight(qMax(size.height(), 16)); // Crestline: 24px rows
+new = """        size.setHeight(qMax(size.height(), 20)); // Crestline: 24px rows (20 + 2px above and below)
         size.setHeight(qMax(size.height(), iconWidth));
         return expandSize(size, Metrics::MenuItem_MarginWidth, 2);
 """
@@ -127,29 +127,64 @@ new = """    // Crestline: Places sidebar rows inset like macOS sidebars' (setVi
             using QAbstractScrollArea::setViewportMargins;
         };
         static_cast<ViewportMargins *>(scrollArea)->setViewportMargins(10, 4, 10, 4);
-        // Crestline: the chosen place sits on a quiet grey, not the accent, with its text unchanged,
-        // as the macOS 27 kit draws a sidebar's selected row (black 11%, white 11% in dark).
-        // Opaque (the kit's 11% black over the sidebar's background): Klassy outlines a focused
-        // selection with the same colour at full alpha, which on a translucent colour is black.
-        // Mixed from the application palette, whose colours are opaque (the Places view's own
-        // Base is transparent, and a mix inherits that alpha).
-        const QPalette app = QApplication::palette();
-        QColor quiet = KColorUtils::mix(app.color(QPalette::Window), app.color(QPalette::WindowText), 0.11);
-        quiet.setAlphaF(1.0);
-        QPalette places = scrollArea->palette();
-        places.setColor(QPalette::Highlight, quiet);
-#if QT_VERSION >= QT_VERSION_CHECK(6, 6, 0)
-        places.setColor(QPalette::Accent, quiet); // what Klassy fills item-view selections with
-#endif
-        places.setColor(QPalette::HighlightedText, app.color(QPalette::WindowText));
-        scrollArea->setPalette(places);
-        scrollArea->viewport()->setPalette(places);
+        crestlinePlacesPalette(scrollArea);
     }
 
     // force side panels as flat, on option
 """
 if src.count(old) != 1:
     sys.exit("build-klassy.sh: side panel anchor not found once in breezestyle.cpp; update the patch for this KLASSY_REF")
+src = src.replace(old, new)
+
+# The quiet selection colour above, as a function: it is applied when the view is created and again
+# whenever the application's palette changes (Dark Mode in Control Center), since a palette set on
+# the widget keeps the old scheme's colours otherwise (a light grey pill with white text in dark).
+old = """void Style::polish(QWidget *widget)
+{
+"""
+new = """// Crestline: the chosen place in a Places sidebar sits on a quiet grey, not the accent, with its
+// text unchanged, as the macOS 27 kit draws a sidebar's selected row (black 11%, white 11% in
+// dark). Opaque (the kit's 11% black over the sidebar's background): Klassy outlines a focused
+// selection with the same colour at full alpha, which on a translucent colour is black. Mixed
+// from the application palette, whose colours are opaque (the Places view's own Base is
+// transparent, and a mix inherits that alpha).
+static void crestlinePlacesPalette(QAbstractScrollArea *scrollArea)
+{
+    const QPalette app = QApplication::palette();
+    QColor quiet = KColorUtils::mix(app.color(QPalette::Window), app.color(QPalette::WindowText), 0.11);
+    quiet.setAlphaF(1.0);
+    QPalette places = scrollArea->palette();
+    places.setColor(QPalette::Highlight, quiet);
+#if QT_VERSION >= QT_VERSION_CHECK(6, 6, 0)
+    places.setColor(QPalette::Accent, quiet); // what Klassy fills item-view selections with
+#endif
+    places.setColor(QPalette::HighlightedText, app.color(QPalette::WindowText));
+    scrollArea->setPalette(places);
+    scrollArea->viewport()->setPalette(places);
+}
+
+void Style::polish(QWidget *widget)
+{
+"""
+if src.count(old) != 1:
+    sys.exit("build-klassy.sh: polish anchor not found once in breezestyle.cpp; update the patch for this KLASSY_REF")
+src = src.replace(old, new)
+
+old = """    else if (object == qApp && event->type() == QEvent::ApplicationPaletteChange) {
+        loadConfiguration();
+"""
+new = """    else if (object == qApp && event->type() == QEvent::ApplicationPaletteChange) {
+        loadConfiguration();
+        // Crestline: the Places sidebars' quiet selection colour follows the new palette
+        const auto widgets = QApplication::allWidgets();
+        for (QWidget *widget : widgets) {
+            if (auto *area = qobject_cast<QAbstractScrollArea *>(widget); area && area->inherits("KFilePlacesView")) {
+                crestlinePlacesPalette(area);
+            }
+        }
+"""
+if src.count(old) != 1:
+    sys.exit("build-klassy.sh: palette change anchor not found once in breezestyle.cpp; update the patch for this KLASSY_REF")
 src = src.replace(old, new)
 
 # Crestline patch: the menu row under the pointer is solid blue with white text and icons, as on

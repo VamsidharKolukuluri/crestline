@@ -7,3 +7,7 @@
 ShowStatusBar=FullWidth
 ShowZoomSlider=false
 ShowSelectionToggle=false
+
+# Places sidebar rows 32px tall, the kit's medium sidebar row (24px icons; 22 gave 28px rows).
+[PlacesPanel]
+IconSize=24

@@ -80,7 +80,7 @@ PlasmoidItem {
             anchors.leftMargin: root.textInset
             anchors.verticalCenter: parent.verticalCenter
             text: entry.text
-            font.weight: Font.Medium
+            font.weight: Font.Normal
             color: entry.containsMouse ? Kirigami.Theme.highlightedTextColor : Kirigami.Theme.textColor
         }
     }
@@ -131,7 +131,7 @@ PlasmoidItem {
                         anchors.centerIn: parent
                         text: parent.modelData.text
                         font.pointSize: Kirigami.Theme.smallFont.pointSize
-                        font.weight: Font.Medium
+                        font.weight: Font.Normal
                     }
                     MouseArea {
                         anchors.fill: parent
@@ -175,7 +175,7 @@ PlasmoidItem {
 
             PlasmaComponents.Label {
                 text: i18n("Glass")
-                font.weight: Font.Medium
+                font.weight: Font.Normal
                 Layout.fillWidth: true
             }
             Segmented {

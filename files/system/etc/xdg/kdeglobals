@@ -1,8 +1,8 @@
 [KDE]
 LookAndFeelPackage=org.crestline.desktop
-# macOS buttons and menus carry no icons (the macOS 27 kit's are text only).
+# macOS buttons carry no icons (the kit's are text only); menus do (monochrome glyphs, as macOS 26's).
 ShowIconsOnPushButtons=false
-ShowIconsInMenuItems=false
+ShowIconsInMenuItems=true
 # Light/dark pair for Plasma's automatic appearance switching (System Settings > Global Theme).
 DefaultLightLookAndFeel=org.crestline.desktop
 DefaultDarkLookAndFeel=org.crestline.dark.desktop
@@ -11,13 +11,8 @@ DefaultDarkLookAndFeel=org.crestline.dark.desktop
 # No AccentColor: Plasma would derive selections from it (a pale blue that needs black text).
 # The Crestline colour scheme sets the blues itself.
 font=Inter,10
-menuFont=Inter,10,-1,5,500,0,0,0,0,0,0,0,0,0,0,1,Medium
+menuFont=Inter,10
 
-# Window titles in Inter too (the kit's title is Bold 13; Klassy's BoldTitle adds the weight).
-# Without this, title bars fell back to Noto Sans while everything else was Inter.
-[WM]
-activeFont=Inter,10,-1,5,700,0,0,0,0,0,0,0,0,0,0,1,Bold
-inactiveFont=Inter,10,-1,5,700,0,0,0,0,0,0,0,0,0,0,1,Bold
 toolBarFont=Inter,9
 smallestReadableFont=Inter,8
 fixed=JetBrains Mono,10
@@ -30,3 +25,10 @@ XftSubPixel=none
 # KDE's default of about 100px isn't. The dialog saves the user's own width over this.
 [KFileDialog Settings]
 Speedbar Width=170
+
+# Window titles in Inter too, Semibold: the kit's title is SF Pro Bold 13, and Inter renders about a
+# weight heavier than SF Pro at the same nominal weight, so every weight here is one step lighter
+# than the kit's. Without this, title bars fell back to Noto Sans while everything else was Inter.
+[WM]
+activeFont=Inter,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1,SemiBold
+inactiveFont=Inter,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1,SemiBold

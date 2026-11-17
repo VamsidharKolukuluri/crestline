@@ -109,7 +109,7 @@ Window {
                     wrapMode: Text.WordWrap
                     font.family: Kirigami.Theme.defaultFont.family
                     font.pointSize: Kirigami.Theme.defaultFont.pointSize
-                    font.weight: Font.Bold
+                    font.weight: Font.DemiBold
                     color: Kirigami.Theme.textColor
                     text: qsTr("Are you sure you want to permanently erase the items in the Trash?")
                 }
