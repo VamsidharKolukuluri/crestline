@@ -228,12 +228,16 @@ make_style WhiteSur-dark CrestlineDark
 
 # Crestline's light colours: WhiteSur Liquid, but selected rows and text are a deeper Crestline
 # blue with white text, as on macOS, instead of pale periwinkle with black text (4.9:1 contrast).
+# Window titles (the Header colours, which Klassy's title bar and KDE's toolbars use) are the kit's:
+# `#363636` active and `#b2b2b2` inactive, instead of near-black in both states.
 # The negative, neutral and positive colours are macOS 26's traffic lights, measured from a real
 # screen (#ff5c60, #fac800, #35c759): Klassy builds the window buttons from them, and they double
 # as error, warning and success text.
 awk '
-  /^\[/ { sel = ($0 == "[Colors:Selection]"); tip = ($0 == "[Colors:Tooltip]") }
+  /^\[/ { sel = ($0 == "[Colors:Selection]"); tip = ($0 == "[Colors:Tooltip]"); hdr = ($0 == "[Colors:Header]"); hdri = ($0 == "[Colors:Header][Inactive]") }
   /^Name=/ { print "Name=Crestline"; next }
+  hdr && /^ForegroundNormal=/ { print "ForegroundNormal=54,54,54"; next }
+  hdri && /^ForegroundNormal=/ { print "ForegroundNormal=178,178,178"; next }
   /^ForegroundNegative=/ { print "ForegroundNegative=255,92,96"; next }
   /^ForegroundNeutral=/ { print "ForegroundNeutral=250,200,0"; next }
   /^ForegroundPositive=/ { print "ForegroundPositive=53,199,89"; next }
@@ -254,7 +258,8 @@ awk '
 # Tooltips as the macOS 27 kit's: light grey with dark grey text (above), and in the dark scheme
 # `#262626` with white text, instead of WhiteSur's near-black in both.
 awk '
-  /^\[/ { tip = ($0 == "[Colors:Tooltip]") }
+  /^\[/ { tip = ($0 == "[Colors:Tooltip]"); hdri = ($0 == "[Colors:Header][Inactive]") }
+  hdri && /^ForegroundNormal=/ { print "ForegroundNormal=128,128,128"; next }
   /^ForegroundNegative=/ { print "ForegroundNegative=255,92,96"; next }
   /^ForegroundNeutral=/ { print "ForegroundNeutral=250,200,0"; next }
   /^ForegroundPositive=/ { print "ForegroundPositive=53,199,89"; next }
