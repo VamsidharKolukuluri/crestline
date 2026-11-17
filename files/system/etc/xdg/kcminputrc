@@ -1,0 +1,4 @@
+# Crestline's pointers (build-cursors.sh), at the macOS 27 kit's 32px canvas: the arrow is 11×17.
+[Mouse]
+cursorTheme=Crestline-cursors
+cursorSize=32

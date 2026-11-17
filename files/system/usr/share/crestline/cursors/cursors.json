@@ -1,0 +1,237 @@
+{
+ "canvas": 32,
+ "sizes": [
+  24,
+  32,
+  48,
+  64
+ ],
+ "frame_delay_ms": 70,
+ "cursors": {
+  "default": {
+   "hotspot": [
+    6,
+    4
+   ],
+   "aliases": [
+    "left_ptr",
+    "arrow",
+    "top_left_arrow",
+    "dnd-none",
+    "right_ptr"
+   ],
+   "frames": [
+    "default"
+   ]
+  },
+  "text": {
+   "hotspot": [
+    16,
+    16
+   ],
+   "aliases": [
+    "xterm",
+    "ibeam"
+   ],
+   "frames": [
+    "text"
+   ]
+  },
+  "crosshair": {
+   "hotspot": [
+    16,
+    16
+   ],
+   "aliases": [
+    "cross",
+    "tcross",
+    "cross_reverse"
+   ],
+   "frames": [
+    "crosshair"
+   ]
+  },
+  "pointer": {
+   "hotspot": [
+    13,
+    8
+   ],
+   "aliases": [
+    "hand",
+    "hand1",
+    "hand2",
+    "pointing_hand",
+    "openhand",
+    "grab",
+    "grabbing",
+    "closedhand",
+    "dnd-link",
+    "link"
+   ],
+   "frames": [
+    "pointer"
+   ]
+  },
+  "size_ver": {
+   "hotspot": [
+    16,
+    16
+   ],
+   "aliases": [
+    "ns-resize",
+    "n-resize",
+    "s-resize",
+    "sb_v_double_arrow",
+    "row-resize",
+    "top_side",
+    "bottom_side",
+    "v_double_arrow",
+    "double_arrow"
+   ],
+   "frames": [
+    "size_ver"
+   ]
+  },
+  "size_hor": {
+   "hotspot": [
+    16,
+    16
+   ],
+   "aliases": [
+    "ew-resize",
+    "e-resize",
+    "w-resize",
+    "sb_h_double_arrow",
+    "col-resize",
+    "left_side",
+    "right_side",
+    "h_double_arrow"
+   ],
+   "frames": [
+    "size_hor"
+   ]
+  },
+  "size_fdiag": {
+   "hotspot": [
+    16,
+    16
+   ],
+   "aliases": [
+    "nwse-resize",
+    "nw-resize",
+    "se-resize",
+    "top_left_corner",
+    "bottom_right_corner"
+   ],
+   "frames": [
+    "size_fdiag"
+   ]
+  },
+  "size_bdiag": {
+   "hotspot": [
+    16,
+    16
+   ],
+   "aliases": [
+    "nesw-resize",
+    "ne-resize",
+    "sw-resize",
+    "top_right_corner",
+    "bottom_left_corner"
+   ],
+   "frames": [
+    "size_bdiag"
+   ]
+  },
+  "move": {
+   "hotspot": [
+    16,
+    16
+   ],
+   "aliases": [
+    "fleur",
+    "all-scroll",
+    "size_all",
+    "dnd-move"
+   ],
+   "frames": [
+    "move"
+   ]
+  },
+  "not-allowed": {
+   "hotspot": [
+    16,
+    16
+   ],
+   "aliases": [
+    "forbidden",
+    "crossed_circle",
+    "dnd-no-drop",
+    "no-drop",
+    "circle"
+   ],
+   "frames": [
+    "not-allowed"
+   ]
+  },
+  "zoom-in": {
+   "hotspot": [
+    15,
+    13
+   ],
+   "aliases": [
+    "zoom_in"
+   ],
+   "frames": [
+    "zoom-in"
+   ]
+  },
+  "zoom-out": {
+   "hotspot": [
+    15,
+    13
+   ],
+   "aliases": [
+    "zoom_out"
+   ],
+   "frames": [
+    "zoom-out"
+   ]
+  },
+  "wait": {
+   "hotspot": [
+    16,
+    16
+   ],
+   "aliases": [
+    "watch"
+   ],
+   "frames": [
+    "wait-0",
+    "wait-1",
+    "wait-2",
+    "wait-3",
+    "wait-4",
+    "wait-5"
+   ]
+  },
+  "progress": {
+   "hotspot": [
+    6,
+    4
+   ],
+   "aliases": [
+    "left_ptr_watch",
+    "half-busy"
+   ],
+   "frames": [
+    "progress-0",
+    "progress-1",
+    "progress-2",
+    "progress-3",
+    "progress-4",
+    "progress-5"
+   ]
+  }
+ }
+}

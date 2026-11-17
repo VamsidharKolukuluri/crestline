@@ -17,4 +17,5 @@ BorderSize=None
 BorderSizeAuto=false
 
 [kcminputrc][Mouse]
-cursorTheme=breeze_cursors
+cursorTheme=Crestline-cursors
+cursorSize=32

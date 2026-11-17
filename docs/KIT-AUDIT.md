@@ -143,6 +143,17 @@ Proportions scaled to Crestline's 52px icons (×1.44).
 | Liquid Glass, large UI | `#fff` 70% + `#bfbfbf` 10%; shadow 0 18 48 at 25%, 1px rim | `#1a1a1a` 50% + 50%; shadow 0 18 48 at 45% | Crestline's glass effect (dock, Launchpad) |
 | Liquid Glass, small UI (toolbar buttons) | `#000` 25% + `#fff` 25% + `#444` 60% + `#f8f8f8` 20%, rim shadows | `#999` 17% | toolbars as each app draws them |
 
+## Pointers (kit: Pointers page, 22 symbols on a 32px canvas)
+
+| | Kit | Crestline |
+|---|---|---|
+| Canvas | 32×32 | 32×32, rendered at 24/32/48/64 for scaling; cursor size 32 |
+| Arrow | 10.4×14.1, black with a white outline | 11×17 at the same place, Crestline's own drawing (the kit's shapes are Apple's artwork and stay out of the repo) |
+| I-beam | 8×19, black with a white outline | 8×20 |
+| Pointing hand | 15×19, white with a black outline | 17×20 |
+| Beachball | 21px, six segments, soft shadow | 20px, six segments in macOS 26's system colours, rotating (6 frames); the progress pointer is the arrow with a small beachball |
+| Resize, move, crosshair, zoom, not-allowed | present | drawn in the same black-on-white style; anything not drawn falls back to Breeze |
+
 ## Colour (kit swatches)
 
 | | Light | Dark |

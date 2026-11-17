@@ -37,6 +37,7 @@ bash "$repo/files/scripts/install-calendar.sh"
 bash "$repo/files/scripts/install-mission-control.sh"
 bash "$repo/files/scripts/rename-apps.sh"
 bash "$repo/files/scripts/render-branding.sh"
+bash "$repo/files/scripts/build-cursors.sh"
 
 # Tiles for Flatpak apps, now and whenever Flatpak apps change.
 systemctl daemon-reload

@@ -62,6 +62,7 @@ corners concentric (a shape inset by *p* inside a corner of radius *R* gets radi
 | Progress bars | 6px, 8% trough, accent bar | pill |
 | Tab bars in dialogs | a segmented control: text colour at 8%, the chosen segment solid accent with white text, 1px 10% separators; document tabs (Files, Terminal) keep Klassy's | 6px |
 | List selections | — | 8px |
+| Pointers | Crestline's own cursor theme to the kit's metrics: 32px canvas, arrow 11×17 black with a white outline, I-beam, white pointing hand, double-headed resize arrows, a six-colour beachball for waiting; Breeze fills in the rest | — |
 | Scrollbars | 6px capsule, 3px from the edge, no arrows; text colour at 50% (70% under the pointer) | pill |
 | Control Center platters and toggles | toggles 52px tall | 10px |
 | Control Center sliders, segmented controls | 24px tall | pill |

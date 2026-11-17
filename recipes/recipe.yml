@@ -19,7 +19,8 @@ modules:
         - plymouth-plugin-script # needed by the Crestline boot splash
         - rsms-inter-fonts # SF-style UI font (open licence)
         - jetbrains-mono-fonts # monospace for Terminal and editors (in the role of SF Mono)
-        - librsvg2-tools # rsvg-convert, used by render-branding.sh
+        - librsvg2-tools # rsvg-convert, used by render-branding.sh and build-cursors.sh
+        - xcursorgen # packs Crestline's pointers into a cursor theme (build-cursors.sh)
         - python3 # runs the app icon tile generator
         # The everyday apps macOS has built in that Fedora Kinoite leaves to Flatpaks (since Fedora 39):
         # Image Viewer, Document Viewer and Calculator. As RPMs they get Crestline's names, tiles,
@@ -40,6 +41,7 @@ modules:
       - install-mission-control.sh # window titles without the app name in Mission Control
       - rename-apps.sh # plain app names: Files, Terminal, App Store...
       - render-branding.sh # wallpapers, boot splash, app icon tiles
+      - build-cursors.sh # Crestline's pointers, packed as a cursor theme
       - set-os-release.sh # "Crestline" in About This System
 
   # Keeps Crestline icon tiles in step with installed Flatpak apps.
