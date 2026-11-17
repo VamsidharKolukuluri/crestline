@@ -35,9 +35,10 @@
   the window is inactive), 14px rounded corners, a title bar that matches the app, soft deep shadows; Inter font;
   titles name the document or place, not the app ("Home", not "Home — Dolphin"), and an app with nothing open
   shows its plain name ("Document Viewer", not "Okular")
-- Files like Finder: an icon-only toolbar with no hamburger menu (the menus are in the menu bar), Places inset
-  from the sidebar's edges, a full-width status bar with the item count and free space, and no outline around
-  the "current" item (the selection shows where you are)
+- Files like Finder: an icon-only toolbar with no hamburger menu (the menus are in the menu bar), a sidebar wide
+  enough for its names with Places inset from its edges, a full-width status bar with the item count and the free
+  space in words, tabs that show their close button only under the pointer, and no outline around the "current"
+  item (the selection shows where you are)
 - Terminal like macOS Terminal: no toolbar, a padded light page (dark in Dark Mode, open windows included), JetBrains Mono
 - **About This Computer** in the Crestline menu, like About This Mac: the computer's name, processor, memory,
   graphics, storage and Crestline version, with More Info… for the rest
@@ -52,7 +53,7 @@
 - Mission Control on Meta+W (top-left hot corner configured, untested on hardware); windows are captioned
   by title alone there too
 - The clock's calendar marks today with a filled blue circle, like macOS's
-- Cmd+Tab app switcher like macOS's: one large icon per app in a row on glass, with the window's title
+- Cmd+Tab app switcher like macOS's: one large icon per app in a row on glass, with the app's name
 - Mac-style shortcuts (Cmd = the Meta/Windows key): Cmd+Q quit, Cmd+M minimise, Cmd+Tab switch,
   Cmd+Shift+3 / 4 / 5 screenshots
 - Crestline wallpaper on the login and lock screens, and a Crestline loading splash after login
