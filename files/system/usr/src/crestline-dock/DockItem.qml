@@ -117,7 +117,7 @@ Item {
             text: item.label
             font.family: "Inter"
             font.pixelSize: 11
-            font.weight: Font.Medium
+            font.weight: Font.Normal // the kit's Medium, one step lighter for Inter
             color: item.dock.dark ? Qt.rgba(1, 1, 1, 0.96) : "#4c4c4c"
         }
     }
