@@ -62,7 +62,7 @@ Title 26 (Regular / Bold); all `#000` 85%, line heights 13–32.
 |---|---|---|---|
 | Corner radius | **16** | 16 | done |
 | Traffic lights | **14px**, centres 23 apart, first centre 16 from the edge, 10 from the top; inactive: `#6c7680` 5% | 14px, 23 apart, 16 in (measured at 1:1) | done |
-| Light colours | close `#fa9891`, minimise `#ffda66`, zoom `#ade392` (soft, with inner shading) | `#ff5f57` / `#febc2e` / `#28c840` | kept: the saturated set reads better on Linux's flat rendering; revisit with real shading |
+| Light colours | close `#fa9891`, minimise `#ffda66`, zoom `#ade392` (soft, with inner shading) | `#ff5c60` / `#fac800` / `#35c759`, measured from a real macOS 26 screen on 17 November (the kit's soft set is the rendered look with its inner shading) | done |
 | Title bar, no toolbar | 33 tall, title Bold 13 centred | 33, Bold | done |
 | Title bar with toolbar | 52 tall (XL toolbar buttons 36, capsule) or 40 (medium, 24px buttons) | Klassy + app toolbar | kept: toolbars are each app's |
 | Window shadow | 0 36 100 at 40% + 1px edge at 80% (dark: `#1e1e1e`, 1px white 20% inside) | Klassy very large, 160 | done |
