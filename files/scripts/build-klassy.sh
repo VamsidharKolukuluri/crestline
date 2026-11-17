@@ -275,10 +275,48 @@ new = """    // Crestline: Files' free-space figure in words only, at the right,
 if src.count(old) != 1:
     sys.exit("build-klassy.sh: polish scroll-area anchor not found once in breezestyle.cpp; update the patch for this KLASSY_REF")
 src = src.replace(old, new)
+# Crestline patch: a document tab's close button is a plain × shown on the tab under the pointer,
+# as Finder's and Safari's tabs do. Klassy painted its window decoration's round button in every
+# tab, a grey disc beside each title.
+old = """bool Style::drawIndicatorTabClosePrimitive(const QStyleOption *option, QPainter *painter, const QWidget *widget) const
+{
+"""
+new = """bool Style::drawIndicatorTabClosePrimitive(const QStyleOption *option, QPainter *painter, const QWidget *widget) const
+{
+    // Crestline: a plain × on the hovered tab only, as Finder's document tabs
+    {
+        const State &state(option->state);
+        bool shown = (state & State_Raised) || (state & State_Sunken);
+        if (!shown && widget) {
+            if (auto *tabBar = qobject_cast<const QTabBar *>(widget->parentWidget()); tabBar && tabBar->underMouse()) {
+                const int hovered = tabBar->tabAt(tabBar->mapFromGlobal(QCursor::pos()));
+                shown = hovered >= 0 && (tabBar->tabButton(hovered, QTabBar::LeftSide) == widget || tabBar->tabButton(hovered, QTabBar::RightSide) == widget);
+            }
+        }
+        if (!shown) {
+            return true;
+        }
+        painter->save();
+        painter->setRenderHint(QPainter::Antialiasing);
+        QColor color = option->palette.color(QPalette::WindowText);
+        color.setAlphaF(!(state & State_Enabled) ? 0.3 : (state & State_Raised) ? 0.9 : 0.55);
+        painter->setPen(QPen(color, 1.2));
+        const QPointF c = QRectF(option->rect).center();
+        const qreal r = 3.5;
+        painter->drawLine(QPointF(c.x() - r, c.y() - r), QPointF(c.x() + r, c.y() + r));
+        painter->drawLine(QPointF(c.x() - r, c.y() + r), QPointF(c.x() + r, c.y() - r));
+        painter->restore();
+        return true;
+    }
+"""
+if src.count(old) != 1:
+    sys.exit("build-klassy.sh: tab close anchor not found once in breezestyle.cpp; update the patch for this KLASSY_REF")
+src = src.replace(old, new)
+
 old = "#include <QApplication>\n"
 if src.count(old) != 1:
     sys.exit("build-klassy.sh: QApplication include not found once in breezestyle.cpp; update the patch for this KLASSY_REF")
-src = src.replace(old, "#include <QApplication>\n#include <QBoxLayout> // Crestline\n")
+src = src.replace(old, "#include <QApplication>\n#include <QBoxLayout> // Crestline\n#include <QCursor> // Crestline\n")
 open(path, "w").write(src)
 PY
 
