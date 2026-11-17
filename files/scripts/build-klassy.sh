@@ -128,6 +128,9 @@ new = """    // Crestline: Places sidebar rows inset like macOS sidebars' (setVi
         };
         static_cast<ViewportMargins *>(scrollArea)->setViewportMargins(10, 4, 10, 4);
         crestlinePlacesPalette(scrollArea);
+        // Wide enough for its names, as Finder's sidebar (Dolphin's panel opens at about 140px and
+        // cuts "2.0 GiB Internal Drive" short; 210 fits it with the 10px insets and the 24px icons)
+        scrollArea->setMinimumWidth(210);
     }
 
     // force side panels as flat, on option
@@ -248,7 +251,35 @@ new = """    // Dolphin uses these
 """
 if src.count(old) != 1:
     sys.exit("build-klassy.sh: Dolphin focus anchor not found once in breezestyle.cpp; update the patch for this KLASSY_REF")
-open(path, "w").write(src.replace(old, new))
+src = src.replace(old, new)
+
+# Crestline patch: Files' status bar says how much space is free in words only, flush right, as
+# Finder's does; Dolphin also draws a capacity bar beside the words. Dolphin only ever sets the
+# bar's value after creating it, so a hidden bar stays hidden. Other capacity bars (the Properties
+# dialog's, which carries its figures) are left alone.
+old = """    // scrollarea polishing is somewhat complex. It is moved to a dedicated method
+    polishScrollArea(qobject_cast<QAbstractScrollArea *>(widget));
+"""
+new = """    // Crestline: Files' free-space figure in words only, at the right, without Dolphin's bar
+    if (widget->inherits("KCapacityBar") && widget->parentWidget() && widget->parentWidget()->inherits("StatusBarSpaceInfo")) {
+        widget->hide();
+        if (auto *box = qobject_cast<QBoxLayout *>(widget->parentWidget()->layout()); box && !box->property("crestlineStretch").toBool()) {
+            box->insertStretch(0, 1);
+            box->setProperty("crestlineStretch", true);
+        }
+    }
+
+    // scrollarea polishing is somewhat complex. It is moved to a dedicated method
+    polishScrollArea(qobject_cast<QAbstractScrollArea *>(widget));
+"""
+if src.count(old) != 1:
+    sys.exit("build-klassy.sh: polish scroll-area anchor not found once in breezestyle.cpp; update the patch for this KLASSY_REF")
+src = src.replace(old, new)
+old = "#include <QApplication>\n"
+if src.count(old) != 1:
+    sys.exit("build-klassy.sh: QApplication include not found once in breezestyle.cpp; update the patch for this KLASSY_REF")
+src = src.replace(old, "#include <QApplication>\n#include <QBoxLayout> // Crestline\n")
+open(path, "w").write(src)
 PY
 
 # Crestline patch: at least 32px between a menu item's label and its shortcut (Klassy: 16), so

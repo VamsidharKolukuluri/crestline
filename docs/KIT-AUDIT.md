@@ -53,7 +53,7 @@ Title 26 (Regular / Bold); all `#000` 85%, line heights 13–32.
 | Logo item | 33 wide, from 10 | logo button | done |
 | App name | Heavy 13, 11px padding each side (19 from the logo's glyph, 18 to the first title) | Bold, 19 and 18 (measured at 1:1) | done |
 | Menu titles | Semibold 13, 9px padding each side (18 between titles) | Semibold, 9px | done (the app-menu applet is rebuilt with the weight) |
-| Open title | pill radius 13, 25 tall (1px taller than the item), `#000` 8% (dark `#fff` 20%), text unchanged; on a real macOS 26 screen the pill reaches 9px past the title on each side | 12px pill, 24 tall, same fills, 9px past the title on each side | done |
+| Open title | pill radius 13, 25 tall (1px taller than the item), `#000` 8% (dark `#fff` 20%), text unchanged; on a real macOS 26 screen the pill reaches 9px past the title on each side | 12px pill, 24 tall, same fills, 9px past the title on each side; the text keeps its colour (Plasma turned it white under the pointer and while open, and the white stayed after the menu closed) | done |
 | Clock | Semibold 13.1 | Semibold | done |
 
 ## Windows (kit: Windows, Titlebars and Toolbars)
@@ -66,7 +66,7 @@ Title 26 (Regular / Bold); all `#000` 85%, line heights 13–32.
 | Title bar, no toolbar | 33 tall, title Bold 13 centred | 33, Bold | done |
 | Title bar with toolbar | 52 tall (XL toolbar buttons 36, capsule) or 40 (medium, 24px buttons) | Klassy + app toolbar | kept: toolbars are each app's |
 | Window shadow | 0 36 100 at 40% + 1px edge at 80% (dark: `#1e1e1e`, 1px white 20% inside) | Klassy very large, 160 | done |
-| Sidebar pane | 256 wide, `#fafafa` 80% | KDE's | kept |
+| Sidebar pane | 256 wide, `#fafafa` 80% | at least 210 wide (Dolphin opened its panel at about 140 and cut device names short); KDE's fill | done / kept |
 
 ## Sidebars (kit: Sidebars/Light/Medium)
 
@@ -76,6 +76,7 @@ Title 26 (Regular / Bold); all `#000` 85%, line heights 13–32.
 | Selection | radius 8, **10px from the sidebar's edge**, `#000` 11% at 50% (dark `#fff` 11% at 50%) | 10px in, text colour at 11% over the background, text unchanged | done |
 | Icon / text from the edge | 28 / 52 | KDE's | kept |
 | Section header | Bold 11 `#b2b2b2`, 18 tall | KDE's | kept |
+| Status bar | "11 items, 27.7 GB available" in words | count at the left, free space in words at the right (Dolphin's capacity bar beside it is hidden) | done |
 
 ## Alerts (kit: Alerts/Light/Stacked)
 

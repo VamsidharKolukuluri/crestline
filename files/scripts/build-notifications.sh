@@ -69,6 +69,16 @@ new = """        imagePath: "widgets/menubaritem"
 """
 if src.count(old) != 1:
     sys.exit("build-notifications.sh: appmenu background anchor not found once")
+src = src.replace(old, new)
+# A title keeps its colour under the pointer and while its menu is open, as on macOS (the pill
+# marks the open one). Plasma turns it to the highlighted-text colour, and since the open menu
+# grabs the pointer the hover never clears: a white title left on the bar after the menu closes.
+old = """        color: controlRoot.menuState === MenuDelegate.State.Rest ? Kirigami.Theme.textColor : Kirigami.Theme.highlightedTextColor
+"""
+new = """        color: Kirigami.Theme.textColor // Crestline: no colour change on hover or open, as on macOS
+"""
+if src.count(old) != 1:
+    sys.exit("build-notifications.sh: appmenu label colour anchor not found once")
 open(path, "w").write(src.replace(old, new))
 PY2
 fi

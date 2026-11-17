@@ -67,10 +67,22 @@ brightness_state() {
 # Terminal (Konsole) can't follow the system's light/dark setting, so its default profile is switched
 # with Dark Mode; new Terminal windows open in the matching one. A profile the user chose is left alone.
 terminal_profile() { # terminal_profile <profile file name>
+  local name=${1%.profile} service path current
   case "$(kreadconfig6 --file konsolerc --group "Desktop Entry" --key DefaultProfile)" in
     "" | Crestline.profile | "Crestline Dark.profile")
       kwriteconfig6 --file konsolerc --group "Desktop Entry" --key DefaultProfile "$1" ;;
   esac
+  # Open Terminal windows change with the appearance too, as macOS's Terminal does. Only sessions
+  # on Crestline's own profiles are switched; one the user set to another profile is left alone.
+  for service in $(busctl --user list --no-legend --acquired 2>/dev/null | awk '$1 ~ /^org\.kde\.konsole/ {print $1}'); do
+    for path in $(busctl --user tree --list "$service" 2>/dev/null | grep -E '^/Sessions/[0-9]+$'); do
+      current="$(busctl --user call "$service" "$path" org.kde.konsole.Session profile 2>/dev/null)"
+      case "$current" in
+        's "Crestline"' | 's "Crestline Dark"')
+          busctl --user call "$service" "$path" org.kde.konsole.Session setProfile s "$name" >/dev/null 2>&1 || true ;;
+      esac
+    done
+  done
 }
 
 status() {

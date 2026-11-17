@@ -39,7 +39,7 @@ corners concentric (a shape inset by *p* inside a corner of radius *R* gets radi
 | Traffic lights | 14px buttons, centres 23px apart, the first 16px from the window's left edge; title bar 33px tall with a bold title |
 | Calendar (clock popup) | today a filled accent circle, 80% of the cell's short side, with a white number; the chosen or hovered day a grey circle at 14% / 8%; months and years a pill half the cell's height |
 | Alerts (Shut Down, Restart, Log Out, Empty Trash) | 260px card, 16px padding (text inset a further 6), 26px corners; 64px icon, bold question 14px below, detail 6px below; 28px pill buttons 6px apart, the preferred one blue and first, Cancel last; screen dimmed 30% |
-| Sidebars (Files' Places) | rows inset 10px from the sidebar's edges; Devices in the same blue as the folders (Crestline's own drive, disc and removable icons at every size) |
+| Sidebars (Files' Places) | at least 210px wide; rows inset 10px from the sidebar's edges; Devices in the same blue as the folders (Crestline's own drive, disc and removable icons at every size) |
 | Files' views | no outline around the current item and nothing under the pointer; the selection shows where you are. A full-width status bar with the count and free space as text only (no disk bar, no zoom slider), no hamburger button, Split as an icon |
 | Dock icon spacing | 13px |
 | Dock padding | 12px at the sides, 16px above and below; 4px to the screen's edge |
@@ -48,7 +48,7 @@ corners concentric (a shape inset by *p* inside a corner of radius *R* gets radi
 
 | Element | Size | Corner radius |
 |---|---|---|
-| Menu bar | 24px tall, full width, clear: no fill, blur or line (solid while a window is maximised); first item 16px from the left edge; titles Semibold with 9px padding each side; the open title on a 12px-radius pill (black 8%, white 20% in dark). Status area: network and battery only, then Search, Control Center and the clock; under the tray's arrow only Notifications, Audio Volume, Brightness & Colour and Power Management (no Display Configuration, Clipboard or Disks & Devices: macOS has none in the bar) | — |
+| Menu bar | 24px tall, full width, clear: no fill, blur or line (solid while a window is maximised); first item 16px from the left edge; titles Semibold with 9px padding each side; the open title on a 12px-radius pill (black 8%, white 20% in dark), its text unchanged, and nothing on hover. Status area: network and battery only, then Search, Control Center and the clock; under the tray's arrow only Notifications, Audio Volume, Brightness & Colour and Power Management (no Display Configuration, Clipboard or Disks & Devices: macOS has none in the bar) | — |
 | Dock | 52px icons at rest, 1.75× magnified | 22px |
 | Dock icon shadow | black 28% (dark mode 45%), 2px down, ~6px blur | — |
 | Dock running dot | 4–5px, 2px above the dock's bottom edge | round |

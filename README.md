@@ -38,7 +38,7 @@
 - Files like Finder: an icon-only toolbar with no hamburger menu (the menus are in the menu bar), Places inset
   from the sidebar's edges, a full-width status bar with the item count and free space, and no outline around
   the "current" item (the selection shows where you are)
-- Terminal like macOS Terminal: no toolbar, a padded light page (dark in Dark Mode), JetBrains Mono
+- Terminal like macOS Terminal: no toolbar, a padded light page (dark in Dark Mode, open windows included), JetBrains Mono
 - **About This Computer** in the Crestline menu, like About This Mac: the computer's name, processor, memory,
   graphics, storage and Crestline version, with More Info… for the rest
 - Plain app names, as on macOS: Files, Terminal, App Store, Calculator, Screenshot... (old names still work in search)
