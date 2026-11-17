@@ -26,7 +26,7 @@ Title 26 (Regular / Bold); all `#000` 85%, line heights 13–32.
 | Menu bar app name | 13pt Heavy | Bold | kept (Inter has no Heavy; Bold reads the same at 13px) |
 | Window title | 13pt Bold, `#363636`; inactive `#b2b2b2` | Inter Semibold (set for the window manager; it had fallen back to Noto Sans) | done |
 | Alert title / body | 13pt Bold / 13pt Regular `#363636`, 16px line | Semibold / Regular | done |
-| Notification title / body | 13pt Bold / Regular `#363636`; time 11pt `#737373` | Bold / Regular | done |
+| Notification title / body | 13pt Bold / Regular `#363636`; time 11pt `#737373` | Semibold / Regular | done |
 | Sidebar rows / section header | 13pt Regular / 11pt Bold `#b2b2b2` | Regular / Bold | done |
 | Menu header, disabled item | 13pt Bold `#737373` / `#b2b2b2` | 70% text | done |
 
