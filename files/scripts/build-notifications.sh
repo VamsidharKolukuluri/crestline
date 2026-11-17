@@ -24,6 +24,14 @@ tar -xJf "$source_tarball" -C "$workdir" "plasma-workspace-$version/applets/noti
 applet="$workdir/plasma-workspace-$version/applets/notifications"
 appmenu="$workdir/plasma-workspace-$version/applets/appmenu"
 
+# Crestline: banner titles Semibold, the kit's Bold one step lighter for Inter (the applet's
+# Summary heading is Bold through Kirigami's level 4).
+if grep -q "^    level: 4$" "$applet/components/Summary.qml"; then
+  sed -i "s|^    level: 4$|    level: 4\n    font.weight: Font.DemiBold // Crestline: Semibold, the kit's Bold one step lighter for Inter|" "$applet/components/Summary.qml"
+else
+  echo "WARNING: notifications' Summary.qml changed; banner titles keep Kirigami's weight. Update build-notifications.sh." >&2
+fi
+
 # The menu bar's menu titles are Semibold in the macOS 27 kit (the app name is bolder still, which
 # Crestline's own app-name widget draws). Plasma's app-menu applet sets them in the plain font, and
 # its QML is compiled into the plugin, so it's rebuilt here with the weight changed. Padding and the
