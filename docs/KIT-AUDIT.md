@@ -109,7 +109,7 @@ The kit's icons are Apple's bitmaps and stay out of the repo; only their frame i
 | Corners | Sketch "smooth corners" at 0.6 throughout the kit, the iOS/macOS 26 continuous curve; Apple's icon grid puts the radius at 22.37% of the side | continuous corners at 22.37% from Figma's smoothing algorithm (`dev/icons/squircle.py`, smoothing 0.6) | done |
 | Dock running dot | 4px, 3 below the icon's bottom edge | 6px, 4 below the icon box; with the tile now reaching the box's edge the visual gap matches (it was 7 with the inset tile) | done |
 | Third-party art | — (the kit shows only Apple's apps) | the app's own icon at 62% of the tile (40 of 64) on a white-to-`#e6e9f3` tile | kept |
-| Dark Mode | every app icon has a Dark variant (App Icons/*/Dark): the same glyph on a darker, richer background | `Crestline-Dark` icon theme, chosen by the dark look-and-feel: the hand-made tiles' gradients at 55% lightness and 108% saturation (`dev/icons/make_dark_icons.py`); generated third-party tiles stay white, as macOS leaves third-party icons alone | done |
+| Dark Mode | every app icon has a Dark variant (App Icons/*/Dark): the same glyph on a darker, richer background | `Crestline-Dark` icon theme, chosen by the dark look-and-feel: the hand-made tiles' gradients at 55% lightness and 108% saturation (`dev/icons/make_dark_icons.py`); generated third-party tiles stay white, as macOS leaves third-party icons alone; the dock reloads its icons on the switch (it kept the loaded set before) | done |
 
 ## Forms and sheets (kit: Forms/Example Forms, Dialogs/Save Dialog)
 
