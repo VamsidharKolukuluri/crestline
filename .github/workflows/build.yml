@@ -40,3 +40,4 @@ jobs:
           registry_token: ${{ github.token }}
           pr_event_number: ${{ github.event.number }}
           maximize_build_space: true
+          retry_push_count: 2 # a first push to a new package name was refused once while its cache push raced it

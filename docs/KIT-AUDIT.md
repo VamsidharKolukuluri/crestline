@@ -126,7 +126,7 @@ The guidelines are read for anything the kit does not draw. Numbers they give fo
 | Guideline | HIG | Crestline |
 |---|---|---|
 | Menu bar height | 24pt | 24 (kit: Menu Bar/Item) |
-| Default / minimum type size | 13pt / 10pt | 10pt Inter (13.3px) / 7.5pt smallest readable |
+| Default / minimum type size | 13pt / 10pt | 10pt Inter (13.3px) / 8pt smallest readable (10.7px), toolbars 9pt |
 | Text styles | Large Title 26/32, Title 1 22/26, Title 2 17/22, Title 3 15/20, Headline 13 Bold, Body 13/16, Callout 12/15, Subheadline 11/14, Footnote and Captions 10/13 | body, menus, sidebars at 13.3px; Kirigami's heading scale (1.35/1.2/1.15/1.1 × body) stands in for the titles |
 | Pointer hit regions | about 12pt of padding around controls with a bezel, 24pt without | KDE's controls are 24–30 tall with Qt's own spacing; nothing added |
 | App menu | app name in bold, one-word menu titles | the app's name in Bold, titles as the app names them |

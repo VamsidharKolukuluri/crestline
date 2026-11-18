@@ -35,9 +35,8 @@ Item {
 
         Rectangle {
             anchors.fill: parent
-            anchors.margins: 4
             visible: tile.isFolder
-            radius: 18
+            radius: 18 // 22.5% of the 80px tile, the app icons' corner (docs/KIT-AUDIT.md, App icons)
             color: Qt.rgba(1, 1, 1, 0.22)
             border.width: 1
             border.color: Qt.rgba(1, 1, 1, 0.45)
