@@ -143,7 +143,7 @@ keyboard instead (QEMU monitor `sendkey down` / `sendkey ret`).
 1. Push this repo to GitHub.
 2. Create a signing key: `brew install cosign && cosign generate-key-pair` (leave the password empty).
    Commit `cosign.pub` to the repo root. Add the contents of `cosign.key` as a repo secret called `SIGNING_SECRET`, and **never commit `cosign.key`**.
-3. The **build-crestline** action runs on every push and publishes `ghcr.io/<you>/crestline:latest`.
+3. The **build-crestline** action runs on every push and publishes `ghcr.io/<you>/crestline:latest` (x86-64, on Universal Blue's Kinoite) and `ghcr.io/<you>/crestline-arm64:latest` (64-bit Arm, on Fedora's Kinoite, built natively on GitHub's Arm runner). Both come from the same module list, `recipes/modules.yml`.
 
 ## 3. Switch a Fedora Atomic machine to Crestline
 
@@ -152,11 +152,14 @@ sudo bootc switch ghcr.io/<you>/crestline:latest
 systemctl reboot
 ```
 
+On a 64-bit Arm machine the image is `ghcr.io/<you>/crestline-arm64:latest`; a Snapdragon X laptop
+(Samsung Galaxy Book4 Edge 15) needs the device tree and firmware steps in `docs/SNAPDRAGON.md`.
+
 An installable ISO comes later, generated with `bluebuild generate-iso`.
 
 ## Known gaps
 
-- The image builds for x86-64 only; ARM (Snapdragon laptops, Macs) is still to do.
+- The 64-bit Arm image (`crestline-arm64`) builds on Fedora's own Kinoite, without Universal Blue's codecs, and has not yet booted on real hardware; the Snapdragon X laptop route in `docs/SNAPDRAGON.md` is untested.
 - Flatpak apps installed per user (`flatpak install --user`) don't get tiles yet; system-wide installs (Discover's default) do.
 - The login screen is still KDE's: its QML is compiled into Plasma Login Manager's greeter, unlike the lock screen's.
 - The hamburger-free toolbars and Terminal's missing toolbar are copies of each app's 26.08 toolbar file; an app
