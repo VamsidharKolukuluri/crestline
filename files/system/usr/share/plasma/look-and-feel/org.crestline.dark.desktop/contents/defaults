@@ -5,7 +5,7 @@ widgetStyle=Klassy
 ColorScheme=WhiteSurDark
 
 [kdeglobals][Icons]
-Theme=Crestline
+Theme=Crestline-Dark
 
 [plasmarc][Theme]
 name=CrestlineDark
