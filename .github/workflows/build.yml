@@ -17,8 +17,8 @@ concurrency:
 
 jobs:
   bluebuild:
-    name: Build Crestline image
-    runs-on: ubuntu-latest
+    name: Build Crestline image (${{ matrix.recipe }})
+    runs-on: ${{ matrix.runner }}
     permissions:
       contents: read
       packages: write
@@ -26,8 +26,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        recipe:
-          - recipe.yml
+        include:
+          - recipe: recipe.yml # x86_64: ghcr.io/<owner>/crestline
+            runner: ubuntu-latest
+          - recipe: recipe-arm64.yml # aarch64: ghcr.io/<owner>/crestline-arm64, built natively on an Arm runner
+            runner: ubuntu-24.04-arm
     steps:
       - name: Build custom image
         uses: blue-build/github-action@v1.8

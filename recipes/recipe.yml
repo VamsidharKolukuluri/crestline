@@ -2,57 +2,10 @@
 name: crestline
 description: Crestline — reach the crest. A macOS-inspired KDE Plasma desktop on Fedora Atomic.
 
-# Universal Blue's KDE (Kinoite) image: Fedora Atomic + codecs + sane defaults.
+# Universal Blue's KDE (Kinoite) image: Fedora Atomic + codecs + sane defaults. x86_64 only;
+# the aarch64 image (recipe-arm64.yml) builds on Fedora's own Kinoite.
 base-image: ghcr.io/ublue-os/kinoite-main
 image-version: latest
 
 modules:
-  # Everything under files/system is copied onto / in the image.
-  - type: files
-    files:
-      - source: system
-        destination: /
-
-  - type: dnf
-    install:
-      packages:
-        - plymouth-plugin-script # needed by the Crestline boot splash
-        - rsms-inter-fonts # SF-style UI font (open licence)
-        - jetbrains-mono-fonts # monospace for Terminal and editors (in the role of SF Mono)
-        - librsvg2-tools # rsvg-convert, used by render-branding.sh and build-cursors.sh
-        - xcursorgen # packs Crestline's pointers into a cursor theme (build-cursors.sh)
-        - python3 # runs the app icon tile generator
-        # The everyday apps macOS has built in that Fedora Kinoite leaves to Flatpaks (since Fedora 39):
-        # Image Viewer, Document Viewer and Calculator. As RPMs they get Crestline's names, tiles,
-        # toolbars and window decoration like the rest, and work before any Flatpak is installed.
-        - gwenview
-        - okular
-        - kcalc
-
-  - type: script
-    scripts:
-      - build-glass.sh # Liquid Glass KWin effect, compiled against this image's exact KWin
-      - build-apps.sh # Crestline Dock and Launchpad (sources in files/system/usr/src/)
-      - build-klassy.sh # Klassy window decoration: traffic lights, unified title bar, soft shadows
-      - build-notifications.sh # macOS-style notification banners (Plasma's applet, rebuilt)
-      - install-themes.sh # Crestline Plasma styles (from WhiteSur's) and colours
-      - install-session-screens.sh # Shut Down / Restart / Log Out alert and lock screen, macOS-style
-      - install-calendar.sh # today as a blue circle in the clock's calendar
-      - install-mission-control.sh # window titles without the app name in Mission Control
-      - rename-apps.sh # plain app names: Files, Terminal, App Store...
-      - render-branding.sh # wallpapers, boot splash, app icon tiles
-      - build-cursors.sh # Crestline's pointers, packed as a cursor theme
-      - set-os-release.sh # "Crestline" in About This System
-
-  # Keeps Crestline icon tiles in step with installed Flatpak apps.
-  - type: systemd
-    system:
-      enabled:
-        - crestline-app-tiles.path
-        - crestline-app-tiles.service
-
-  # Rebuilds the initramfs so the Crestline boot splash is used.
-  - type: initramfs
-
-  # Signs the image so `bootc`/`rpm-ostree` can verify updates. Needs cosign.pub + SIGNING_SECRET.
-  - type: signing
+  - from-file: modules.yml

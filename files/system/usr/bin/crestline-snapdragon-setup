@@ -1,0 +1,105 @@
+#!/usr/bin/env bash
+# crestline-snapdragon-setup: finish a Crestline install on the Samsung Galaxy Book4 Edge 15
+# (Snapdragon X X1-26-100 or X Plus X1P-42-100; model numbers NP750XQB / NP750XQA).
+#
+# Fedora's kernel has no device tree for this laptop, so GRUB must hand the kernel Crestline's
+# copy on every boot, the laptop's DSP, GPU and video firmware has to come from Samsung's own
+# Windows driver download (the files are signed for this board; linux-firmware cannot carry
+# them), and the kernel needs the options Fedora documents for Snapdragon X laptops.
+#
+# Run once, as root, from the installed system:  sudo crestline-snapdragon-setup
+# Needs Secure Boot off in the laptop's firmware: GRUB refuses the `devicetree` command under
+# Secure Boot. Re-run after any step fails; every step is safe to repeat.
+set -euo pipefail
+
+DTB_NAME=x1p42100-samsung-galaxy-book4-edge-15.dtb
+DTB_SRC=/usr/share/crestline/snapdragon/$DTB_NAME
+FW_DIR=/var/lib/firmware/qcom/x1p42100/SAMSUNG/galaxy-book4-edge
+# Samsung's Qualcomm driver pack 2.5.30.1086 for the NP750XQB (the file the kernel's firmware
+# names were matched to by the community's port; see docs/SNAPDRAGON.md).
+FW_URL='https://downloadcenter.samsung.com/content/DR/202507/20250721081640119/BASW-A4325A01_1063.zip'
+FW_SHA256=04b1d92deacf4ff7848224c7f3d5061618678d19c585ccb47786e672a719a843
+# member in Samsung's zip -> name the device tree asks for
+FW_FILES=(
+  'Chipset/qcsubsys_ext_adsp_ss8380_NX15SE/adsp_dtbs.elf:adsp_dtbs.elf'
+  'Chipset/qcsubsys_ext_adsp_ss8380_NX15SE/adspr.jsn:adspr.jsn'
+  'Chipset/qcsubsys_ext_adsp_ss8380_NX15SE/adsps.jsn:adsps.jsn'
+  'Chipset/qcsubsys_ext_adsp_ss8380_NX15SE/adspua.jsn:adspua.jsn'
+  'Chipset/qcnspmcdm_ext_cdsp8380/cdsp_dtbs.elf:cdsp_dtbs.elf'
+  'Chipset/qcnspmcdm_ext_cdsp8380/cdspr.jsn:cdspr.jsn'
+  'Chipset/qcsubsys_ext_adsp_ss8380_NX15SE/qcadsp8380.mbn:qcadsp8380.mbn'
+  'Chipset/qcnspmcdm_ext_cdsp8380/qccdsp8380.mbn:qccdsp8380.mbn'
+  'Graphics/qcdx8380_ss_se/qcdxkmsucpurwa.mbn:qcdxkmsucpurwa.mbn'
+  'Graphics/qcdx8380_ss_se/qcvss8380_pa.mbn:qcvss8380_pa.mbn'
+)
+# Fedora's documented options for Snapdragon X laptops, plus the firmware path for the files
+# above (/usr is read-only on Fedora Atomic; /var/lib/firmware is searched first with this).
+KARGS=(clk_ignore_unused pd_ignore_unused systemd.tpm2_wait=0 firmware_class.path=/var/lib/firmware)
+
+if [[ $EUID -ne 0 ]]; then
+  echo "Run as root: sudo crestline-snapdragon-setup" >&2
+  exit 1
+fi
+if [[ $(uname -m) != aarch64 ]]; then
+  echo "This is not a 64-bit Arm system ($(uname -m)); nothing to do." >&2
+  exit 1
+fi
+if [[ ! -f $DTB_SRC ]]; then
+  echo "This image carries no device tree at $DTB_SRC; is it crestline-arm64?" >&2
+  exit 1
+fi
+product=$(cat /sys/class/dmi/id/product_name 2>/dev/null || echo unknown)
+echo "==> Laptop reports: $product"
+case $product in
+  *"Galaxy Book4 Edge"*|*"Galaxy Book5 Edge"*) ;;
+  *) echo "    Not a Galaxy Book4 Edge; the device tree below is for that laptop only. Continuing anyway." ;;
+esac
+
+echo "==> Device tree: /boot/dtb/$DTB_NAME"
+install -D -m 644 "$DTB_SRC" "/boot/dtb/$DTB_NAME"
+# Fedora's GRUB uses the `devicetree` environment variable for every boot entry that names no
+# tree of its own, so this survives updates (ostree rewrites the entries, not grubenv).
+grub2-editenv - set "devicetree=/dtb/$DTB_NAME"
+echo "    grubenv: $(grub2-editenv - list | grep '^devicetree=')"
+
+echo "==> Kernel options: ${KARGS[*]}"
+args=()
+for k in "${KARGS[@]}"; do args+=("--append-if-missing=$k"); done
+rpm-ostree kargs "${args[@]}" >/dev/null
+
+if [[ -f $FW_DIR/qcadsp8380.mbn ]]; then
+  echo "==> Firmware already in $FW_DIR"
+else
+  echo "==> Firmware: downloading Samsung's driver pack (about 1 GB) to /var/tmp"
+  zip=/var/tmp/samsung-basw-a4325a01-1063.zip
+  if [[ ! -f $zip ]] || ! echo "$FW_SHA256  $zip" | sha256sum -c --quiet 2>/dev/null; then
+    curl -fL --retry 3 -o "$zip" "$FW_URL"
+    echo "$FW_SHA256  $zip" | sha256sum -c --quiet
+  fi
+  mkdir -p "$FW_DIR"
+  # Unpacked without running anything from it: only the ten files the device tree asks for.
+  python3 -I - "$zip" "$FW_DIR" "${FW_FILES[@]}" <<'PY'
+import sys, zipfile, os
+zip_path, out_dir, *pairs = sys.argv[1:]
+with zipfile.ZipFile(zip_path) as z:
+    names = set(z.namelist())
+    for pair in pairs:
+        member, target = pair.split(":")
+        found = next((n for n in names if n.replace("\\", "/").endswith(member)), None)
+        if not found:
+            sys.exit(f"{member} not in {zip_path}")
+        with z.open(found) as src, open(os.path.join(out_dir, target), "wb") as dst:
+            dst.write(src.read())
+        print("   ", target)
+PY
+  chmod 644 "$FW_DIR"/*
+  restorecon -R /var/lib/firmware 2>/dev/null || true
+fi
+
+cat <<EOF
+
+Done. Reboot to use the device tree, firmware and kernel options.
+If the laptop does not come back up: boot the live USB again, mount the installed /boot and run
+  grub2-editenv /path/to/boot/grub2/grubenv unset devicetree
+to go back to how it booted before, and check in the firmware setup that Secure Boot is off.
+EOF
