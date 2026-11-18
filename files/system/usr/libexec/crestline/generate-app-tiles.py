@@ -32,7 +32,17 @@ FLATPAK_EXPORTS = "/var/lib/flatpak/exports/share"
 ART_SIZE = 256  # the app artwork is embedded as a PNG this size
 MARKER = "<!-- crestline: generated tile -->"
 
-# Tile: a soft white rounded square with a hairline edge, the app's art at 72% in the middle.
+# Tile: a soft white rounded square filling the icon, the app's art at 62% in the middle. The
+# shape is macOS 26's icon tile: continuous corners at 22.37% of the side, no margin, no edge
+# (dev/icons/squircle.py prints this path; keep the two in step).
+TILE_PATH = (
+    "M 22.907 0 L 41.093 0 c 8.018 0 12.027 0 15.09 1.56 a 14.317 14.317 0 0 1 6.257 6.257 "
+    "c 1.56 3.063 1.56 7.072 1.56 15.09 L 64 41.093 c 0 8.018 0 12.027 -1.56 15.09 "
+    "a 14.317 14.317 0 0 1 -6.257 6.257 c -3.063 1.56 -7.072 1.56 -15.09 1.56 L 22.907 64 "
+    "c -8.018 0 -12.027 0 -15.09 -1.56 a 14.317 14.317 0 0 1 -6.257 -6.257 "
+    "c -1.56 -3.063 -1.56 -7.072 -1.56 -15.09 L 0 22.907 c 0 -8.018 0 -12.027 1.56 -15.09 "
+    "a 14.317 14.317 0 0 1 6.257 -6.257 c 3.063 -1.56 7.072 -1.56 15.09 -1.56 Z"
+)
 TILE = MARKER + """
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 64 64" width="64" height="64">
   <defs>
@@ -41,9 +51,8 @@ TILE = MARKER + """
       <stop offset="1" stop-color="#e6e9f3"/>
     </linearGradient>
   </defs>
-  <rect x="4" y="4" width="56" height="56" rx="13" fill="url(#t)"/>
-  <rect x="4.5" y="4.5" width="55" height="55" rx="12.5" fill="none" stroke="#1d2340" stroke-opacity="0.10"/>
-  <image x="9" y="9" width="46" height="46" xlink:href="{href}"/>
+  <path d=\"""" + TILE_PATH + """\" fill="url(#t)"/>
+  <image x="12" y="12" width="40" height="40" xlink:href="{href}"/>
 </svg>
 """
 

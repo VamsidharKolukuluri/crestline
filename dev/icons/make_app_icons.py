@@ -7,9 +7,19 @@ it, so the set stays consistent. Designs avoid Apple's: different colours, motif
     python3 dev/icons/make_app_icons.py
 """
 
+import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from squircle import path as squircle_path  # noqa: E402
+
 OUT = Path(__file__).resolve().parents[2] / "files/system/usr/share/icons/Crestline/apps/scalable"
+
+# The tile fills the whole icon, as macOS 26's icons do (the kit's Dock holds 36px icons with no
+# margin), with the kit's continuous corners (docs/KIT-AUDIT.md, App icons). The glyphs were drawn
+# for the earlier 56px tile inset 4px, so they are scaled up about the centre to keep their share.
+TILE_PATH = squircle_path(64)
+GLYPH_SCALE = 64 / 56
 
 FRAME = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <defs>
@@ -21,10 +31,13 @@ FRAME = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64
       <stop offset="0" stop-color="#fff" stop-opacity="0.30"/>
       <stop offset="0.5" stop-color="#fff" stop-opacity="0"/>
     </linearGradient>
+    <clipPath id="tile"><path d="{tile}"/></clipPath>
   </defs>
-  <rect x="4" y="4" width="56" height="56" rx="13" fill="url(#bg)"/>
-  <rect x="4" y="4" width="56" height="56" rx="13" fill="url(#sheen)"/>
+  <path d="{tile}" fill="url(#bg)"/>
+  <path d="{tile}" fill="url(#sheen)"/>
+  <g clip-path="url(#tile)" transform="translate(32 32) scale({scale:.4f}) translate(-32 -32)">
 {glyph}
+  </g>
 </svg>
 """
 
@@ -116,7 +129,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     for name, (aliases, top, bottom, glyph) in ICONS.items():
         target = OUT / f"{name}.svg"
-        target.write_text(FRAME.format(top=top, bottom=bottom, glyph=glyph))
+        target.write_text(FRAME.format(top=top, bottom=bottom, glyph=glyph, tile=TILE_PATH, scale=GLYPH_SCALE))
         for alias in aliases:
             link = OUT / f"{alias}.svg"
             if link.is_symlink() or link.exists():

@@ -99,6 +99,41 @@ Title 26 (Regular / Bold); all `#000` 85%, line heights 13–32.
 | Time | 11pt `#737373`, right-aligned 14 in, top row | KDE's age text | done |
 | Shadow | 0 4 16 at 10% | Plasma's | kept |
 
+## App icons (kit: Menu Bar and Dock/App Icons, 72×72; Dock/Icon, 36×47)
+
+The kit's icons are Apple's bitmaps and stay out of the repo; only their frame is measured.
+
+| | Kit | Crestline | Status |
+|---|---|---|---|
+| Tile | fills the whole icon: a 72px bitmap on a 72px symbol, no margin, no edge or shadow of its own (the Dock draws 36px icons edge to edge) | was a 56px rounded square inset 4 on a 64px canvas, with a hairline edge on generated tiles; now fills the canvas, no edge, glyphs scaled up by 64/56 to keep their share (`dev/icons/make_app_icons.py`, `generate-app-tiles.py`) | done |
+| Corners | Sketch "smooth corners" at 0.6 throughout the kit, the iOS/macOS 26 continuous curve; Apple's icon grid puts the radius at 22.37% of the side | continuous corners at 22.37% from Figma's smoothing algorithm (`dev/icons/squircle.py`, smoothing 0.6) | done |
+| Dock running dot | 4px, 3 below the icon's bottom edge | 6px, 4 below the icon box; with the tile now reaching the box's edge the visual gap matches (it was 7 with the inset tile) | done |
+| Third-party art | — (the kit shows only Apple's apps) | the app's own icon at 62% of the tile (40 of 64) on a white-to-`#e6e9f3` tile | kept |
+
+## Forms and sheets (kit: Forms/Example Forms, Dialogs/Save Dialog)
+
+| | Kit | Crestline | Status |
+|---|---|---|---|
+| Form window | radius 26, the form inset 20 | KDE's System Settings pages are Kirigami's own (list pages, FormCards where a module uses them) | kept: no style hook short of patching Kirigami |
+| Form group | `#000` 3% fill, radius 12; rows 40 tall (48 with a 24px control), 1px `#000` 5% separators; label Medium 13 at 85% left, control right-aligned; subtitle Medium 11 at 50% | — | kept, see above |
+| Save sheet | 390 wide, radius 26, 20 padding; title Bold 14, text Medium 11; label column 92 wide Regular 13 at 50%; 230×24 fields 36 apart; 76×24 buttons bottom-right, default right-most, destructive at the left | KDE's file dialog is a full window with its own layout | kept |
+| Scroll edge effect | the title bar/toolbar area is white 85% with a blur over scrolling content, ⅔px `#000` 5% bottom edge | toolbars are opaque window colour; Klassy's unified title bar hides the seam at rest | kept |
+
+## HIG cross-check (developer.apple.com/design/human-interface-guidelines, read 18 November 2026)
+
+The guidelines are read for anything the kit does not draw. Numbers they give for macOS, and what Crestline does:
+
+| Guideline | HIG | Crestline |
+|---|---|---|
+| Menu bar height | 24pt | 24 (kit: Menu Bar/Item) |
+| Default / minimum type size | 13pt / 10pt | 10pt Inter (13.3px) / 7.5pt smallest readable |
+| Text styles | Large Title 26/32, Title 1 22/26, Title 2 17/22, Title 3 15/20, Headline 13 Bold, Body 13/16, Callout 12/15, Subheadline 11/14, Footnote and Captions 10/13 | body, menus, sidebars at 13.3px; Kirigami's heading scale (1.35/1.2/1.15/1.1 × body) stands in for the titles |
+| Pointer hit regions | about 12pt of padding around controls with a bezel, 24pt without | KDE's controls are 24–30 tall with Qt's own spacing; nothing added |
+| App menu | app name in bold, one-word menu titles | the app's name in Bold, titles as the app names them |
+| Window controls | colour only on the key window; inactive windows grey | key window coloured, inactive `#6c7680` 5% (kit) |
+| App icon | square 1024px layout, system-masked rounded rectangle; no custom shadows or bevels | the tile above, no shadow of its own (the Dock adds one) |
+| Materials | Liquid Glass for controls and navigation (dock, sidebars, toolbars), standard materials in content; do not use glass in the content layer | glass on the dock, Launchpad, Search, Control Center and the menu bar; windows and content opaque |
+
 ## Dock (kit: Dock/Light Dock, 1107×58 at 36px icons)
 
 Proportions scaled to Crestline's 52px icons (×1.44).

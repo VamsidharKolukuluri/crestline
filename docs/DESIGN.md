@@ -66,7 +66,7 @@ corners concentric (a shape inset by *p* inside a corner of radius *R* gets radi
 | Scrollbars | 6px capsule, 3px from the edge, no arrows; text colour at 50% (70% under the pointer) | pill |
 | Control Center platters and toggles | toggles 52px tall | 10px |
 | Control Center sliders, segmented controls | 24px tall | pill |
-| App icons | rounded square, 56/64 of the canvas | ~23% of the side (13/56) |
+| App icons | rounded square filling the canvas (macOS 26: no margin; the kit's Dock holds 36px icons edge to edge) | 22.37% of the side with continuous corners (Sketch smoothing 0.6; `dev/icons/squircle.py`) |
 | Launchpad icons | 80px | as app icons |
 | Launchpad search field | 260×32px, white 16% fill (22% focused), white 30% edge | pill |
 | Search panel | 680px wide, 52px field, 40px result rows, 22% down the screen | 20px (as the dock); result rows 12px (concentric: 20 − 8px inset) |

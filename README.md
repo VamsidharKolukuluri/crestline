@@ -79,7 +79,7 @@
 | Night | `#070B1D` (boot splash) |
 | Font | Inter (UI), JetBrains Mono (code) |
 | Logo | Two peaks on a gradient rounded square, `files/system/usr/share/pixmaps/crestline-logo.svg` |
-| App icons | Gradient rounded square, soft top sheen, white glyph (`files/system/usr/share/icons/Crestline/`); other apps get their own art on a white Crestline tile |
+| App icons | macOS 26's tile: a rounded square filling the icon with continuous corners, gradient and soft top sheen, white glyph (`files/system/usr/share/icons/Crestline/`); other apps get their own art on a white Crestline tile of the same shape |
 | Folders | Blue-to-violet folder with a white glyph per kind; glass Trash |
 | Release codenames | Mountain peaks: 1.0 Everest, 1.1 K2, 2.0 Kangchenjunga… |
 
