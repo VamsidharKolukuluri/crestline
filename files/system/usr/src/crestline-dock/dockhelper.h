@@ -16,6 +16,8 @@ class DockHelper : public QObject
     Q_PROPERTY(bool trashFull READ trashFull NOTIFY trashFullChanged)
     // "glossy" or "frosted", from ~/.config/crestlinerc (set by crestline-glass).
     Q_PROPERTY(QString glassStyle READ glassStyle NOTIFY glassStyleChanged)
+    // Counts icon theme changes (Dark Mode swaps Crestline for Crestline-Dark); the dock reloads its icons on each.
+    Q_PROPERTY(int iconEpoch READ iconEpoch NOTIFY iconEpochChanged)
 
 public:
     explicit DockHelper(QObject *parent = nullptr);
@@ -31,10 +33,12 @@ public:
 
     bool trashFull() const;
     QString glassStyle() const;
+    int iconEpoch() const;
 
 Q_SIGNALS:
     void trashFullChanged();
     void glassStyleChanged();
+    void iconEpochChanged();
 
 private:
     void updateTrash();
@@ -46,4 +50,5 @@ private:
     QString m_configFile;
     QFileSystemWatcher m_configWatcher;
     QString m_glassStyle = QStringLiteral("glossy");
+    int m_iconEpoch = 0;
 };

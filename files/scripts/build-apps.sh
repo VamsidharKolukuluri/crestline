@@ -15,7 +15,7 @@ rpm -qa --qf '%{NAME}\n' | sort -u > "$workdir/before"
 dnf install -y --setopt=install_weak_deps=False \
   cmake gcc-c++ extra-cmake-modules \
   qt6-qtbase-devel qt6-qtdeclarative-devel layer-shell-qt-devel \
-  kf6-kwindowsystem-devel kf6-kservice-devel kf6-kio-devel kf6-krunner-devel
+  kf6-kwindowsystem-devel kf6-kservice-devel kf6-kio-devel kf6-krunner-devel kf6-kiconthemes-devel
 
 for app in "${apps[@]}"; do
   echo "==> Building $app"

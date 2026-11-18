@@ -1,5 +1,6 @@
 #include "dockhelper.h"
 
+#include <KIconLoader>
 #include <KWindowEffects>
 #include <QDir>
 #include <QProcess>
@@ -21,6 +22,20 @@ DockHelper::DockHelper(QObject *parent)
     connect(&m_configWatcher, &QFileSystemWatcher::directoryChanged, this, &DockHelper::updateGlassStyle);
     connect(&m_configWatcher, &QFileSystemWatcher::fileChanged, this, &DockHelper::updateGlassStyle);
     updateGlassStyle();
+
+    // Dark Mode switches the icon theme (Crestline <-> Crestline-Dark). Touching the global loader
+    // here subscribes this process to the change notice; the dock's icons reload on each one.
+    const auto bump = [this] {
+        ++m_iconEpoch;
+        Q_EMIT iconEpochChanged();
+    };
+    connect(KIconLoader::global(), &KIconLoader::iconChanged, this, bump);
+    connect(KIconLoader::global(), &KIconLoader::iconLoaderSettingsChanged, this, bump);
+}
+
+int DockHelper::iconEpoch() const
+{
+    return m_iconEpoch;
 }
 
 void DockHelper::setInputRegion(QWindow *window, const QRectF &rect)

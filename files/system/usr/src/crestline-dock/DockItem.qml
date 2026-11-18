@@ -32,6 +32,14 @@ Item {
     Kirigami.Icon {
         id: icon
         source: item.iconSource
+        // Dark Mode swaps the icon theme; the loaded icon stays unless it is asked for again.
+        Connections {
+            target: DockHelper
+            function onIconEpochChanged() {
+                icon.source = ""
+                icon.source = Qt.binding(function() { return item.iconSource })
+            }
+        }
         width: item.iconSide
         height: item.iconSide
         anchors.bottom: parent.bottom
