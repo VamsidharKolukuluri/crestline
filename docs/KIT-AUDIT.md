@@ -169,7 +169,7 @@ Proportions scaled to Crestline's 52px icons (×1.44).
 | Stepper | 20×24, two 20×12 halves at 8%, 1px `#d9d9d9` between | Klassy's arrows inside the field | kept |
 | Popover | radius 20, `#fff` 70% + `#bfbfbf` 10%, shadow 0 18 46 at 25% | 20, `#f7f7f7` 72% (dark `#1e1e1e` 85%), WhiteSur's shadow | done |
 | Tooltip | 19 tall, Medium 11 `#4c4c4c`, `#e7e7e7` 85% (dark `#262626` 80%, white 15% edge), 6px side padding, square | dock tooltips as the kit (seen on screen once a dock click gave the VM pointer hover); app tooltips `#e7e7e7` with `#4c4c4c` text (dark `#262626`, white) through the colour schemes, Klassy's rounded corners | done |
-| Scrollbar | 6px capsule, 3px in, `#000` 50% (dark `#fff` 55%), no arrows | 6px capsule, 3px in, text colour 50% (70% hovered), no arrows | done; Files' own view still tints its slider with the accent (Dolphin, not the style) |
+| Scrollbar | 6px capsule, 3px in, `#000` 50% (dark `#fff` 55%), no arrows | 6px capsule, 3px in, text colour 50% (70% hovered), no arrows, focused or not (Klassy turned the slider accent-blue whenever its view had focus, as Files' always does) | done |
 
 ## Materials (kit: Materials page)
 

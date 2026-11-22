@@ -642,6 +642,25 @@ src = replace_span(src, """    QRectF shadowedRect = this->shadowedRect(rect);
 }
 """, "button frame")
 
+# Scrollbar slider: the kit's grey capsule, the text colour at 50% (70% under the pointer). Klassy
+# turned it accent-blue whenever the view had keyboard focus, which Files' view always has.
+src = replace_span(src, """QColor Helper::scrollBarHandleColor(const QPalette &palette, bool mouseOver, bool hasFocus, qreal opacity, AnimationMode mode) const
+{
+""", """    return color;
+}
+""", """QColor Helper::scrollBarHandleColor(const QPalette &palette, bool mouseOver, bool hasFocus, qreal opacity, AnimationMode mode) const
+{
+    // Crestline: never the accent, focused or not; 50% at rest, 70% under the pointer.
+    Q_UNUSED(hasFocus)
+    const QColor rest(alphaColor(palette.color(QPalette::WindowText), 0.5));
+    const QColor hover(alphaColor(palette.color(QPalette::WindowText), 0.7));
+    if (mode == AnimationHover) {
+        return KColorUtils::mix(rest, hover, opacity);
+    }
+    return mouseOver ? hover : rest;
+}
+""", "scrollbar handle colour")
+
 open(helper_path, "w").write(src)
 
 # ---------------------------------------------------------------- breezestyle.cpp
