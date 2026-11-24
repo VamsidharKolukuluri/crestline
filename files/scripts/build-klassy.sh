@@ -661,6 +661,18 @@ src = replace_span(src, """QColor Helper::scrollBarHandleColor(const QPalette &p
 }
 """, "scrollbar handle colour")
 
+# Scrollbar slider: one solid capsule, as the kit's. Klassy drew a 1px rim in the full colour around
+# a fill at half of it.
+src = replace_once(src, """    painter->setPen(Qt::NoPen);
+    painter->setPen(QPen(fg, 1.001));
+    painter->setBrush(KColorUtils::overlayColors(bg, alphaColor(fg, 0.5)));
+    painter->drawRoundedRect(strokedRect(baseRect), radius, radius);
+""", """    Q_UNUSED(bg)
+    painter->setPen(Qt::NoPen); // Crestline: a solid capsule, no rim
+    painter->setBrush(fg);
+    painter->drawRoundedRect(baseRect, radius, radius);
+""", "scrollbar handle")
+
 open(helper_path, "w").write(src)
 
 # ---------------------------------------------------------------- breezestyle.cpp
@@ -960,6 +972,14 @@ src = replace_once(src, """        const bool active(menuItemOption->checked);
         mark.setColor(QPalette::HighlightedText, palette.color(selected ? QPalette::HighlightedText : QPalette::WindowText));
         _helper->renderRadioButton(painter, checkBoxRect, mark, selected, active ? RadioOn : RadioOff, false, sunken);
 """, "menu radio mark")
+
+# Scrollbar slider: draw the colour as given (50%, 70% under the pointer). Klassy scaled its alpha by
+# 0.7 unless the pointer was over the scrollbar, which made the kit's 50% about 35%.
+src = replace_once(src, """    if (StyleConfigData::animationsEnabled()) {
+        color.setAlphaF(color.alphaF() * (0.7 + Metrics::Blend_Value * grooveAnimationOpacity));
+    }
+""", """    Q_UNUSED(grooveAnimationOpacity) // Crestline: the slider's colour as the kit's, no extra fade
+""", "scrollbar handle alpha")
 
 open(style_path, "w").write(src)
 PY
