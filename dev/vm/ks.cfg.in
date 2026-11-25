@@ -10,6 +10,7 @@ timezone Etc/UTC
 network --bootproto=dhcp --hostname=crestline-dev
 
 rootpw --lock
+# Throwaway password for a local-only dev VM (SSH key login is configured below).
 user --name=crest --password=crestline --plaintext --groups=wheel
 sshkey --username=crest "@SSH_PUBKEY@"
 
