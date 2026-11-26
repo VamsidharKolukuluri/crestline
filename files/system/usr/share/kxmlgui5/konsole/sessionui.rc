@@ -7,7 +7,7 @@
     menu bar along the top. Otherwise this is the 26.08 release's own desktop/sessionui.rc. KXMLGUI uses the
     copy with the highest version number, so if an update bumps "version" above, Konsole's built-in
     file wins again (and the desktop entry's --hide-toolbars flag still hides the toolbar for
-    launches from the dock, Launchpad and Search) until this one is refreshed.
+    launches from the dock, App Grid and Search) until this one is refreshed.
 -->
     <MenuBar>
         <Menu name="file">

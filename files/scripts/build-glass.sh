@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds the Liquid Glass KWin effect (kwin-effects-glass) against the exact KWin installed here.
+# Builds the Crestline Glass KWin effect (kwin-effects-glass) against the exact KWin installed here.
 # KWin refuses effects built for any other version, so prebuilt packages break after Plasma updates;
 # building during the image build keeps the two in lockstep.
 # KEEP_BUILD_DEPS=1 leaves the compilers and -devel packages installed (handy on a dev machine).
@@ -32,14 +32,14 @@ curl -fsSL "https://github.com/4v3ngR/kwin-effects-glass/archive/$GLASS_REF.tar.
 #   the only one. The dock, menus and popups keep their glass.
 # - Crestline Search gets glass without refraction: its corner glints read as glitches over text.
 #   (It's a "dock" surface, so the dock's refraction settings would otherwise apply.)
-# - Surfaces that fill their screen (Launchpad, the login screen) get no rounded corners and no rim
+# - Surfaces that fill their screen (App Grid, the login screen) get no rounded corners and no rim
 #   highlight, which drew a frame around the screen. (KWin doesn't count a full-screen layer surface as
 #   a full-screen window.)
 python3 - "$workdir/source/src/blur.cpp" <<'PY'
 import sys
 path = sys.argv[1]
 src = open(path).read()
-# Not Launchpad, and not a surface covering exactly its screen.
+# Not App Grid, and not a surface covering exactly its screen.
 framed = ('(w->window()->resourceClass() != QLatin1String("crestline-launchpad") && '
           '!(w->window()->resourceClass() == QLatin1String("crestline-dock") && !w->isDock()) && ' # the dock's own alert card
           'QRectF(effects->clientArea(FullScreenArea, w)) != QRectF(w->frameGeometry()))')

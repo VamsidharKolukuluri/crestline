@@ -6,7 +6,7 @@
 
 namespace
 {
-// Apps that never appear in Launchpad: Launchpad itself, and a duplicate System Settings entry.
+// Apps that never appear in App Grid: App Grid itself, and a duplicate System Settings entry.
 const QStringList hiddenApps = {QStringLiteral("org.crestline.launchpad"), QStringLiteral("kdesystemsettings")};
 
 // Kept on the main page even though their categories say "System" (like Finder, App Store, Settings).

@@ -1,5 +1,5 @@
 # Crestline: no update icon in the menu bar. The system stages OS updates and updates Flatpak apps
-# on its own (uBlue's update timers); App Store > Updates still lists anything pending.
+# on its own (uBlue's update timers); Software > Updates still lists anything pending.
 [Desktop Entry]
 Name=Discover
 Exec=/usr/libexec/DiscoverNotifier --check-delay 20

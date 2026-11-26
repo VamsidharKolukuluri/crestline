@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Mission Control (KWin's Overview, Grid and Present Windows) names each window by its title alone,
+# The window overview (KWin's Overview, Grid and Present Windows) names each window by its title alone,
 # "Home" rather than "Home — Dolphin", the way the title bar and Cmd+Tab already do. Qt appends the
 # app's name to every window title; this strips it in the thumbnail caption.
 # Patches the window-thumbnail delegate of KWin's shared effects QML. The files are checked against
-# the version this was written for; if a KWin update changed them, Mission Control stays KDE's with
+# the version this was written for; if a KWin update changed them, the overview stays KDE's with
 # a warning in the build log.
 set -euo pipefail
 
@@ -45,4 +45,4 @@ if src.count(old) != 1:
     sys.exit("install-mission-control.sh: caption anchor not found once in WindowHeapDelegate.qml")
 open(path, "w").write(src.replace(old, new))
 PY
-echo "==> Mission Control titles styled"
+echo "==> Overview titles styled"

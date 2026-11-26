@@ -2,7 +2,7 @@
 # Copies this repo into the running dev VM, applies Crestline and logs the desktop out and back in.
 # Run again after every change to see it. SKIP_SYSTEM=1 skips the system-wide install step;
 # SKIP_GLASS=1 / SKIP_APPS=1 / SKIP_KLASSY=1 / SKIP_NOTIFICATIONS=1 skip rebuilding the glass effect /
-# dock and Launchpad / Klassy / notification banners.
+# dock and App Grid / Klassy / notification banners.
 set -euo pipefail
 cd "$(dirname "$0")"
 source ./common.sh

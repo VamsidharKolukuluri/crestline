@@ -6,7 +6,7 @@ import org.kde.plasma.components as PlasmaComponents
 import org.kde.plasma.plasma5support as P5Support
 import org.kde.plasma.plasmoid
 
-// Control Center: quick settings in one panel, like macOS. All system work happens in
+// Quick Settings: quick settings in one panel, like macOS. All system work happens in
 // crestline-control; this file shows its status and sends it commands.
 PlasmoidItem {
     id: root

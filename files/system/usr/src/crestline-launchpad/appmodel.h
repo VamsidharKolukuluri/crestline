@@ -45,7 +45,7 @@ Q_SIGNALS:
     void filterChanged();
     void utilitiesOnlyChanged();
     void countChanged();
-    // Emitted once the launch request has been handed off, so Launchpad can close.
+    // Emitted once the launch request has been handed off, so App Grid can close.
     void launched();
     void folderRequested();
 

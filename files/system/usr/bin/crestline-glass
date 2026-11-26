@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Switches Crestline's glass between two looks, for the current user:
-#   glossy   clear glass with strong edge refraction and bright rims (Liquid Glass-like; the default)
+#   glossy   clear glass with strong edge refraction and bright rims (the default)
 #   frosted  soft, heavily blurred glass with a fine grain
 # Usage: crestline-glass glossy|frosted|status
 # The dock follows the choice through ~/.config/crestlinerc; KWin reloads the effect immediately.

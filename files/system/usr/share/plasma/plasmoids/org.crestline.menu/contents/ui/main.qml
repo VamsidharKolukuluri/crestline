@@ -6,7 +6,7 @@ import org.kde.plasma.plasma5support as P5Support
 import org.kde.plasma.plasmoid
 
 // The logo at the left of the menu bar. Like the Apple menu: system actions, not an app launcher
-// (apps live in Launchpad and Spotlight).
+// (apps live in App Grid and Search).
 PlasmoidItem {
     id: root
 
@@ -99,7 +99,7 @@ PlasmoidItem {
         }
     }
 
-    // Two-way segmented control (Glossy / Frosted), as in Control Center.
+    // Two-way segmented control (Glossy / Frosted), as in Quick Settings.
     component Segmented: Rectangle {
         id: segmented
         property var options: []   // [{text, value}]
@@ -161,7 +161,7 @@ PlasmoidItem {
             command: "systemsettings"
         }
         Entry {
-            text: i18n("App Store…")
+            text: i18n("Software…")
             command: "plasma-discover"
         }
         Divider {}

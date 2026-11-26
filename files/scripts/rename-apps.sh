@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Gives everyday apps plain names, the way macOS does ("Files", not "Dolphin"): in the dock, Launchpad,
+# Gives everyday apps plain names, the way macOS does ("Files", not "Dolphin"): in the dock, App Grid,
 # the menu bar and search. The old name stays searchable (it's added to Keywords), and translations
 # are left alone. Apple's own app names aren't used. Also adds a few launch flags (e.g. Terminal
 # without its toolbar). Safe to run more than once; apps that aren't installed are skipped.
@@ -12,7 +12,7 @@ from pathlib import Path
 NAMES = {
     "org.kde.dolphin": "Files",
     "org.kde.konsole": "Terminal",
-    "org.kde.discover": "App Store",
+    "org.kde.discover": "Software",
     "org.kde.spectacle": "Screenshot",
     "org.kde.kcalc": "Calculator",
     "org.kde.kwrite": "Text Editor",

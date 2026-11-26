@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Backend for the Crestline Control Center; also usable from a terminal.
+# Backend for the Crestline Quick Settings; also usable from a terminal.
 #   crestline-control status                  key=value lines; "none" means the hardware isn't there
 #   crestline-control wifi on|off
 #   crestline-control bluetooth on|off
@@ -22,7 +22,7 @@ wifi_network() {
 }
 
 # First Bluetooth adapter, e.g. /org/bluez/hci0. Asked over D-Bus: `bluetoothctl show` waits seconds
-# when there's no controller, which held up the whole Control Center.
+# when there's no controller, which held up the whole Quick Settings.
 bluetooth_adapter() {
   busctl --system tree --list org.bluez 2>/dev/null | grep -m1 -E '^/org/bluez/hci[0-9]+$'
 }

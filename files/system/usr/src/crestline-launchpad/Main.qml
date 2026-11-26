@@ -9,7 +9,7 @@ Window {
     // Shown from main.cpp once the layer-shell settings are applied.
     visible: false
     color: "transparent"
-    title: "Launchpad"
+    title: "App Grid"
 
     readonly property int columns: Math.max(3, Math.min(7, Math.floor((width - 160) / 152)))
     readonly property int rows: Math.max(2, Math.min(5, Math.floor((height - 300) / 140)))
@@ -19,7 +19,7 @@ Window {
     // The Utilities folder is open on top of the grid.
     property bool folderOpen: false
 
-    // Zoom back out, then quit. Launchpad starts fresh each time it is opened.
+    // Zoom back out, then quit. App Grid starts fresh each time it is opened.
     function dismiss() {
         if (leaving) {
             return;
@@ -148,7 +148,7 @@ Window {
                 width: pages.width
                 height: pages.height
 
-                // Clicking empty space closes Launchpad, as on macOS.
+                // Clicking empty space closes App Grid, as on macOS.
                 MouseArea {
                     anchors.fill: parent
                     onClicked: root.dismiss()

@@ -16,8 +16,8 @@ file, the surface is wrong.
 
 Inter renders about one weight heavier than SF Pro at the same nominal weight (checked on screen against a real macOS 26 menu), so each role is set one step lighter than the kit's SF Pro weight: Regular for Medium, Medium for Semibold, Semibold for Bold, Bold for Heavy.
 | Secondary text, captions | Inter | 11px (8pt) | Regular, 70% opacity |
-| Spotlight field | Inter | 22px | Regular |
-| Launchpad labels | Inter | 13px | Regular, white with soft shadow |
+| Search field | Inter | 22px | Regular |
+| App Grid labels | Inter | 13px | Regular, white with soft shadow |
 | Terminal, code | JetBrains Mono | 11pt in Terminal, 10pt elsewhere | Regular |
 
 Rendering: greyscale anti-aliasing, no hinting (`XftHintStyle=hintnone`, `XftSubPixel=none`).
@@ -31,10 +31,10 @@ corners concentric (a shape inset by *p* inside a corner of radius *R* gets radi
 | Element | Value |
 |---|---|
 | Gap between menu titles | 20px (10px padding each side), and from the logo to the app name |
-| Menu bar status icons | 16px glyphs, 10–12px apart (tray, Search, Control Center and the clock alike) |
-| Popup padding (Control Center, calendar, banners, Cmd+Tab) | 12px around the content |
+| Menu bar status icons | 16px glyphs, 10–12px apart (tray, Search, Quick Settings and the clock alike) |
+| Popup padding (Quick Settings, calendar, banners, Cmd+Tab) | 12px around the content |
 | Menus (Crestline menu and app menus) | 24px rows; the row under the pointer is a blue 8px-radius highlight with white text and icons, 5px from the menu's edge, text 30px inside it (macOS reserves a check-mark column); 6px above the first row, 5px below the last; separators 11px tall with a 7% hairline centred, from 16px in to 16px in |
-| Control Center | 8px between groups; platters with 10px padding; toggles 52px tall with a 28px round button |
+| Quick Settings | 8px between groups; platters with 10px padding; toggles 52px tall with a 28px round button |
 | Notification banners | 12px padding; 32px icon 14px from the leading edge, centred on the text, 12px to the text; title, then body 2px below |
 | Traffic lights | 14px buttons, centres 23px apart, the first 16px from the window's left edge; title bar 33px tall with a bold title |
 | Calendar (clock popup) | today a filled accent circle, 80% of the cell's short side, with a white number; the chosen or hovered day a grey circle at 14% / 8%; months and years a pill half the cell's height |
@@ -48,7 +48,7 @@ corners concentric (a shape inset by *p* inside a corner of radius *R* gets radi
 
 | Element | Size | Corner radius |
 |---|---|---|
-| Menu bar | 24px tall, full width, clear: no fill, blur or line (solid while a window is maximised); first item 16px from the left edge; titles Semibold with 9px padding each side; the open title on a 12px-radius pill (black 8%, white 20% in dark), its text unchanged, and nothing on hover. Status area: network and battery only, then Search, Control Center and the clock; under the tray's arrow only Notifications, Audio Volume, Brightness & Colour and Power Management (no Display Configuration, Clipboard or Disks & Devices: macOS has none in the bar) | — |
+| Menu bar | 24px tall, full width, clear: no fill, blur or line (solid while a window is maximised); first item 16px from the left edge; titles Semibold with 9px padding each side; the open title on a 12px-radius pill (black 8%, white 20% in dark), its text unchanged, and nothing on hover. Status area: network and battery only, then Search, Quick Settings and the clock; under the tray's arrow only Notifications, Audio Volume, Brightness & Colour and Power Management (no Display Configuration, Clipboard or Disks & Devices: macOS has none in the bar) | — |
 | Dock | 52px icons at rest, 1.75× magnified | 22px |
 | Dock icon shadow | black 28% (dark mode 45%), 2px down, ~6px blur | — |
 | Dock running dot | 4–5px, 2px above the dock's bottom edge | round |
@@ -64,11 +64,11 @@ corners concentric (a shape inset by *p* inside a corner of radius *R* gets radi
 | List selections | — | 8px |
 | Pointers | Crestline's own cursor theme to the kit's metrics: 32px canvas, arrow 11×17 black with a white outline, I-beam, white pointing hand, double-headed resize arrows, a six-colour beachball for waiting; Breeze fills in the rest | — |
 | Scrollbars | 6px capsule, 3px from the edge, no arrows; text colour at 50% (70% under the pointer) | pill |
-| Control Center platters and toggles | toggles 52px tall | 10px |
-| Control Center sliders, segmented controls | 24px tall | pill |
+| Quick Settings platters and toggles | toggles 52px tall | 10px |
+| Quick Settings sliders, segmented controls | 24px tall | pill |
 | App icons | rounded square filling the canvas (macOS 26: no margin; the kit's Dock holds 36px icons edge to edge); in Dark Mode the hand-made tiles' gradients drop to 55% lightness (`Crestline-Dark`) | 22.37% of the side with continuous corners (Sketch smoothing 0.6; `dev/icons/squircle.py`) |
-| Launchpad icons | 80px | as app icons |
-| Launchpad search field | 260×32px, white 16% fill (22% focused), white 30% edge | pill |
+| App Grid icons | 80px | as app icons |
+| App Grid search field | 260×32px, white 16% fill (22% focused), white 30% edge | pill |
 | Search panel | 680px wide, 52px field, 40px result rows, 22% down the screen | 20px (as the dock); result rows 12px (concentric: 20 − 8px inset) |
 | Cmd+Tab switcher | 96px icons in 120px cells; the panel hugs the icons; the label is the app's name (Files, Terminal), from the window class | highlight 20px |
 
@@ -88,5 +88,5 @@ corners concentric (a shape inset by *p* inside a corner of radius *R* gets radi
 |---|---|---|
 | Dock magnify in/out | 180ms | OutCubic |
 | Launch bounce | 280ms up, 280ms down | OutQuad / InQuad |
-| Launchpad open / close | 260ms / 180ms | OutCubic / InCubic |
+| App Grid open / close | 260ms / 180ms | OutCubic / InCubic |
 | Popover appear | 200ms | OutCubic |

@@ -1,4 +1,4 @@
-// Crestline Launchpad: a full-screen grid of apps over the blurred desktop, like macOS Launchpad.
+// Crestline App Grid: a full-screen grid of apps over the blurred desktop, like macOS Launchpad.
 #include <KWindowEffects>
 #include <LayerShellQt/Window>
 #include <QDir>
@@ -14,7 +14,7 @@ int main(int argc, char *argv[])
     QGuiApplication::setApplicationName(QStringLiteral("crestline-launchpad"));
     QGuiApplication::setDesktopFileName(QStringLiteral("org.crestline.launchpad"));
 
-    // One Launchpad at a time: a second launch (dock click, shortcut) while it is open does nothing.
+    // One App Grid at a time: a second launch (dock click, shortcut) while it is open does nothing.
     QLockFile lock(QDir(QStandardPaths::writableLocation(QStandardPaths::RuntimeLocation)).filePath(QStringLiteral("crestline-launchpad.lock")));
     if (!lock.tryLock(0)) {
         return 0;

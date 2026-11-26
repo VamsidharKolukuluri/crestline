@@ -8,10 +8,10 @@
 |---|---|
 | ![Dark mode with the night wallpaper and a notification banner](docs/screenshots/dark-mode.jpg) | ![Crestline Search, opened with Cmd+Space](docs/screenshots/search.jpg) |
 | **Dark mode**: windows, menu bar, dock, wallpaper and banners switch together | **Search** on Cmd+Space, backed by KRunner |
-| ![Launchpad with plain app names](docs/screenshots/launchpad.jpg) | ![Control Center with Do Not Disturb, Dark Mode, Glass, Display and Sound](docs/screenshots/control-center.jpg) |
-| **Launchpad** with plain app names and a Utilities folder | **Control Center** from the menu bar |
+| ![App Grid with plain app names](docs/screenshots/launchpad.jpg) | ![Quick Settings with Do Not Disturb, Dark Mode, Glass, Display and Sound](docs/screenshots/control-center.jpg) |
+| **App Grid** with plain app names and a Utilities folder | **Quick Settings** from the menu bar |
 | ![A translucent glass right-click menu](docs/screenshots/glass-menu.jpg) | ![The Crestline menu: About This Computer, System Settings, Sleep, Restart, Shut Down](docs/screenshots/crestline-menu.jpg) |
-| **Liquid Glass** menus, dock and popups | **The Crestline menu** at the top left |
+| **Crestline Glass** menus, dock and popups | **The Crestline menu** at the top left |
 | ![The Shut Down alert over a blurred desktop](docs/screenshots/alert.jpg) | ![About This Computer window](docs/screenshots/about.jpg) |
 | **Shut Down, Restart and Log Out** ask with a small alert | **About This Computer** |
 
@@ -21,15 +21,15 @@
 
 - A clear menu bar along the top, as in macOS Tahoe: the focused app's name and menus, status icons and the clock
   straight over the wallpaper (it turns solid while a window is maximised, so it stays readable)
-- **Control Center** in the menu bar: Wi-Fi, Bluetooth, Do Not Disturb and Dark Mode tiles, the glass style,
+- **Quick Settings** in the menu bar: Wi-Fi, Bluetooth, Do Not Disturb and Dark Mode tiles, the glass style,
   and display and sound sliders, grouped on platters with macOS-style pill sliders (anything the machine
   lacks is hidden)
-- **Crestline menu** behind the logo, like the Apple menu: About This Computer, System Settings, App Store,
+- **Crestline menu** behind the logo, like the Apple menu: About This Computer, System Settings, Software,
   Force Quit, Sleep, Restart, Shut Down, Lock Screen, Log Out
 - **Crestline Dock**: magnifying dock with running dots, launch bounce, tooltips, separator and Trash;
   right-click for New Window, Keep in Dock / Remove from Dock and Quit; drag icons to rearrange (saved);
   a pinned app keeps its place; right-click the Trash to open or empty it (a macOS-style alert that defaults to Cancel)
-- Liquid Glass on the dock, menus (including every app's right-click menus) and popups, in two looks: **Glossy** (clear, refractive, bright rims;
+- Crestline Glass on the dock, menus (including every app's right-click menus) and popups, in two looks: **Glossy** (clear, refractive, bright rims;
   the default) and **Frosted** (soft, heavily blurred). Switch in the Crestline menu or with `crestline-glass`
 - Mac-style windows drawn by Klassy: red/yellow/green traffic lights on the left (symbols on hover, grey when
   the window is inactive), 14px rounded corners, a title bar that matches the app, soft deep shadows; Inter font;
@@ -42,15 +42,15 @@
 - Terminal like macOS Terminal: no toolbar, a padded light page (dark in Dark Mode, open windows included), JetBrains Mono
 - **About This Computer** in the Crestline menu, like About This Mac: the computer's name, processor, memory,
   graphics, storage and Crestline version, with More Info… for the rest
-- Plain app names, as on macOS: Files, Terminal, App Store, Calculator, Screenshot... (old names still work in search)
+- Plain app names, as on macOS: Files, Terminal, Software, Calculator, Screenshot... (old names still work in search)
 - Image Viewer, Document Viewer and Calculator built in (Fedora Kinoite leaves them to Flatpaks), so pictures,
   PDFs and sums work out of the box, in the same style as everything else
-- **Crestline Launchpad**: full-screen app grid over the frosted desktop, with search and pages (dock button or Cmd+A);
+- **Crestline App Grid**: full-screen app grid over the frosted desktop, with search and pages (dock button or Cmd+A);
   system and developer tools live in a Utilities folder, and search finds them too
 - **Crestline Search** on Cmd+Space, like Spotlight: a glass bar with large type; results (apps, files, settings,
   sums, unit conversions...) come from KRunner's plugins. It stays running in the background, so it opens
   instantly; Cmd+Space again, Escape or a click outside hides it. The magnifier in the menu bar opens it too
-- Mission Control on Meta+W (top-left hot corner configured, untested on hardware); windows are captioned
+- Overview on Meta+W (top-left hot corner configured, untested on hardware); windows are captioned
   by title alone there too
 - The clock's calendar marks today with a filled blue circle, like macOS's
 - Cmd+Tab app switcher like macOS's: one large icon per app in a row on glass, with the app's name
@@ -63,7 +63,7 @@
 - Shut Down, Restart and Log Out ask with a macOS-style alert (a small card over the blurred desktop);
   the lock screen's password field is a translucent pill with a round unlock button
 - No update icon in the menu bar: the system stages OS updates and updates Flatpak apps by itself
-  (App Store > Updates lists anything pending)
+  (Software > Updates lists anything pending)
 - Light and dark appearance (Crestline / Crestline Dark global themes, paired for automatic switching)
 - Crestline wallpapers, a mountain lake by day and by night, that switch with light and dark mode, plus
   Dusk, Glacier and Graphite scenes in the wallpaper picker; boot splash, accent colour and app icons
@@ -93,19 +93,19 @@ Brand sources (SVG) are in `files/system/usr/share/crestline/branding/`. PNGs ar
 | `docs/DESIGN.md`, `docs/KIT-AUDIT.md` | The spacing, size and colour spec every surface is checked against, and the audit against the macOS 27 UI kit it comes from (the kit itself is Apple's and isn't in the repo) |
 | `files/system/` | Copied onto `/` in the image: KDE defaults, global theme, wallpapers, boot splash, icons, dock source |
 | `files/system/usr/src/crestline-dock/` | Crestline Dock source (Qt Quick + LayerShellQt + KDE's task manager) |
-| `files/system/usr/src/crestline-launchpad/` | Crestline Launchpad source (Qt Quick + LayerShellQt + KService/KIO) |
+| `files/system/usr/src/crestline-launchpad/` | Crestline App Grid source (Qt Quick + LayerShellQt + KService/KIO) |
 | `files/system/usr/src/crestline-spotlight/` | Crestline Search source (Qt Quick + LayerShellQt + KRunner's results model) |
 | `files/system/usr/src/crestline-about/` | About This Computer: the computer's name, processor, memory, graphics, storage and version |
 | `files/scripts/build-glass.sh` | Builds the glass KWin effect against the image's exact KWin version |
 | `files/system/usr/bin/crestline-glass` | Switches the glass between `glossy` and `frosted` for the current user |
-| `files/system/usr/bin/crestline-control` | Control Center backend: status and on/off/level commands (also handy in a terminal) |
-| `files/scripts/build-apps.sh` | Builds Crestline Dock, Launchpad, Search and About This Computer |
+| `files/system/usr/bin/crestline-control` | Quick Settings backend: status and on/off/level commands (also handy in a terminal) |
+| `files/scripts/build-apps.sh` | Builds Crestline Dock, App Grid, Search and About This Computer |
 | `files/scripts/install-themes.sh` | Installs WhiteSur's Plasma style and colours (not its icons, wallpapers, window decorations or global themes) and makes Crestline's Plasma styles from them, with a clear menu bar |
 | `files/scripts/rename-apps.sh` | Gives everyday apps plain names ("Files", not "Dolphin"); the old name stays a search keyword |
 | `files/system/etc/xdg/dolphinrc` | Files' defaults: the full-width status bar without the zoom slider, no selection-toggle square on hover |
 | `files/system/usr/share/kxmlgui5/` | Toolbars for Files, Document Viewer, Image Viewer and Archive Manager without the hamburger menu, and Terminal without toolbars (copies of each app's 26.08 toolbar file with that one change; an update that bumps a file's version brings the app's own back until the copy is refreshed) |
 | `files/scripts/build-klassy.sh` | Builds Klassy, the window decoration; its Crestline settings are in `files/system/etc/xdg/klassy/klassyrc` (made from `dev/klassy/Crestline.klpw`) |
-| `files/scripts/install-session-screens.sh`, `install-calendar.sh`, `install-mission-control.sh` | Patch Plasma's and KWin's QML for the Shut Down / Restart / Log Out alert, the lock screen's password field, the calendar's today circle and Mission Control's window titles; each keeps KDE's if the upstream file has changed |
+| `files/scripts/install-session-screens.sh`, `install-calendar.sh`, `install-mission-control.sh` | Patch Plasma's and KWin's QML for the Shut Down / Restart / Log Out alert, the lock screen's password field, the calendar's today circle and Overview's window titles; each keeps KDE's if the upstream file has changed |
 | `files/scripts/build-notifications.sh` | Rebuilds Plasma's notifications applet with Crestline's banner (`files/system/usr/share/crestline/notifications/DelegatePopup.qml`); keeps KDE's if Plasma's file has changed |
 | `files/system/usr/libexec/crestline/generate-app-tiles.py` | Puts every app's own icon on a Crestline tile: built-in apps at build time, Flatpak apps via `crestline-app-tiles.path` whenever they're installed or removed |
 | `dev/branding/make_wallpapers.py` | Generates the wallpaper SVGs (seeded, so it's reproducible); rerun after editing |
@@ -133,7 +133,7 @@ It's a plain Fedora KDE install with Crestline applied on top, not the image its
 | `dev/vm/key.sh esc`, `dev/vm/key.sh --type "ls"` | Presses keys or types text in the VM (QEMU key names: `ret`, `meta_l-q`...) |
 | `dev/vm/stop.sh` | Shuts the VM down |
 
-`apply.sh` takes `SKIP_GLASS=1` / `SKIP_APPS=1` to skip recompiling the glass effect / dock and Launchpad, and `SKIP_SYSTEM=1` to only re-login.
+`apply.sh` takes `SKIP_GLASS=1` / `SKIP_APPS=1` to skip recompiling the glass effect / dock and App Grid, and `SKIP_SYSTEM=1` to only re-login.
 The VM has no GPU, so glass renders slowly in software and KWin turns animations such as the genie effect off;
 judge those on real hardware. The VM's virtual mouse can open menus but not pick items in them; use the
 keyboard instead (QEMU monitor `sendkey down` / `sendkey ret`).
@@ -167,4 +167,15 @@ An installable ISO comes later, generated with `bluebuild generate-iso`.
 
 ## Legal
 
-Don't ship Apple fonts, icons, wallpapers, logos or names. Crestline uses only WhiteSur's GPL-licensed Plasma style and colours, not its icons (many of which copy Apple's designs). App icons are Crestline's own, on top of KDE's Breeze icons; other apps keep their own artwork on a Crestline tile. Apple's app names aren't used either (Files, not Finder). Before a public launch, clear the name in the USPTO, WIPO and local trademark registries (Class 9).
+Don't ship Apple fonts, icons, wallpapers, logos or names. Crestline uses only WhiteSur's GPL-licensed Plasma style and colours, not its icons (many of which copy Apple's designs). App icons are Crestline's own, on top of KDE's Breeze icons; other apps keep their own artwork on a Crestline tile. Apple's app and feature names aren't used either (Files, not Finder; App Grid, not Launchpad); comments that say "like macOS" or "Spotlight-style" only describe the design reference. Before a public launch, clear the name in the USPTO, WIPO and local trademark registries (Class 9).
+
+## Licence
+
+Crestline is licensed under the [GNU General Public License v3.0 or later](LICENSE) (`GPL-3.0-or-later`).
+Files with their own SPDX header keep that licence: the QML adapted from KDE Plasma and KWin
+(`files/system/usr/share/crestline/logout/`, `files/system/usr/share/crestline/notifications/`,
+`files/system/usr/share/kwin/tabbox/crestline/`) is GPL-2.0-or-later or GPL-2.0/3.0 and is distributed here under
+GPL-3.0. The wallpapers are CC-BY-SA-4.0 (see each `metadata.json`). The Snapdragon device-tree blobs in
+`files/system/usr/share/crestline/snapdragon/` are compiled from the BSD-3-Clause source in
+`dev/snapdragon/0001-arm64-dts-qcom-Add-the-Samsung-Galaxy-Book4-Edge-15.patch` (Copyright (c) 2023 Qualcomm
+Innovation Center, Inc. and the patch's authors), whose notice applies to them.

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Boots the Crestline dev VM in the background.
 #   GUI=1 dev/vm/run.sh   opens the VM in a window on your Mac to use it directly
-#                         (Cmd acts as the Meta key: Cmd+Space search, Cmd+A Launchpad)
+#                         (Cmd acts as the Meta key: Cmd+Space search, Cmd+A App Grid)
 #   Screen:      vnc://localhost:5901 (Finder > Go > Connect to Server, password not needed)
 #   SSH:         ssh -i ~/VMs/crestline-dev/id_ed25519 -p 2222 crest@127.0.0.1   (password: crestline)
 #   Screenshot:  dev/vm/screenshot.sh out.png

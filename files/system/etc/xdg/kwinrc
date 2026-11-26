@@ -12,14 +12,14 @@ BorderSizeAuto=false
 BorderlessMaximizedWindows=false
 
 [Plugins]
-# Liquid Glass: the "glass" effect (kwin-effects-glass) replaces KDE's plain blur.
+# Crestline Glass: the "glass" effect (kwin-effects-glass) replaces KDE's plain blur.
 blurEnabled=false
 glassEnabled=true
 # Genie-style minimise, like macOS.
 magiclampEnabled=true
 squashEnabled=false
 
-# Mission Control: move the pointer into the top-left corner (or press Meta+W).
+# Overview: move the pointer into the top-left corner (or press Meta+W).
 # Cmd+Tab like macOS: one large icon per app in a row (Crestline's switcher), without dimming the
 # other windows while choosing.
 [TabBox]
@@ -33,7 +33,7 @@ TopLeft=None
 [Effect-overview]
 BorderActivate=7
 
-# Liquid Glass look for the glass effect: refraction at the edges, bright rims, rounded corners.
+# Crestline Glass look for the glass effect: refraction at the edges, bright rims, rounded corners.
 # Glass defaults = the "glossy" preset of crestline-glass (keep the two in step); "frosted" is the other.
 [Effect-blurplus]
 BlurDocks=true
@@ -50,13 +50,13 @@ RefractionEdgeSize=30
 RefractionBevelIntensity=18
 RefractionRGBFringing=1
 BodyRefraction=false
-# Refraction on the dock, menu bar, menus and OSDs only; app windows and Launchpad get plain blur.
+# Refraction on the dock, menu bar, menus and OSDs only; app windows and App Grid get plain blur.
 RefractionExcludeWindows=true
 RimSpecular=true
 RimSpecularScale=12
 RimSpecularTopLeft=true
 RimSpecularBottomRight=true
-# Bright edges on the dock only; on full-screen surfaces (Launchpad) they draw a frame around the screen.
+# Bright edges on the dock only; on full-screen surfaces (App Grid) they draw a frame around the screen.
 EdgeLighting=false
 EdgeLightingDock=true
 TopCornerRadius=16

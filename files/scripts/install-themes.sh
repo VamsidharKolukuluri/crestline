@@ -46,7 +46,7 @@ make_style() { # make_style <WhiteSur variant> <Crestline id>
   local heading="$dst/widgets/plasmoidheading.svgz"
   zcat "$heading" | sed -E 's/(fill:#(000000|ffffff);opacity:)0\.15?"/\10"/' | gzip -9n > "$heading.new"
   mv "$heading.new" "$heading"
-  # Popups (Control Center, calendar, notification banners, the app switcher) are drawn from
+  # Popups (Quick Settings, calendar, notification banners, the app switcher) are drawn from
   # scratch to the macOS 27 kit's popover: 20px corners, 12px of padding, a near-white fill over the
   # glass (dark: near-black), a hairline edge, and a soft shadow that falls mostly downward
   # (the kit's 0 18 46 at 25%). WhiteSur's 11px-cornered frame is replaced.

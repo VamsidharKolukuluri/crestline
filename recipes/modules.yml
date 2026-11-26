@@ -25,15 +25,15 @@ modules:
 
   - type: script
     scripts:
-      - build-glass.sh # Liquid Glass KWin effect, compiled against this image's exact KWin
-      - build-apps.sh # Crestline Dock and Launchpad (sources in files/system/usr/src/)
+      - build-glass.sh # Crestline Glass KWin effect, compiled against this image's exact KWin
+      - build-apps.sh # Crestline Dock and App Grid (sources in files/system/usr/src/)
       - build-klassy.sh # Klassy window decoration: traffic lights, unified title bar, soft shadows
       - build-notifications.sh # macOS-style notification banners (Plasma's applet, rebuilt)
       - install-themes.sh # Crestline Plasma styles (from WhiteSur's) and colours
       - install-session-screens.sh # Shut Down / Restart / Log Out alert and lock screen, macOS-style
       - install-calendar.sh # today as a blue circle in the clock's calendar
-      - install-mission-control.sh # window titles without the app name in Mission Control
-      - rename-apps.sh # plain app names: Files, Terminal, App Store...
+      - install-mission-control.sh # window titles without the app name in Overview
+      - rename-apps.sh # plain app names: Files, Terminal, Software...
       - render-branding.sh # wallpapers, boot splash, app icon tiles
       - build-cursors.sh # Crestline's pointers, packed as a cursor theme
       - set-os-release.sh # "Crestline" in About This System

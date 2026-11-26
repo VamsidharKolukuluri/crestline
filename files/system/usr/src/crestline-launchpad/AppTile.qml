@@ -1,7 +1,7 @@
 import QtQuick
 import org.kde.kirigami as Kirigami
 
-// One entry in the Launchpad grid: a large icon with its name underneath. A folder shows a frosted
+// One entry in the App Grid grid: a large icon with its name underneath. A folder shows a frosted
 // tile with small previews of the apps inside.
 Item {
     id: tile

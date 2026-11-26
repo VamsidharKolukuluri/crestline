@@ -140,7 +140,7 @@ if src.count(old) != 1:
 src = src.replace(old, new)
 
 # The quiet selection colour above, as a function: it is applied when the view is created and again
-# whenever the application's palette changes (Dark Mode in Control Center), since a palette set on
+# whenever the application's palette changes (Dark Mode in Quick Settings), since a palette set on
 # the widget keeps the old scheme's colours otherwise (a light grey pill with white text in dark).
 old = """void Style::polish(QWidget *widget)
 {
@@ -1018,7 +1018,7 @@ if [[ "${KEEP_BUILD_DEPS:-0}" != 1 ]]; then
   fi
 fi
 
-# Klassy's standalone settings app showed up in Launchpad as "Klassy Settings" on a blank tile. macOS
+# Klassy's standalone settings app showed up in App Grid as "Klassy Settings" on a blank tile. macOS
 # has no such app; its options are still under System Settings > Window Decorations (Configure) and
 # Application Style, and `klassy-settings` still runs from a terminal.
 if [[ -f /usr/share/applications/klassy-settings.desktop ]] && ! grep -q '^NoDisplay=' /usr/share/applications/klassy-settings.desktop; then

@@ -28,7 +28,7 @@ Window {
     readonly property bool glossy: DockHelper.glassStyle !== "frosted"
 
     readonly property int separatorWidth: 1
-    // Width of the icon row (Launchpad, apps, separator, Trash) when nothing is magnified.
+    // Width of the icon row (App Grid, apps, separator, Trash) when nothing is magnified.
     readonly property real restRowWidth: (repeater.count + 2) * (iconSize + spacing) + separatorWidth
 
     // 0 when the pointer is away, 1 while it is over the dock; animated so zoom eases in and out.
@@ -47,7 +47,7 @@ Window {
         return 1 + (maxZoom - 1) * hoverAmount * Math.exp(-(distance * distance) / (2 * reach * reach));
     }
 
-    // Resting centre of the icon in `slot`: Launchpad, then apps, then Trash after the separator.
+    // Resting centre of the icon in `slot`: App Grid, then apps, then Trash after the separator.
     function slotCentre(slot, afterSeparator) {
         const left = (width - restRowWidth) / 2;
         return left + slot * (iconSize + spacing) + (afterSeparator ? separatorWidth + spacing : 0) + iconSize / 2;
@@ -250,7 +250,7 @@ Window {
                 dock: root
                 restCentre: root.slotCentre(0, false)
                 iconSource: "crestline-launchpad"
-                label: qsTr("Launchpad")
+                label: qsTr("App Grid")
                 onTapped: button => { if (button === Qt.LeftButton) DockHelper.startDetached("crestline-launchpad"); }
             }
 
